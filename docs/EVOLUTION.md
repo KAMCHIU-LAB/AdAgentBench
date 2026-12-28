@@ -2,6 +2,10 @@
 
 [简体中文](演进记录.md) · [Project overview](../README.md)
 
+## Stage 44 · Recovery pacing trigger · 2026-12-29
+
+A fixed 3× recovery bid met the delivery floor at a substantial contribution loss. A trigger frozen on development cases preserved the combined rule's pre-trial behavior, but on 30 reserved cases it matched the rule's 27 delivery passes and lost 8.21 in mature net contribution. [Paired experiment](../reports/iteration-44-generator.json)
+
 ## Stage 43 · Recovery bid cap · 2026-12-29
 
 Two long, thin-traffic cases fell below the delivery floor with every post-trial tick already at the 2× cap and budget still available. Keeping the trial fixed and replaying a 3× recovery bid cleared the delivery gate in 20 of 20 new cases with zero hard overruns, but lost 1,214.01 units of mature net contribution against the strongest frozen rule. [Paired experiment](../reports/iteration-43-generator.json)

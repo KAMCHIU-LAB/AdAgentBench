@@ -162,6 +162,17 @@ python3.12 -B -m examples.generator_model_evidence --study feedback
   --verify-report reports/iteration-43-generator.json
 ```
 
+### 按可见流量和预算调整恢复节奏
+
+阶段 44 沿用组合规则的预留和试投。试投后首拍的可见流量至多为此前正常投放拍均值的 80%，且剩余预算比例至少为剩余时长比例的 1.25 倍时，冻结规则开放 3 倍报价，恢复期每拍仍须通过原节奏预算检查。对照包含每次恢复都开放 3 倍报价、逐拍仍做同一检查的规则。
+
+30 场独立公开种子的保留组中，路由只触发一次，较组合规则多获得 498 次展示和 1 次成熟转化，广告费多 18.21，成熟净贡献少 8.21 合成单位。两条规则各有 27 场通过 98% 展示底线。始终开放的逐拍规则通过 28 场，固定 3 倍对照通过 30 场但净贡献少 2,448.81。各臂均无硬超支，路由和组合规则的故障窗消耗同为 207.48，24 场故障均在恢复后一拍成交，健康和仅报表延迟场逐拍一致。即使用终局结果在路由范围内选规则，也只有 27 场可达标，无法得到整组的推理盈亏平衡成本。当前合同缺真实模型 C，调用数为零。[阶段 44 配对报告](reports/iteration-44-generator.json)
+
+```sh
+"$ADAGENTBENCH_GENERATOR_ROOT/.venv/bin/python" -B -m examples.generator_recovery_routing \
+  --verify-report reports/iteration-44-generator.json
+```
+
 ## 模拟环境与策略接入
 
 | 情景 | 模拟事件 |

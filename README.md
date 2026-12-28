@@ -162,6 +162,17 @@ The 3× rule reached the 98% delivery floor in all 20 new cases with zero hard o
   --verify-report reports/iteration-43-generator.json
 ```
 
+### Recovery pacing from visible traffic and budget
+
+Stage 44 keeps the combined rule's reserve and trial bid. At the first post-trial tick, the frozen rule allows 3× bids in later pacing decisions if visible traffic is at most 80% of its earlier average and the remaining budget fraction is at least 1.25 times the remaining time fraction. Each tick still applies the adaptive budget check. The comparison includes the same adaptive rule with the 3× option enabled at every recovery event.
+
+On 30 cases with separate public seeds, the trigger fired once and added 498 impressions and one mature conversion over the combined rule. It cost 18.21 more in ads and reduced mature net contribution by 8.21 synthetic units. Both rules met the 98% floor in 27 cases. The always-enabled adaptive expansion passed in 28 and the fixed 3× control passed in 30 at a contribution loss of 2,448.81. All arms stayed within budget, and the routed and combined rules each spent 207.48 in outage windows and recovered after one tick in all 24 outages. Their healthy and reporting-delay traces matched exactly. The routed menu was feasible in only 27 cases even with hindsight, so it yielded no panel-wide break-even inference cost. C is missing for this contract and model calls are zero. [Stage 44 paired report](reports/iteration-44-generator.json)
+
+```sh
+"$ADAGENTBENCH_GENERATOR_ROOT/.venv/bin/python" -B -m examples.generator_recovery_routing \
+  --verify-report reports/iteration-44-generator.json
+```
+
 ## Simulation and policy interface
 
 | Scenario | Simulated event |
