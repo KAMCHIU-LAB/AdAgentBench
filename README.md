@@ -235,6 +235,13 @@ Stage 50 froze a rule on the Stage 49 development cases. After the shared 3× re
   --verify-report reports/iteration-50-generator.json
 ```
 
+Stage 51 revisited the Stage 50 delivery miss on public seed 27847. The fixed 3× suffix delivered 8,121 impressions against a floor of 8,260. Across 28 full feedback replays that lowered one post-trial bid multiplier to 1× or 2×, the highest delivery was 8,101 impressions, with 58 mature conversions, 305.79 in ad spend, 12.36 in outage spend and 274.21 in mature net contribution. All replays stayed within budget and first won one tick after recovery. Even with final prices and conversions and the freedom to buy any opportunity admitted by the frozen generator cap, the contribution ceiling at the delivery floor was 272.97, or 20.77 synthetic units below the same-case score of the strongest pooled frozen control. The evidence covers one case. C is missing and model calls were zero. [Stage 51 replay and bounds](reports/iteration-51-generator.json)
+
+```sh
+"$ADAGENTBENCH_GENERATOR_ROOT/.venv/bin/python" -B -m examples.generator_recovery_reach \
+  --verify-report reports/iteration-51-generator.json
+```
+
 ## Simulation and policy interface
 
 | Scenario | Simulated event |

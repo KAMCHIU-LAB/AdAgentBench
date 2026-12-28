@@ -2,6 +2,10 @@
 
 [简体中文](演进记录.md) · [Project overview](../README.md)
 
+## Stage 51 · Delivery reach at the frozen bid cap · 2026-12-29
+
+The Stage 50 fixed suffix fell 139 impressions short in a long outage with thin recovery traffic. Single-tick reductions failed to close the gap, and the frozen-cap relaxation gave an at-floor contribution ceiling 20.77 synthetic units below the same-case score of the strongest pooled control. [Replay and bounds](../reports/iteration-51-generator.json)
+
 ## Stage 50 · Visible value after the recovery trial · 2026-12-29
 
 Stage 49's best-case recovery economics used final prices and conversion labels, so this round froze a rule using only bidding-time mean pValue. The rule met the delivery floor in 28 of 30 new public reserved cases and contributed 2,282.43 fewer synthetic units than the strongest frozen rule with zero hard overruns. [Paired replay](../reports/iteration-50-generator.json)

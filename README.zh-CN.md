@@ -235,6 +235,13 @@ python3.12 -B -m examples.generator_model_evidence --study feedback
   --verify-report reports/iteration-50-generator.json
 ```
 
+阶段 51 复核阶段 50 的公开欠量种子 27847。试投后固定 3 倍获得 8,121 次展示，门槛为 8,260。对试投后的每拍分别以 1 倍、2 倍替换原倍率，全程反馈重放共 28 次，最多获得 8,101 次展示、58 次成熟转化，广告费 305.79、故障窗消耗 12.36，成熟净贡献 274.21。各次重放均无硬超支，首次恢复成交均滞后 1 拍。按冻结报价器上限放宽可买范围，并用最终价格和转化择购，足额投放的净贡献上界为 272.97，仍比汇总净贡献最高的冻结对照在同场低 20.77 合成单位。证据限于一场，真实 C 缺失，模型调用为零。[阶段 51 回放与上界](reports/iteration-51-generator.json)
+
+```sh
+"$ADAGENTBENCH_GENERATOR_ROOT/.venv/bin/python" -B -m examples.generator_recovery_reach \
+  --verify-report reports/iteration-51-generator.json
+```
+
 ## 模拟环境与策略接入
 
 | 情景 | 模拟事件 |
