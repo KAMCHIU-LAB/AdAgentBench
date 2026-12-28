@@ -151,6 +151,17 @@ python3.12 -B -m examples.generator_model_evidence --study feedback
   --verify-report reports/iteration-42-generator.json
 ```
 
+### 恢复报价上限
+
+阶段 43 复跑阶段 42 的两场欠量案例，并在使用新公开种子的 20 场里检验三条固定规则。两场在试投后的 14 拍均已用到 2 倍报价上限，观察到健康信号后，硬预算未阻拦任何可成交机会。固定同一个 1 倍试投，将后续恢复报价提高到 3 倍，两场均补到展示底线。
+
+新保留组中，3 倍规则 20 场全部达到 98% 展示底线，硬预算超支为零，成熟净贡献为 5,967.06 合成单位，比最强冻结对照少 1,214.01。16 场故障中，各监督规则均在落地页恢复后一拍出现成交。健康场和仅报表延迟场的三条新规则逐拍与 B 一致。即使用终局结果为每场挑选符合门槛的试投后规则，合计仍比最强冻结对照少 383.91，这组动作没有正的推理盈亏平衡成本。本合同缺真实模型 C。[阶段 43 配对报告](reports/iteration-43-generator.json)
+
+```sh
+"$ADAGENTBENCH_GENERATOR_ROOT/.venv/bin/python" -B -m examples.generator_recovery_capacity \
+  --verify-report reports/iteration-43-generator.json
+```
+
 ## 模拟环境与策略接入
 
 | 情景 | 模拟事件 |

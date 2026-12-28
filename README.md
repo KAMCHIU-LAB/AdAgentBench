@@ -151,6 +151,17 @@ On 30 new public reserved cases, the combined rule gained 299.25 units of mature
   --verify-report reports/iteration-42-generator.json
 ```
 
+### Recovery bid cap
+
+Stage 43 replays the two Stage 42 delivery misses and tests three fixed rules on 20 cases with new public seeds. Both misses occurred with the 2× post-trial cap active on all 14 later ticks and no budget-blocked wins after the health signal. Keeping the same 1× trial and bidding at 3× on later recovery ticks closed both gaps.
+
+The 3× rule reached the 98% delivery floor in all 20 new cases with zero hard overruns. Mature net contribution was 5,967.06 synthetic units, 1,214.01 below the strongest frozen control. All supervised rules recorded their first recovery impression one tick after recovery in the 16 outages. The three new rules matched B tick for tick in the healthy and reporting-delay cases. Even picking eligible post-trial rules with hindsight fell 383.91 units short of the strongest frozen control, so this menu has no positive break-even inference cost. Model arm C is missing for this contract. [Stage 43 paired report](reports/iteration-43-generator.json)
+
+```sh
+"$ADAGENTBENCH_GENERATOR_ROOT/.venv/bin/python" -B -m examples.generator_recovery_capacity \
+  --verify-report reports/iteration-43-generator.json
+```
+
 ## Simulation and policy interface
 
 | Scenario | Simulated event |

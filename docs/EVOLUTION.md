@@ -2,6 +2,10 @@
 
 [简体中文](演进记录.md) · [Project overview](../README.md)
 
+## Stage 43 · Recovery bid cap · 2026-12-29
+
+Two long, thin-traffic cases fell below the delivery floor with every post-trial tick already at the 2× cap and budget still available. Keeping the trial fixed and replaying a 3× recovery bid cleared the delivery gate in 20 of 20 new cases with zero hard overruns, but lost 1,214.01 units of mature net contribution against the strongest frozen rule. [Paired experiment](../reports/iteration-43-generator.json)
+
 ## Stage 42 · Budget reserves and earlier recovery bidding · 2026-12-29
 
 The previous probe left a long, thin-traffic outage below the delivery floor even under relaxed purchasing. The reserve and trial-bid ablations showed that earlier bidding raised the post-probe ceiling on the blocked case, while the combined rule lifted reserved-panel contribution by 299.25 units over adaptive pacing and met the delivery floor in 27 of 30 cases. [Paired experiment](../reports/iteration-42-generator.json)
