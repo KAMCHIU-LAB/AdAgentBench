@@ -2,6 +2,10 @@
 
 [简体中文](演进记录.md) · [Project overview](../README.md)
 
+## Stage 40 · Delivery headroom after recovery · 2026-12-29
+
+The archived model missed the outage delivery floor by 319 impressions, so a frozen one-event pacing menu was evaluated on new development and reserved seeds before considering more inference. The reserve rule gained 52.38 synthetic units over B on the reserved panel, while three long, thin-traffic cases missed the delivery floor even with hindsight selection from the menu. [Paired experiment](../reports/iteration-40-generator.json)
+
 ## Real-model supervision and delivery gate · 2026-12-29
 
 The rule reduced outage spend, leaving open whether model supervision could retain delivery and improve pooled contribution. Recorded 96 actual model actions on the fixed healthy/outage pair and retained the failed admission result with a zero-inference replay and action evidence. [Paired results](../reports/generator-live-agent.json)

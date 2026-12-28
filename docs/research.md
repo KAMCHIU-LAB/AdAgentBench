@@ -1,5 +1,9 @@
 # 研究核查记录
 
+## 2026-12-29 · 阶段 40 恢复后补量
+
+- 核查 Dündar、Abou Nabout 与 Skiera 的《Getting the pace right》，IJRM 43(3)，2026 年 9 月刊，DOI 10.1016/j.ijresmar.2025.09.006。论文对照按时间及流量分配的节奏，并分别考察触达与盈利。本项目借鉴分开衡量投放量和净贡献、固定简单策略对照的方法。其反事实研究使用三个广告活动数据集，本实验使用固定成交价的合成市场，只改变探测恢复确认后的出价倍率，没有采用论文的预算优化器或数据。[作者机构记录](https://research.wu.ac.at/en/publications/getting-the-pace-right-performance-of-budget-allocation-heuristic/) · [期刊书目与摘要](https://ideas.repec.org/a/eee/ijrema/v43y2026i3p693-712.html)
+
 ## 2026-12-29 · 阶段 38 模型运行证据
 
 - 2026-12-29 核查 Harness-Bench v1（2026-05-27）。原文在相同任务、预算和协议下执行模型与框架组合，保存轨迹、用量与校验结果。本项目只比较两场共享报价器的逐拍投放监督，继续以原运行轨迹与用量支持 C 的归因。当前两场均缺获授权的离线模型入口，采用冻结 A/B 的复算结果并将 C 记为缺失。[原论文](https://arxiv.org/abs/2605.27922v1)

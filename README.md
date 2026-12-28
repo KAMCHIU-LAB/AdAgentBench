@@ -117,6 +117,18 @@ python3.12 -B -m examples.generator_model_evidence --study feedback
   --verify-report reports/generator-feedback-panel.json --verify-agent reports/generator-feedback-agent.json
 ```
 
+### Recovery pacing experiment
+
+Stage 40 uses one bid multiplier for the rest of the episode, chosen at the first resume tick after the rule's recovery probe. The original generator and auction settlement remain fixed. A fixed 1.25× rule and a rule that activates 1.25× only when the remaining budget fraction covers the remaining time fraction were selected on 20 development cases. Both use the same pacing action menu. The six healthy and reporting-delay cases in the public reserved panel had no pacing event or additional spend.
+
+On 30 reserved cases, the reserve rule added 2,850 impressions, 15 mature conversions and 52.38 synthetic contribution units over health rule B. It passed the 98% delivery floor in 24 of 30 cases. Fixed pacing passed in 27 but lost 313.20 contribution units against B. Both had zero budget overruns, matched B's 243.68 outage spend and recorded a one-tick recovery delay in all 24 outage cases. Even choosing the best eligible multiplier in hindsight left three long, thin-traffic cases below the delivery floor. The 18 previsible rule disagreements had an optimistic break-even cost of 0.80 synthetic units per event, and the full panel failed admission even at zero inference cost. This experiment has zero model calls. [Stage 40 report](reports/iteration-40-generator.json)
+
+```sh
+"$ADAGENTBENCH_GENERATOR_ROOT/.venv/bin/python" -B -m examples.generator_recovery_pacing \
+  --verify-report reports/iteration-40-generator.json
+```
+
+
 ## Simulation and policy interface
 
 | Scenario | Simulated event |

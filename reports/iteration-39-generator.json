@@ -1,0 +1,40 @@
+{
+  "iteration": 39,
+  "outcome": "changed",
+  "release": true,
+  "summary": "Replayed 96 actual model supervision decisions and three model configuration choices on the frozen bidder. The model supervision failed pooled contribution and delivery gates. The configuration model matched the telemetry rule and failed the positive gain gate.",
+  "supervision_report": "reports/generator-live-agent.json",
+  "supervision_evidence": "reports/generator-live-agent-evidence.json",
+  "configuration_report": "reports/generator-feedback-agent.json",
+  "configuration_evidence": "reports/generator-feedback-agent-evidence.json",
+  "supervision_model_calls": 96,
+  "verification": {
+    "contract": "generator-supervision-v1",
+    "missing_arms": {},
+    "mode": "recorded_action_replay",
+    "model_calls_during_replay": 0,
+    "verified_runs": 6,
+    "verified_ticks": 288
+  },
+  "agent_comparison": {
+    "admitted": false,
+    "all_supervisor_decisions_valid": true,
+    "break_even_cost_per_supervisor_call": null,
+    "contribution_advantage_after_model_cost": null,
+    "contribution_advantage_before_model_cost": -24.971594073732263,
+    "contribution_totals_before_model_cost": {
+      "A": 753.1552433992433,
+      "B": 960.6903860949485,
+      "C": 935.7187920212162
+    },
+    "cost_per_supervisor_call": null,
+    "delivery_floor_pass": false
+  },
+  "prior_iteration": {
+    "report": "reports/iteration-38-generator.json",
+    "sha256": "85f4ee2b86edc99efa7e9eb9f9f1c32bc6ee1dfe82d7c68e4ac29c86555e912d"
+  },
+  "sources": [
+    "https://developers.openai.com/codex/app-server/"
+  ]
+}

@@ -117,6 +117,18 @@ python3.12 -B -m examples.generator_model_evidence --study feedback
   --verify-report reports/generator-feedback-panel.json --verify-agent reports/generator-feedback-agent.json
 ```
 
+### 恢复后补量实验
+
+阶段 40 在规则试投后的首个恢复拍选择一个出价倍率，用到该场结束。底层生成式出价器和竞价结算沿用冻结版本。固定 1.25 倍与预算规则使用同一倍率菜单，均在 20 场开发案例上选定。预算规则仅在剩余预算比例至少等于剩余时间比例时启用 1.25 倍。公开保留组的六场健康和报表延迟案例均无补量事件或额外支出。
+
+30 场保留案例中，预算规则相对 B 增加 2,850 次展示、15 次成熟转化和 52.38 合成单位净贡献，24 场达到逐场 98% 展示底线。固定补量有 27 场达标，但净贡献较 B 少 313.20。两条规则均无预算超支，故障窗消耗同为 B 的 243.68，24 场故障的恢复时延均为 1 拍。事后逐场选倍率仍有 3 场长故障、低恢复流量案例达不到展示底线。18 次可见规则分歧的乐观盈亏平衡价为每次 0.80 合成单位，整组在零推理成本下仍无法通过准入。本实验模型调用为零。[阶段 40 报告](reports/iteration-40-generator.json)
+
+```sh
+"$ADAGENTBENCH_GENERATOR_ROOT/.venv/bin/python" -B -m examples.generator_recovery_pacing \
+  --verify-report reports/iteration-40-generator.json
+```
+
+
 ## 模拟环境与策略接入
 
 | 情景 | 模拟事件 |
