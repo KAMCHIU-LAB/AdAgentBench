@@ -228,6 +228,13 @@ python3.12 -B -m examples.generator_model_evidence --study feedback
   --verify-report reports/iteration-49-generator.json
 ```
 
+阶段 50 用阶段 49 开发组冻结规则。共同的 3 倍恢复试投结束后，当拍可见平均 pValue 低于试投后首拍的 90% 时使用 2 倍，其余拍使用 3 倍。30 场新公开保留案例共获 214,174 次展示和 1,648 次成熟转化，广告费 8,203.36，故障窗消耗 244.57，成熟净贡献 8,276.64 合成单位。24 场落地页故障均于恢复后一拍成交，健康和仅报表延迟共六场均与 B 一致。28 场达到 98% 展示底线，硬超支为零，成熟净贡献比最强冻结规则少 2,282.43。即使按终局结果在同试投的三条规则中逐场择优，也只能覆盖 29 场。真实 C 缺失，调用数为零，推理延时和费用无实测。[阶段 50 配对回放](reports/iteration-50-generator.json)
+
+```sh
+"$ADAGENTBENCH_GENERATOR_ROOT/.venv/bin/python" -B -m examples.generator_recovery_quality \
+  --verify-report reports/iteration-50-generator.json
+```
+
 ## 模拟环境与策略接入
 
 | 情景 | 模拟事件 |

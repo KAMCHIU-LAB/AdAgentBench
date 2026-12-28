@@ -228,6 +228,13 @@ In the Stage 48 shortfall case, preserving all settled wins and selecting the ch
   --verify-report reports/iteration-49-generator.json
 ```
 
+Stage 50 froze a rule on the Stage 49 development cases. After the shared 3× recovery trial it used 2× on ticks whose visible mean pValue fell below 90% of the first post-trial observation, and 3× otherwise. On 30 new public reserved cases it delivered 214,174 impressions and 1,648 mature conversions, spent 8,203.36 in total and 244.57 during outages, and contributed 8,276.64 synthetic units. It first won one tick after recovery in all 24 landing outages and matched B in the six healthy and report-delay cases. It cleared the 98% floor in 28 cases with zero hard overruns and trailed the strongest frozen rule by 2,282.43 units. Even retrospective selection among the three shared-trial rules covered only 29 cases. The model arm C is missing, with zero calls and no measured inference latency or cost. [Stage 50 paired replay](reports/iteration-50-generator.json)
+
+```sh
+"$ADAGENTBENCH_GENERATOR_ROOT/.venv/bin/python" -B -m examples.generator_recovery_quality \
+  --verify-report reports/iteration-50-generator.json
+```
+
 ## Simulation and policy interface
 
 | Scenario | Simulated event |
