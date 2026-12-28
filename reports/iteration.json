@@ -1,40 +1,48 @@
 {
-  "iteration": 53,
+  "iteration": 54,
   "outcome": "experiment",
-  "summary": "Replayed the frozen combined recovery rule with each stage 52 initial pacing override.",
+  "summary": "Isolated trial and recovery suffix pacing on the stage 53 early reserve prefix.",
   "sources": [
     "https://arxiv.org/abs/2605.27811v1"
   ],
-  "contract": "generator-combined-early-pacing-v1",
+  "contract": "generator-recovery-phase-pacing-v1",
   "missing_arms": {
-    "C": "no model run under the combined early pacing contract"
+    "C": "no model run under the recovery phase pacing contract"
   },
   "model_calls": 0,
   "model_latency_ns": null,
   "model_cost": null,
-  "report": "reports/iteration-53-generator.json",
+  "report": "reports/iteration-54-generator.json",
   "development_cases": 20,
-  "strongest_frozen_control": "combined",
+  "strongest_frozen_control": "combined_early_reserve",
   "net_delta_vs_strongest_control": {
-    "combined_early_reserve": 334.83573826650354,
-    "combined_early_acceleration": -502.4337776517523
+    "combined_early_reserve": 0.0,
+    "higher_trial": 19.231889227041393,
+    "higher_suffix": -1208.6181772488226,
+    "higher_both": -1200.5462546394347
   },
   "joint_gate_pass": {
     "combined_early_reserve": false,
-    "combined_early_acceleration": false
+    "higher_trial": false,
+    "higher_suffix": false,
+    "higher_both": false
   },
-  "combined_menu_hindsight": {
+  "menu_hindsight": {
     "delivery_cases": 18,
-    "pooled_delta_at_floor": null
+    "trial_events": 16,
+    "pooled_delta_at_floor": null,
+    "optimistic_break_even_per_event": null
   },
   "delivery_passes": {
-    "combined": 18,
     "combined_early_reserve": 18,
-    "combined_early_acceleration": 18
+    "higher_trial": 18,
+    "higher_suffix": 18,
+    "higher_both": 18
   },
   "hard_overruns": {
-    "combined": 0,
     "combined_early_reserve": 0,
-    "combined_early_acceleration": 0
+    "higher_trial": 0,
+    "higher_suffix": 0,
+    "higher_both": 0
   }
 }

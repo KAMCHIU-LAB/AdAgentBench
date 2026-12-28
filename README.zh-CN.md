@@ -256,6 +256,13 @@ python3.12 -B -m examples.generator_model_evidence --study feedback
   --verify-report reports/iteration-53-generator.json
 ```
 
+阶段 54 固定净贡献最高的 0.8 倍早期预留规则，在同一组 20 场公开开发案例分别提高首次健康试投、后续恢复节奏，以及同时提高两者。仅提高试投获得 138,346 次展示、1,237 次成熟转化，广告费 5,391.04，成熟净贡献增加 19.23 合成单位。仅提高后续节奏和两者同时提高分别少贡献 1,208.62 和 1,200.55。四臂故障窗消耗均为 151.85，零硬超支，16 场故障均于恢复后一拍成交，健康和仅报表延迟场次动作与冻结对照一致。各臂均为 18/20 场达到 98% 展示门槛，展示最多的一臂在两场长故障中仍分别差 560 和 544 次。菜单没有全组达标时的推理盈亏平衡成本。真实 C 缺失，模型调用为零，推理延时和费用无实测。[阶段 54 分段结算与配对轨迹](reports/iteration-54-generator.json)
+
+```sh
+"$ADAGENTBENCH_GENERATOR_ROOT/.venv/bin/python" -B -m examples.generator_recovery_phase_pacing \
+  --verify-report reports/iteration-54-generator.json
+```
+
 ## 模拟环境与策略接入
 
 | 情景 | 模拟事件 |

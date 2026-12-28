@@ -256,6 +256,13 @@ Stage 53 replayed the same 20 public development cases with the stage 52 early m
   --verify-report reports/iteration-53-generator.json
 ```
 
+Stage 54 kept the strongest frozen 0.8× early reserve prefix and compared a 3× trial, 3× pacing after the trial, and both on the same 20 public development cases. Trial-only gained 19.23 synthetic units, with 138,346 impressions, 1,237 mature conversions and 5,391.04 in ad spend. Raising subsequent pacing cost 1,208.62 in mature net contribution, and raising both cost 1,200.55. Each arm spent 151.85 during outages, had zero hard overspend, first won one tick after recovery in all 16 outages, and preserved the reference actions in healthy and report-delay cases. Each met the 98% floor in 18/20 cases. The highest-volume variant still fell 560 and 544 impressions short in the two long outages. The menu offers no full-panel break-even inference cost. C is missing, with zero model calls and no measured inference latency or cost. [Stage 54 phase settlements and paired traces](reports/iteration-54-generator.json)
+
+```sh
+"$ADAGENTBENCH_GENERATOR_ROOT/.venv/bin/python" -B -m examples.generator_recovery_phase_pacing \
+  --verify-report reports/iteration-54-generator.json
+```
+
 ## Simulation and policy interface
 
 | Scenario | Simulated event |

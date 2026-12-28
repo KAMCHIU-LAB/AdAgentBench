@@ -2,6 +2,10 @@
 
 [简体中文](演进记录.md) · [Project overview](../README.md)
 
+## Stage 54 · Trial and subsequent recovery pacing · 2026-12-29
+
+Stage 53 left two long outages below the delivery floor, so the trial and later pacing changes were isolated under the strongest frozen early reserve rule. Trial-only added 19.23 units of mature net contribution, while all four arms met the delivery floor in 18 of 20 cases and the two accelerated suffixes reduced contribution. [Paired replay](../reports/iteration-54-generator.json)
+
 ## Stage 53 · Early pacing on the frozen combined rule · 2026-12-29
 
 Stage 52 restored delivery with acceleration and a 3× recovery schedule at a contribution cost, so the same early multipliers were replayed under the strongest frozen combined rule. The 0.8× override gained 334.84 synthetic units, with both variants missing the same two long-outage delivery floors and failing the joint gate. [Paired replay](../reports/iteration-53-generator.json)
