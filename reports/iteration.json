@@ -1,29 +1,44 @@
 {
-  "iteration": 45,
+  "iteration": 46,
   "outcome": "experiment",
-  "summary": "The shared reserve and trial leave one case below the 98% delivery floor even if every remaining opportunity is bought. A fixed 3x recovery bid passes 28 of 30 cases and loses 2144.18 in mature net contribution versus the strongest rule.",
+  "summary": "Removing the reserve improved delivery to 29 of 30 cases and lost 265.80 in mature net contribution. Combining it with a larger trial left a 7-impression gap even at the remaining cheapest-first delivery ceiling. No candidate passed the joint gate.",
   "sources": [
     "https://arxiv.org/abs/2605.27811v1"
   ],
-  "contract": "generator-recovery-headroom-v1",
-  "report": "reports/iteration-45-generator.json",
+  "contract": "generator-recovery-trial-v1",
+  "report": "reports/iteration-46-generator.json",
   "missing_arms": {
-    "C": "no model run under the shared-prefix diagnostic contract"
+    "C": "no model run under the recovery trial contract"
   },
   "model_calls": 0,
   "model_latency_ns": null,
   "model_cost": null,
   "test_summary": {
     "cases": 30,
-    "strongest_frozen_control": "combined",
-    "candidate_delivery_passes": 28,
-    "candidate_hard_overruns": 0,
-    "candidate_net_delta": -2144.180819807274,
-    "positive_gate": false,
-    "menu_bound": {
+    "strongest_frozen_control": "expanded",
+    "candidates": {
+      "no_reserve": {
+        "delivery_passes": 29,
+        "hard_overruns": 0,
+        "net_delta": -265.8029944042937,
+        "positive_gate": false
+      },
+      "larger_trial": {
+        "delivery_passes": 28,
+        "hard_overruns": 0,
+        "net_delta": -41.50665181113254,
+        "positive_gate": false
+      },
+      "both": {
+        "delivery_passes": 29,
+        "hard_overruns": 0,
+        "net_delta": -307.17358912793316,
+        "positive_gate": false
+      }
+    },
+    "trial_routing_bound": {
       "eligible_cases": 28,
       "recovery_events": 24,
-      "eligible_cases_at_stage_44_trigger": 27,
       "net_headroom_over_best_rule": null,
       "optimistic_break_even_per_recovery": null
     }

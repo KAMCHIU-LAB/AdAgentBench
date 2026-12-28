@@ -184,6 +184,17 @@ python3.12 -B -m examples.generator_model_evidence --study feedback
   --verify-report reports/iteration-45-generator.json
 ```
 
+### 预算预留与首次恢复试投倍率
+
+阶段 46 在 20 场开发案例上选定 1 倍试投，随后用新公开保留种子的 30 场案例检验三条规则，恢复后均沿用同一逐拍节奏。最强冻结规则有 28 场达到 98% 展示底线，成熟净贡献为 11,184.86。取消预留后达标 29 场，净贡献少 265.80 合成单位。仅加大试投达标 28 场，少 41.51。两项同时启用达标 29 场，少 307.17。各臂零硬超支，各监督规则在 24 场故障中均于恢复后一拍成交。
+
+剩余的长故障案例中，两项同时调整实跑 7,820 次展示，底线为 8,152。即使试投后按最低价格购买剩余机会，上界也只有 8,145。保持相同预留，在两个试投倍率间事后择优仍只能覆盖 28/30 场。真实 C 缺失，模型调用为零，推理延时和费用无实测。报告保留逐场展示、成熟转化、广告费、故障窗消耗、恢复时延与成熟净贡献。[阶段 46 配对报告](reports/iteration-46-generator.json)
+
+```sh
+"$ADAGENTBENCH_GENERATOR_ROOT/.venv/bin/python" -B -m examples.generator_recovery_trial \
+  --verify-report reports/iteration-46-generator.json
+```
+
 ## 模拟环境与策略接入
 
 | 情景 | 模拟事件 |

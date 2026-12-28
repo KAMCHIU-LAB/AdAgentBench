@@ -184,6 +184,17 @@ For seed 27239, the combined rule's ceiling falls from 8,435 before the trial to
   --verify-report reports/iteration-45-generator.json
 ```
 
+### Budget reserve and first-healthy trial size
+
+Stage 46 selected a 1× trial on 20 development cases and evaluated three rule variants on 30 new cases with public reserved seeds. All variants shared the same post-trial adaptive pacing. The strongest frozen rule passed the 98% delivery floor in 28 cases and earned 11,184.86 in mature net contribution. Removing the reserve raised delivery to 29 passes and reduced contribution by 265.80 synthetic units. A larger trial alone passed 28 cases and lost 41.51. Combining both changes passed 29 and lost 307.17. There were zero hard overruns, and all rule supervisors recorded a recovery win one tick after each of the 24 outages.
+
+In the remaining long-outage case, the combined change reached 7,820 impressions against a floor of 8,152. After the trial, even the cheapest-first ceiling was 8,145. At a fixed reserve, hindsight routing between the two trial sizes covered 28 of 30 cases. C is missing, with zero model calls and no measured inference latency or cost. The report includes per-case impressions, mature conversions, ad spend, outage spend, recovery delay and mature net contribution. [Stage 46 paired replay](reports/iteration-46-generator.json)
+
+```sh
+"$ADAGENTBENCH_GENERATOR_ROOT/.venv/bin/python" -B -m examples.generator_recovery_trial \
+  --verify-report reports/iteration-46-generator.json
+```
+
 ## Simulation and policy interface
 
 | Scenario | Simulated event |

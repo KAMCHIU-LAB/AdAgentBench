@@ -2,6 +2,10 @@
 
 [简体中文](演进记录.md) · [Project overview](../README.md)
 
+## Stage 46 · Budget reserve and first-healthy trial size · 2026-12-29
+
+Stage 45 exposed a delivery limit after a fixed recovery trial, so Stage 46 separated reserve and trial size while freezing the later pacing rule. On 30 new reserved cases, removing the reserve raised delivery passes from 28 to 29 and cost 265.80 in mature net contribution, while combining it with a larger trial still left one case below the floor even under a cheapest-first bound. [Paired replay](../reports/iteration-46-generator.json)
+
 ## Stage 45 · Delivery headroom after the recovery trial · 2026-12-29
 
 Stage 44 left three delivery misses, so Stage 45 measured the effect of the settled reserve and trial and replayed a fixed 3× bid from the same recovery observation. One case was already 269 impressions below the floor even with all remaining traffic, and the fixed rule passed 28 of 30 cases while losing 2,144.18 in mature net contribution against the combined rule. [Diagnostic replay](../reports/iteration-45-generator.json)
