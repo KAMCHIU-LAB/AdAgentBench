@@ -173,6 +173,17 @@ On 30 cases with separate public seeds, the trigger fired once and added 498 imp
   --verify-report reports/iteration-44-generator.json
 ```
 
+### Delivery headroom after the recovery trial
+
+Stage 45 reuses the 30 Stage 44 cases as a diagnostic panel. It keeps each settled prefix and computes a cheapest-first ceiling before and after the trial. The evaluator also filters opportunities using the frozen generator's maximum proposal at 2× and 3×. These bounds use future prices and relax settlement order and subsequent proposal draws.
+
+For seed 27239, the combined rule's ceiling falls from 8,435 before the trial to 8,147 afterward, 269 below the 98% floor. Every remaining opportunity fits within the budget, so a higher bid after the trial cannot close this gap. A fixed 3× bid with the identical reserve and trial reached 214,924 impressions and 1,923 mature conversions, with 8,230.88 in ad spend and 10,999.12 in mature net contribution. It passed 28 of 30 cases with zero hard overruns and earned 2,144.18 fewer synthetic units than the combined rule. Both rules spent 207.48 during outages, recorded recovery wins one tick after all 24 outages, and had identical healthy and reporting-delay traces. Hindsight selection among the three shared-prefix rules still covered only 28 cases. C is missing and the experiment recorded zero model calls. [Stage 45 diagnostic report](reports/iteration-45-generator.json)
+
+```sh
+"$ADAGENTBENCH_GENERATOR_ROOT/.venv/bin/python" -B -m examples.generator_recovery_headroom \
+  --verify-report reports/iteration-45-generator.json
+```
+
 ## Simulation and policy interface
 
 | Scenario | Simulated event |

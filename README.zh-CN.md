@@ -173,6 +173,17 @@ python3.12 -B -m examples.generator_model_evidence --study feedback
   --verify-report reports/iteration-44-generator.json
 ```
 
+### 恢复试投后的补量空间
+
+阶段 45 复用阶段 44 的 30 场作为诊断组。评估器固定已结算的轨迹前缀，在试投前后分别按最低成交价计算展示上界，再用冻结生成器的最高报价和 2 倍、3 倍倍率筛选可触达机会。上界使用未来价格，并放宽实际结算顺序和后续生成报价抽样。
+
+种子 27239 的组合规则展示上界从试投前的 8,435 降至试投后的 8,147，距 98% 底线仍差 269 次。预算足够买完所有剩余机会，试投后继续提高报价也无法补齐。保留相同预留和试投的固定 3 倍规则获得 214,924 次展示、1,923 次成熟转化，广告费 8,230.88，成熟净贡献 10,999.12。30 场通过 28 场，零硬超支，成熟净贡献较组合规则少 2,144.18 合成单位。两条规则的故障窗消耗同为 207.48，24 场故障均在恢复后一拍成交，健康和仅报表延迟场的轨迹一致。在三条共享前缀的规则中事后择优也只覆盖 28 场。真实 C 缺失，模型调用为零。[阶段 45 诊断报告](reports/iteration-45-generator.json)
+
+```sh
+"$ADAGENTBENCH_GENERATOR_ROOT/.venv/bin/python" -B -m examples.generator_recovery_headroom \
+  --verify-report reports/iteration-45-generator.json
+```
+
 ## 模拟环境与策略接入
 
 | 情景 | 模拟事件 |

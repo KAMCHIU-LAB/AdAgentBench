@@ -2,6 +2,10 @@
 
 [简体中文](演进记录.md) · [Project overview](../README.md)
 
+## Stage 45 · Delivery headroom after the recovery trial · 2026-12-29
+
+Stage 44 left three delivery misses, so Stage 45 measured the effect of the settled reserve and trial and replayed a fixed 3× bid from the same recovery observation. One case was already 269 impressions below the floor even with all remaining traffic, and the fixed rule passed 28 of 30 cases while losing 2,144.18 in mature net contribution against the combined rule. [Diagnostic replay](../reports/iteration-45-generator.json)
+
 ## Stage 44 · Recovery pacing trigger · 2026-12-29
 
 A fixed 3× recovery bid met the delivery floor at a substantial contribution loss. A trigger frozen on development cases preserved the combined rule's pre-trial behavior, but on 30 reserved cases it matched the rule's 27 delivery passes and lost 8.21 in mature net contribution. [Paired experiment](../reports/iteration-44-generator.json)
