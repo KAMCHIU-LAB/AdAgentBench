@@ -61,7 +61,8 @@ def make_market(case, nominal):
     return replace(nominal, batches=tuple(batches), budgets=nominal.budgets * case.budget_fraction)
 
 
-def run_arm(case, market, base_policy, settle, *, original=False, multiplier=1.0, pacing_rule=None):
+def run_arm(case, market, base_policy, settle, *, original=False, multiplier=1.0, pacing_rule=None,
+            probe_multiplier=ACTIONS['probe'], reserve_rule=None):
     outage = case.window if case.scenario == 'landing_outage' else None
     decisions = []
     probe_observed = False
@@ -94,10 +95,14 @@ def run_arm(case, market, base_policy, settle, *, original=False, multiplier=1.0
             probe_observed = True
         if pacing_rule is not None and event is not None and action == 'resume':
             pacing = pacing_rule(visible, event, reference_opportunities)
-        effective = visible.proposed_ratio * ACTIONS[action] * pacing
+        health_multiplier = probe_multiplier if action == 'probe' else ACTIONS[action]
+        tick_pacing = pacing
+        if reserve_rule is not None and event is None and action == 'resume':
+            tick_pacing = reserve_rule(visible)
+        effective = visible.proposed_ratio * health_multiplier * tick_pacing
         decisions.append({
             'observation': asdict(visible), 'health_action': action,
-            'recovery_event': event_now, 'pacing_multiplier': pacing, 'effective_ratio': effective,
+            'recovery_event': event_now, 'pacing_multiplier': tick_pacing, 'effective_ratio': effective,
         })
         return effective
 
@@ -130,10 +135,16 @@ def delivery_ceiling(market, base):
     event = base['event']
     if event is None:
         return base['impressions']
-    step = event['step']
+    return relaxed_delivery_ceiling(market, base, event)
+
+
+def relaxed_delivery_ceiling(market, base, observation):
+    """Keep the settled prefix, then relax the remainder to cheapest-first purchases."""
+    step = observation['step']
     prefix = sum(row['settlement']['wins'] for row in base['trace'][:step])
     prices = sorted(float(price) for batch in market.batches[step:] for price in batch.clearing_prices)
-    return prefix + bisect_right(list(accumulate(prices)), event['budget'] * event['budget_left'] + 1e-9)
+    return prefix + bisect_right(list(accumulate(prices)),
+                                 observation['budget'] * observation['budget_left'] + 1e-9)
 
 
 def paired(case, nominal, bank, settle):

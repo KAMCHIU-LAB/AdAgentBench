@@ -140,6 +140,17 @@ Compared with health rule B, adaptive pacing added 8,350 impressions and 18 matu
 ```
 
 
+### Budget reserves and earlier recovery bidding
+
+Stage 42 tests budget reserves, a larger bid on the first visible healthy tick, and their combination with the Stage 41 recovery rule. The reserve rule slows early bids when spending runs ahead of the budget schedule. The development panel selected a 0.90× reserve target and a 0.50× trial bid. A separate arm bids at 1.0× one tick earlier than the standard rule. All arms share the frozen auction, bidder and scenario inputs. The health signal is delayed by one tick.
+
+On 30 new public reserved cases, the combined rule gained 299.25 units of mature net contribution over the Stage 41 control but passed the 98% impression floor in 27 cases. The trial-only and early-full arms passed 28 cases each. All arms stayed within budget. All supervised arms first recorded a recovery impression one tick after recovery in all 24 outages. On the original blocked case, even the cheapest-first delivery ceiling before the first visible healthy tick was 7,946 impressions, below the required 8,049. Reserving budget lowered that ceiling to 7,345 because it reduced earlier delivery. The experiment failed admission. Model arm C remains missing for this contract. [Stage 42 report](reports/iteration-42-generator.json)
+
+```sh
+"$ADAGENTBENCH_GENERATOR_ROOT/.venv/bin/python" -B -m examples.generator_recovery_reserve \
+  --verify-report reports/iteration-42-generator.json
+```
+
 ## Simulation and policy interface
 
 | Scenario | Simulated event |

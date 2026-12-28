@@ -2,6 +2,10 @@
 
 [简体中文](演进记录.md) · [Project overview](../README.md)
 
+## Stage 42 · Budget reserves and earlier recovery bidding · 2026-12-29
+
+The previous probe left a long, thin-traffic outage below the delivery floor even under relaxed purchasing. The reserve and trial-bid ablations showed that earlier bidding raised the post-probe ceiling on the blocked case, while the combined rule lifted reserved-panel contribution by 299.25 units over adaptive pacing and met the delivery floor in 27 of 30 cases. [Paired experiment](../reports/iteration-42-generator.json)
+
 ## Stage 41 · Per-tick recovery pacing · 2026-12-29
 
 One-time pacing left long, thin-traffic recovery cases below the delivery floor, so a traffic-adjusted budget rule was frozen on development seeds and replayed with the same pacing permissions as both event-level controls. It passed 27 of 30 reserved cases and lost 109.62 synthetic contribution units against B, and one case had a relaxed post-probe delivery ceiling below the required floor. [Paired experiment](../reports/iteration-41-generator.json)

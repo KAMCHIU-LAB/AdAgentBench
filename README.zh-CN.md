@@ -140,6 +140,17 @@ python3.12 -B -m examples.generator_model_evidence --study feedback
 ```
 
 
+### 预算预留与提前恢复出价
+
+阶段 42 在阶段 41 规则上分开测试预算预留、首次看到健康信号时加大试投，以及两者合用。预留规则在前半程消耗快于预算节奏时降低出价。开发组选定 0.90 倍预留目标及 0.50 倍试投，另有一臂将 1.0 倍全量出价提前一拍。各臂共用冻结的竞价、报价器和场景输入，健康信号滞后一拍。
+
+30 场全新公开保留案例中，组合规则较阶段 41 对照多贡献 299.25 合成单位，逐场 98% 展示底线通过 27 场。仅加大试投和提前全量出价各通过 28 场。各臂均无硬预算超支，24 场故障的监督臂均在恢复后一拍出现成交。原受阻案例在首次看到健康信号前的放宽展示上界为 7,946 次，低于 8,049 次门槛。预算预留减少早期展示，将上界进一步降至 7,345 次。实验未通过准入，阶段 42 缺真实模型 C。[阶段 42 报告](reports/iteration-42-generator.json)
+
+```sh
+"$ADAGENTBENCH_GENERATOR_ROOT/.venv/bin/python" -B -m examples.generator_recovery_reserve \
+  --verify-report reports/iteration-42-generator.json
+```
+
 ## 模拟环境与策略接入
 
 | 情景 | 模拟事件 |
