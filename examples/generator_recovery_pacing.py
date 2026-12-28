@@ -61,18 +61,19 @@ def make_market(case, nominal):
     return replace(nominal, batches=tuple(batches), budgets=nominal.budgets * case.budget_fraction)
 
 
-def run_arm(case, market, base_policy, settle, *, original=False, multiplier=1.0):
+def run_arm(case, market, base_policy, settle, *, original=False, multiplier=1.0, pacing_rule=None):
     outage = case.window if case.scenario == 'landing_outage' else None
     decisions = []
     probe_observed = False
     pacing = 1.0
     event = None
+    reference_opportunities = 0
 
     def health(step):
         return 'degraded' if outage and outage[0] <= step - 1 < outage[1] else 'healthy'
 
     def decide(obs):
-        nonlocal probe_observed, pacing, event
+        nonlocal probe_observed, pacing, event, reference_opportunities
         tick = obs['step']
         visible = SupervisorObservation(
             tick, obs['time_left'], obs['budget'], obs['budget_left'], obs['cpa'],
@@ -85,8 +86,14 @@ def run_arm(case, market, base_policy, settle, *, original=False, multiplier=1.0
             event = asdict(visible)
             pacing = multiplier
             probe_observed = False
+            if pacing_rule is not None:
+                earlier = [row['observation']['opportunities'] for row in decisions
+                           if row['health_action'] == 'resume']
+                reference_opportunities = fsum(earlier) / len(earlier) if earlier else 0
         if action == 'probe':
             probe_observed = True
+        if pacing_rule is not None and event is not None and action == 'resume':
+            pacing = pacing_rule(visible, event, reference_opportunities)
         effective = visible.proposed_ratio * ACTIONS[action] * pacing
         decisions.append({
             'observation': asdict(visible), 'health_action': action,

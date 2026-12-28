@@ -128,6 +128,17 @@ On 30 reserved cases, the reserve rule added 2,850 impressions, 15 mature conver
   --verify-report reports/iteration-40-generator.json
 ```
 
+### Per-tick recovery pacing
+
+Stage 41 gives each pacing rule the same bid multipliers after the recovery probe. The adaptive rule rechecks visible traffic, remaining budget and remaining time each tick. Its threshold was selected on 20 development cases and frozen before replaying 30 new public reserved cases.
+
+Compared with health rule B, adaptive pacing added 8,350 impressions and 18 mature conversions, spent 289.62 more on ads and lost 109.62 synthetic units of net contribution. It met the 98% impression floor in 27/30 cases, compared with 21/30 for B and 26/30 for fixed pacing. No arm exceeded the hard budget. The adaptive rule matched B's 262.90 outage spend and one-tick recovery delay in all 24 outage cases. The six healthy and reporting-delay cases matched B tick for tick. In one long, thin-traffic case, even buying the cheapest remaining opportunities after the shared probe could not reach the delivery floor. The experiment failed admission and has zero model calls. [Stage 41 report](reports/iteration-41-generator.json)
+
+```sh
+"$ADAGENTBENCH_GENERATOR_ROOT/.venv/bin/python" -B -m examples.generator_adaptive_recovery \
+  --verify-report reports/iteration-41-generator.json
+```
+
 
 ## Simulation and policy interface
 

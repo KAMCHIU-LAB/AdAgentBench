@@ -128,6 +128,17 @@ python3.12 -B -m examples.generator_model_evidence --study feedback
   --verify-report reports/iteration-40-generator.json
 ```
 
+### 恢复后逐拍补量
+
+阶段 41 给各补量规则相同的试投后出价倍率权限。自适应规则每拍依据可见流量、剩余预算和时间调整倍率。在 20 场开发案例选定阈值后冻结，再回放 30 场全新的公开保留案例。
+
+相比健康监督 B，逐拍补量多获 8,350 次展示和 18 次成熟转化，广告费增加 289.62，净贡献减少 109.62 合成单位。逐场 98% 展示底线通过 27/30 场，B 为 21/30，固定补量为 26/30。各策略均无硬预算超支。逐拍规则与 B 的故障消耗同为 262.90，24 场故障均在恢复后一拍成交。六场健康和报表延迟案例逐拍与 B 一致。一场长故障低流量案例在共同试投后即使优先买入最便宜的剩余机会，也达不到展示底线。本轮未通过准入，模型调用为零。[阶段 41 报告](reports/iteration-41-generator.json)
+
+```sh
+"$ADAGENTBENCH_GENERATOR_ROOT/.venv/bin/python" -B -m examples.generator_adaptive_recovery \
+  --verify-report reports/iteration-41-generator.json
+```
+
 
 ## 模拟环境与策略接入
 

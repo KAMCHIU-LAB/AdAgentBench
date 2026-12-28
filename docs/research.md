@@ -1,5 +1,9 @@
 # 研究核查记录
 
+## 2026-12-29 · 阶段 41 逐拍恢复节奏
+
+- 核查 Dündar、Abou Nabout 与 Skiera 的《Getting the pace right》期刊原文，IJRM 43(3)，2026 年 9 月刊，DOI 10.1016/j.ijresmar.2025.09.006。原文比较按时间和流量分配预算的规则，在三个广告活动数据集上做反事实分析，并分别衡量触达与盈利。本轮采用流量调整预算节奏的思路，仅使用可见当拍量和历史参考量，冻结阈值后在独立合成种子评估展示和净贡献。实验使用冻结单席竞价与试投后的离散倍率，未引入论文的流量预测、优化器或广告活动数据。[期刊原文](https://www.sciencedirect.com/science/article/pii/S0167811625000850)
+
 ## 2026-12-29 · 阶段 40 恢复后补量
 
 - 核查 Dündar、Abou Nabout 与 Skiera 的《Getting the pace right》，IJRM 43(3)，2026 年 9 月刊，DOI 10.1016/j.ijresmar.2025.09.006。论文对照按时间及流量分配的节奏，并分别考察触达与盈利。本项目借鉴分开衡量投放量和净贡献、固定简单策略对照的方法。其反事实研究使用三个广告活动数据集，本实验使用固定成交价的合成市场，只改变探测恢复确认后的出价倍率，没有采用论文的预算优化器或数据。[作者机构记录](https://research.wu.ac.at/en/publications/getting-the-pace-right-performance-of-budget-allocation-heuristic/) · [期刊书目与摘要](https://ideas.repec.org/a/eee/ijrema/v43y2026i3p693-712.html)
