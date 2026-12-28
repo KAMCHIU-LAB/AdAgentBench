@@ -1,33 +1,45 @@
 {
-  "iteration": 48,
+  "iteration": 49,
   "outcome": "experiment",
-  "summary": "The same-cap fixed recovery rule recovered 142 of the 201 missing impressions in the Stage 47 anchor, where purchase order explained zero. On the reused 30-case panel it passed 29 delivery gates with zero hard overruns and lost 2369.84 synthetic units against the strongest frozen control.",
+  "summary": "On 20 new development cases, both 3x recovery rules met delivery with zero hard overruns but lost net contribution against the strongest frozen rule. The Stage 48 anchor can fill 59 impressions for 1.44 synthetic units under hindsight selection that preserves settled wins.",
   "sources": [
     "https://arxiv.org/abs/2605.27811v1"
   ],
-  "contract": "generator-recovery-settlement-v1",
-  "report": "reports/iteration-48-generator.json",
+  "contract": "generator-recovery-economics-v1",
+  "report": "reports/iteration-49-generator.json",
   "missing_arms": {
-    "C": "no model run under the post-trial settlement audit contract"
+    "C": "no model run under the recovery economics audit contract"
   },
   "model_calls": 0,
   "model_latency_ns": null,
   "model_cost": null,
-  "test_summary": {
-    "cases": 30,
-    "reference_arm": "trial_3x",
-    "candidate": "fixed_3x_suffix",
+  "development_summary": {
+    "cases": 20,
     "strongest_frozen_control": "combined",
-    "delivery_passes": 29,
-    "hard_overruns": 0,
-    "net_delta": -2369.8448694023664,
-    "positive_gate": false,
-    "routing_bound": {
-      "eligible_cases": 29,
-      "recovery_events": 24,
-      "covered_cases_delta_over_strongest_control": -1163.444502058145,
-      "net_headroom_over_strongest_control": null,
-      "optimistic_break_even_per_recovery": null
+    "fixed_3x_delivery_passes": 20,
+    "fixed_3x_hard_overruns": 0,
+    "fixed_3x_net_delta": -2097.0166827654557,
+    "bounds": {
+      "fixed_3x_quotes": {
+        "eligible_cases": 20,
+        "recovery_events": 16,
+        "covered_cases_delta": 4021.142825428484,
+        "pooled_delta": 4021.142825428484,
+        "optimistic_break_even_per_event": 251.32142658928024
+      },
+      "unrestricted_quotes": {
+        "eligible_cases": 20,
+        "recovery_events": 16,
+        "covered_cases_delta": 5034.775663485714,
+        "pooled_delta": 5034.775663485714,
+        "optimistic_break_even_per_event": 314.67347896785714
+      }
     }
+  },
+  "anchor_add_on": {
+    "shortfall": 59,
+    "unused_budget": 22.3335759975555,
+    "minimum_extra_spend": 1.4384874069478384,
+    "affordable_with_unrestricted_quotes": true
   }
 }

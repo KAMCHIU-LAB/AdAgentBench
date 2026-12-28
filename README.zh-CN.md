@@ -217,6 +217,17 @@ python3.12 -B -m examples.generator_model_evidence --study feedback
   --verify-report reports/iteration-48-generator.json
 ```
 
+### 试投后的补量经济账
+
+阶段 49 在 20 场新公开开发案例复跑五臂。两条 3 倍试投规则均逐场达到 98% 展示底线，硬超支为零。自适应后缀获得 144,533 次展示、1,336 次成熟转化，广告费 5,502.75，成熟净贡献 7,857.25。固定后缀获得 145,943 次展示、1,227 次成熟转化，广告费 5,514.99，成熟净贡献 6,755.01。两臂故障窗消耗均为 150.51，16 场故障均于恢复后一拍成交。最强冻结规则成熟净贡献为 8,852.03，有 18 场达到展示底线。
+
+保留阶段 48 欠量场的全部已结算成交，事后选择最便宜的 59 次未购机会需再花 1.44，剩余预算为 22.33。这 59 次机会均超出实跑 3 倍报价的成交范围。在开发组，按实跑 3 倍报价资格事后择购，较最强冻结规则的成熟净贡献上限高 4,021.14，解除报价限制后高 5,034.78。两个上限均依赖最终成交价、成熟转化标签和逐机会选择。实验只覆盖开发案例。真实 C 缺失，调用数为零，推理延时和费用无实测。[阶段 49 审计与配对轨迹](reports/iteration-49-generator.json)
+
+```sh
+"$ADAGENTBENCH_GENERATOR_ROOT/.venv/bin/python" -B -m examples.generator_recovery_economics \
+  --verify-report reports/iteration-49-generator.json
+```
+
 ## 模拟环境与策略接入
 
 | 情景 | 模拟事件 |

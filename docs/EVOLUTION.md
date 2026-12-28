@@ -2,6 +2,10 @@
 
 [简体中文](演进记录.md) · [Project overview](../README.md)
 
+## Stage 49 · Cost of closing the recovery delivery gap · 2026-12-29
+
+The Stage 48 miss needed at least 59 purchases outside the realized 3× quotes, with a hindsight minimum of 1.44 units to add them while preserving settled wins. Both frozen 3× rules met delivery on 20 new development cases and trailed the strongest control on net contribution, so the audit confines the remaining opportunity to bounds with final price and conversion knowledge. [Paired replay and economic bounds](../reports/iteration-49-generator.json)
+
 ## Stage 48 · Recovery quotes and settlement order · 2026-12-29
 
 Stage 47 left a 201-impression miss after the 3× recovery trial, despite budget remaining. The quote audit found zero recovery losses from budget order in that case, and a same-cap fixed rule regained 142 impressions while losing 2,369.84 units against the strongest control across the reused panel. [Diagnostic replay](../reports/iteration-48-generator.json)

@@ -217,6 +217,17 @@ The fixed rule passed the 98% floor in 29 of 30 cases, with 216,857 impressions,
   --verify-report reports/iteration-48-generator.json
 ```
 
+### Post-trial delivery economics
+
+Stage 49 replayed five frozen arms on 20 new public development cases. Both 3× trial rules met the 98% delivery floor in all 20 with zero hard overruns. The adaptive suffix delivered 144,533 impressions and 1,336 mature conversions, spent 5,502.75 and contributed 7,857.25. The fixed suffix delivered 145,943 impressions and 1,227 mature conversions, spent 5,514.99 and contributed 6,755.01. Both spent 150.51 in outage windows and first won one tick after recovery in all 16 outages. The strongest frozen rule contributed 8,852.03 and met the delivery floor in 18 cases.
+
+In the Stage 48 shortfall case, preserving all settled wins and selecting the cheapest 59 unbought opportunities would cost 1.44 of the 22.33 remaining budget. All 59 would need eligibility beyond the realized 3× quotes. Across the development panel, the evaluator could gain 4,021.14 units over the strongest frozen rule through perfect purchase selection at realized 3× quotes, or 5,034.78 with the quote restriction removed. Both figures rely on final prices, mature conversion labels and individual auction selection. The study used development cases only. The model arm C is missing, with zero calls and no measured inference latency or cost. [Stage 49 audit and paired traces](reports/iteration-49-generator.json)
+
+```sh
+"$ADAGENTBENCH_GENERATOR_ROOT/.venv/bin/python" -B -m examples.generator_recovery_economics \
+  --verify-report reports/iteration-49-generator.json
+```
+
 ## Simulation and policy interface
 
 | Scenario | Simulated event |
