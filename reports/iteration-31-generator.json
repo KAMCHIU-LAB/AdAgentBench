@@ -1,0 +1,25 @@
+{
+  "iteration": 31,
+  "outcome": "changed",
+  "summary": "Require an explicit authorized generator checkout for frozen A/B and future A/B/C runs and for offline audit.",
+  "public_report": "reports/generator-public-replay.json",
+  "synthetic_report": "reports/generator-supervision.json",
+  "missing_arms": [
+    "C"
+  ],
+  "agent_comparison": null,
+  "audit": {
+    "contract": "generator-supervision-v1",
+    "missing_arms": {
+      "C": "no authorized offline model supervisor configured"
+    },
+    "mode": "recorded_action_replay",
+    "model_calls_during_replay": 0,
+    "verified_runs": 4,
+    "verified_ticks": 192
+  },
+  "sources": [
+    "https://arxiv.org/abs/2602.14257v2",
+    "https://docs.python.org/3.12/library/argparse.html#argparse.ArgumentParser.error"
+  ]
+}

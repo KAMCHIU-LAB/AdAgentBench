@@ -26,3 +26,4 @@ jobs:
           python3.12 -B -m adagentbench.economics --json --split eval --seeds 24 | cmp - reports/economics.json
           python3.12 -B -m adagentbench.delivery --input examples/delivery_fixture.csv --source synthetic --currency CNY --as-of 2026-12-20 --maturity-days 30 --json | cmp - reports/delivery-example.json
           python3.12 -B -m examples.volume_guard_bid | cmp - reports/economics-volume-guard.json
+          python3.12 -B -m examples.generator_model_evidence --study feedback

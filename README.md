@@ -55,14 +55,14 @@ python3.12 -B -m examples.daypart_pacing | cmp - reports/economics-daypart-pacin
 
 ### Frozen bidder supervision
 
-The [stage 26 runner](examples/generator_supervision.py) uses an authorized frozen generator checkout and its existing Python environment to run the original generator with the same settlement under A (unmodified) and B (rule supervisor). Set `ADAGENTBENCH_GENERATOR_ROOT` to that checkout; its source and weights are not included in this public repository, so this optional integration requires local access. The rest of the synthetic benchmark runs from a clean clone. It reproduces the [public replay](reports/generator-public-replay.json) and records separate [synthetic healthy and outage traces](reports/generator-supervision.json). Arm C awaits an authorized local model. An adapter implements `--agent MODULE:FACTORY --model-id VERSION`. The factory creates one supervisor per case, which receives a `SupervisorObservation` each tick and returns `pause`, `probe` or `resume`. An optional `--cost-per-call` supplies cost in synthetic auction units.
+The [stage 26 runner](examples/generator_supervision.py) uses an authorized frozen generator checkout and its existing Python environment to run the original generator with the same settlement under A (unmodified) and B (rule supervisor). Set `ADAGENTBENCH_GENERATOR_ROOT` to that checkout; its source and weights are not included in this public repository, so this optional integration requires local access. The frozen runner requires this variable and reports a configuration error for a missing or invalid checkout. The rest of the synthetic benchmark runs from a clean clone. It reproduces the [public replay](reports/generator-public-replay.json) and records separate [synthetic healthy and outage traces](reports/generator-supervision.json). Arm C awaits an authorized local model. An adapter implements `--agent MODULE:FACTORY --model-id VERSION`. The factory creates one supervisor per case, which receives a `SupervisorObservation` each tick and returns `pause`, `probe` or `resume`. An optional `--cost-per-call` supplies cost in synthetic auction units.
 
 ```sh
 export ADAGENTBENCH_GENERATOR_ROOT="/path/to/authorized-generator-checkout"
 "$ADAGENTBENCH_GENERATOR_ROOT/.venv/bin/python" -B -m examples.generator_supervision | cmp - reports/generator-supervision.json
 ```
 
-[Stage 27](reports/iteration-27-generator.json) adds a JSON process entry for a trusted local model. The runner writes one request per tick with `protocol_version: "generator-supervisor-process-v1"`, `observation` (the same visible fields as B), and `actions`. The worker returns one JSON object with the same `protocol_version` and an `action`. Each request starts a fresh process with an empty environment. The default deadline is 1 second, and the byte limits are 16,384 for input and 4,096 for output. A failed exchange applies `pause` for that tick and records the reason. Decision latency includes process startup. Supply a worker that makes one inference call per decision for per-call cost accounting. Use paths and arguments suitable for recording in the report.
+[Stage 27](reports/iteration-27-generator.json) adds a JSON process entry for a trusted local model. The runner writes one request per tick with `protocol_version: "generator-supervisor-process-v1"`, `observation` (the same visible fields as B), and `actions`. The worker returns one JSON object with the same `protocol_version` and an `action`. Each request starts a fresh process with an empty environment. The default deadline is 1 second, and the byte limits are 16,384 for input and 4,096 for output. A failed exchange applies `pause` for that tick and records the reason. Decision latency includes process startup. Supply a worker that makes one inference call per decision for per-call cost accounting. The report includes the transport, protocol version, deadline, byte limits and fallback. The launch command stays local. Use a shareable version identifier for the model or rule diagnostic.
 
 ```sh
 "$ADAGENTBENCH_GENERATOR_ROOT/.venv/bin/python" -B -m examples.generator_supervision \
@@ -73,16 +73,42 @@ export ADAGENTBENCH_GENERATOR_ROOT="/path/to/authorized-generator-checkout"
 
 For a completed A/B/C comparison, `admitted` is false if any supervisor decision fails, either case falls below 98% of A or B impressions, or pooled net contribution cannot strictly beat both controls even at zero call cost. With those gates satisfied, unknown pricing leaves `admitted` null and the break-even cost is reported per call. A strictly positive gain requires a price below that break-even value. [Stage 29 gate verification](reports/iteration-29-generator.json)
 
-Stage 30 adds offline verification of saved synthetic reports. The frozen runner regenerates A and B and replays recorded supervised actions through the original bidder and settlement engine. It checks each tick's observation and settlement, the final metrics and any comparison verdict. The command exits nonzero on a mismatch. Model identity, per-tick latency and supplied price require evidence from the original run. [Stage 30 report](reports/iteration.json)
+Stage 30 adds offline verification of saved synthetic reports. The frozen runner regenerates A and B and replays recorded supervised actions through the original bidder and settlement engine. It checks each tick's observation and settlement, the final metrics and any comparison verdict. The command exits nonzero on a mismatch. Model identity, per-tick latency and supplied price require evidence from the original run. [Stage 30 report](reports/iteration-30-generator.json)
 
 ```sh
 "$ADAGENTBENCH_GENERATOR_ROOT/.venv/bin/python" -B -m examples.generator_supervision --verify-report reports/generator-supervision.json
 ```
 
-Run the two-case transport test with the existing sibling environment to verify the rule fixture against B and replay the malformed-response fallback.
+A Python supervisor that raises an exception while deciding records `supervisor_error` and pauses for that tick. The paired run continues, and the trace records the status and latency while keeping exception details local. The tests cover both transports, including a rule diagnostic with one failed decision and a case where every decision fails. [Stage 33 verification](reports/iteration-33-generator.json)
+
+If the Python factory raises while initializing a case, the runner records `supervisor_init_error` under `supervisor_setup_errors`. Both controls and the other case still run. The failed case makes zero supervisor decisions. If model initialization fails, the paired comparison stays empty. Saved reports with this failure can still be verified offline. [Stage 34 rule diagnostic](reports/iteration-34-generator.json)
+
+Saved-trace verification checks that each supervised decision status belongs to its recorded transport. For example, a `timeout` under the Python transport fails verification even when the pause and settlement are otherwise consistent. The diagnostic identifies the case, arm and tick. Actual model execution still requires evidence from the original run. [Stage 35 verification](reports/iteration-35-generator.json)
+
+Stage 36 also checks that saved JSON process reports declare the supported protocol, pause fallback, a finite positive deadline and positive integer byte limits. A mismatch identifies the case, arm and configuration field. Replay checks the declared configuration and recomputes settlement from the saved actions. [Stage 36 verification](reports/iteration-36-generator.json)
+
+Stage 38 reproduced the public competition replay and both frozen synthetic A/B cases. Arm C awaits an authorized offline model supervisor for the healthy and landing-outage cases. The paired Agent comparison is deferred. [Stage 38 verification](reports/iteration.json)
 
 ```sh
 ADAGENTBENCH_FROZEN_PANEL=1 "$ADAGENTBENCH_GENERATOR_ROOT/.venv/bin/python" -B -m unittest discover -s tests -p test_generator_supervision.py
+```
+
+### Agent configuration uplift
+
+The [feedback panel](examples/generator_feedback_panel.py) changes the weight of pending conversion estimates once, after a common 12-tick warm-up. A is the unchanged bidder, B is a fixed fraction selected on 48 development cases, and B2 is a development-selected rule using pending share and spend pace. C calls GPT‑6.2 Sol only when B2 proposes an adjustment. Every arm uses the same frozen bidder, opportunities and settlement within each of the 48 separate test cases.
+
+| Arm | Impressions | Mature conversions | Net contribution before inference cost |
+|---|---:|---:|---:|
+| A / B | 332,786 | 3,539 | 21,368.13 |
+| B2 | 337,824 | 3,577 | 21,553.37 |
+| C | 337,824 | 3,577 | 21,553.37 |
+
+C chose the B2 fraction on all three model calls. It met the delivery and budget gates and produced **0.00 incremental contribution over B2 before inference cost**, so it failed the gain gate. The rule contributed 185.24 synthetic units over A. An oracle with access to final outcomes had 38.65 units of headroom over B2 across the four available fractions. The cases use four synthetic market seeds and support a descriptive comparison under this setup. Model billing has no configured conversion to synthetic units. [Frozen market panel](reports/generator-feedback-panel.json) · [Paired Agent result](reports/generator-feedback-agent.json) · [Model request evidence](reports/generator-feedback-agent-evidence.json)
+
+```sh
+python3.12 -B -m examples.generator_model_evidence --study feedback
+"$ADAGENTBENCH_GENERATOR_ROOT/.venv/bin/python" -B -m examples.generator_feedback_panel \
+  --verify-report reports/generator-feedback-panel.json --verify-agent reports/generator-feedback-agent.json
 ```
 
 ## Simulation and policy interface

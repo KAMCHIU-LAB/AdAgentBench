@@ -8,11 +8,127 @@ import unittest
 from adagentbench.process_policy import Decision
 from examples.generator_supervision import (
     ACTIONS, OUTAGE, GeneratorProcessSupervisor, SupervisorObservation, compare_agent, health, rule,
-    load_upstream, verify_report,
+    generator_root, load_upstream, synthetic_report, verify_report,
 )
 
 
 class GeneratorSupervisionTest(unittest.TestCase):
+    @unittest.skipUnless(os.environ.get("ADAGENTBENCH_FROZEN_PANEL") == "1",
+                         "requires an authorized frozen generator checkout")
+    def test_python_supervisor_setup_failure_preserves_other_runs(self):
+        attempts = []
+        error_details = "/local-only/test-model/initialization-details"
+
+        def factory():
+            attempts.append("setup")
+            if len(attempts) == 1:
+                raise RuntimeError(error_details)
+            return rule
+
+        bank, identity = load_upstream(generator_root())
+        report = synthetic_report(bank, identity, agent_factory=factory,
+                                  rule_stub_identity="python-setup-failure-fixture")
+        serialized = json.dumps(report, allow_nan=False)
+        self.assertNotIn(error_details, serialized)
+        self.assertEqual(attempts, ["setup", "setup"])
+        report = json.loads(serialized)
+        setup_errors = {"healthy": "supervisor_init_error"}
+        self.assertEqual(report["supervisor_setup_errors"], setup_errors)
+        self.assertEqual(set(report["missing_arms"]), {"C"})
+        self.assertIsNone(report["agent_comparison"])
+        frozen = json.loads((Path(__file__).resolve().parents[1]
+                             / "reports/generator-supervision.json").read_text())
+        healthy, outage = (report["scenarios"][name] for name in ("healthy", "landing_outage"))
+        self.assertEqual(healthy, frozen["scenarios"]["healthy"])
+        self.assertEqual({arm: outage[arm] for arm in ("A", "B")},
+                         frozen["scenarios"]["landing_outage"])
+        diagnostic = outage["rule_stub"]
+        self.assertEqual(diagnostic["supervisor_calls"], 48)
+        self.assertEqual(diagnostic["model_calls"], 0)
+        self.assertEqual(diagnostic["invalid_actions"], 0)
+        for decision, expected in zip(diagnostic["trace"], outage["B"]["trace"], strict=True):
+            for field in ("observation", "effective_action", "settlement"):
+                self.assertEqual(decision[field], expected[field])
+        audit = verify_report(bank, identity, report)
+        self.assertEqual(audit["verified_runs"], 5)
+        self.assertEqual(audit["verified_ticks"], 240)
+        self.assertEqual(audit["model_calls_during_replay"], 0)
+        self.assertEqual(audit["supervisor_setup_errors"], setup_errors)
+        report["supervisor_setup_errors"]["healthy"] = "changed_status"
+        with self.assertRaisesRegex(ValueError, r"supervisor_setup_errors\.healthy"):
+            verify_report(bank, identity, report)
+
+        def unavailable_model():
+            raise RuntimeError(error_details)
+
+        unavailable = synthetic_report(bank, identity, agent_factory=unavailable_model,
+                                       model_identity="unavailable-model-fixture", cost=0.1)
+        unavailable = json.loads(json.dumps(unavailable))
+        self.assertEqual(unavailable["scenarios"], frozen["scenarios"])
+        self.assertEqual(unavailable["missing_arms"], {
+            "C": "supervisor initialization failed in healthy, landing_outage",
+        })
+        self.assertIsNone(unavailable["agent_comparison"])
+        self.assertEqual(verify_report(bank, identity, unavailable)["verified_ticks"], 192)
+
+    @unittest.skipUnless(os.environ.get("ADAGENTBENCH_FROZEN_PANEL") == "1",
+                         "requires an authorized frozen generator checkout")
+    def test_python_supervisor_exceptions_keep_paired_traces(self):
+        error_message = "/local-only/test-model/exception-details"
+
+        def always_fails(_):
+            raise RuntimeError(error_message)
+
+        def fails_once(observation):
+            if observation.step == 4:
+                return always_fails(observation)
+            return rule(observation)
+
+        bank, identity = load_upstream(generator_root())
+        workers = iter((fails_once, always_fails))
+        report = synthetic_report(bank, identity, agent_factory=workers.__next__,
+                                  rule_stub_identity="python-exception-fixture")
+        serialized = json.dumps(report, allow_nan=False)
+        self.assertNotIn(error_message, serialized)
+        self.assertEqual(set(report["missing_arms"]), {"C"})
+        self.assertIsNone(report["agent_comparison"])
+        for scenario, failed_ticks in (("healthy", {4}), ("landing_outage", set(range(48)))):
+            with self.subTest(scenario=scenario):
+                arms = report["scenarios"][scenario]
+                self.assertEqual(set(arms), {"A", "B", "rule_stub"})
+                attempt = arms["rule_stub"]
+                self.assertEqual(attempt["model_calls"], 0)
+                self.assertEqual(attempt["supervisor_calls"], 48)
+                self.assertEqual(attempt["invalid_actions"], len(failed_ticks))
+                for tick, row in enumerate(attempt["trace"]):
+                    if tick in failed_ticks:
+                        self.assertEqual(row["decision_status"], "supervisor_error")
+                        self.assertFalse(row["valid_action"])
+                        self.assertEqual(row["effective_action"], "pause")
+                        self.assertEqual(row["settlement"]["spend"], 0)
+                    else:
+                        self.assertEqual(row["decision_status"], "ok")
+                        self.assertEqual(row["effective_action"], "resume")
+                self.assertEqual(attempt["supervisor_call_latency_ns"],
+                                 sum(row["supervisor_call_latency_ns"] for row in attempt["trace"]))
+        saved = json.loads(serialized)
+        audit = verify_report(bank, identity, saved)
+        self.assertEqual(audit["verified_runs"], 6)
+        self.assertEqual(audit["verified_ticks"], 288)
+        self.assertEqual(audit["model_calls_during_replay"], 0)
+        healthy = saved["scenarios"]["healthy"]["rule_stub"]
+        for status in ("timeout", "unrecognized_status", None):
+            with self.subTest(status=status):
+                healthy["trace"][4]["decision_status"] = status
+                with self.assertRaisesRegex(
+                    ValueError, r"decision_status for python in healthy/rule_stub at tick 4",
+                ):
+                    verify_report(bank, identity, saved)
+        healthy["trace"][4]["decision_status"] = "supervisor_error"
+        healthy["supervisor_config"]["transport"] = "unknown"
+        with self.assertRaisesRegex(ValueError, r"invalid supervisor transport in healthy/rule_stub"):
+            verify_report(bank, identity, saved)
+
     @unittest.skipUnless(os.environ.get("ADAGENTBENCH_FROZEN_PANEL") == "1",
                          "requires an authorized frozen generator checkout")
     def test_cli_process_stub_replays_b_and_retains_failed_attempts(self):
@@ -36,12 +152,19 @@ else:
     action = "resume"
 print(json.dumps({"protocol_version": request["protocol_version"], "action": action}))
 """
+        launch_argument = "/local-only/test-model/weights"
+
         def run(code):
-            return json.loads(subprocess.check_output([
+            code = f"import sys\nassert sys.argv[1] == {launch_argument!r}\n" + code
+            output = subprocess.check_output([
                 sys.executable, "-B", "-m", "examples.generator_supervision",
                 "--rule-stub-id", "rule-transport-test-stub",
                 "--agent-timeout", "5", "--agent-command", sys.executable, "-B", "-S", "-c", code,
-            ], timeout=120))
+                launch_argument,
+            ], text=True, timeout=120)
+            self.assertNotIn(launch_argument, output)
+            self.assertNotIn(sys.executable, output)
+            return json.loads(output)
 
         report = run(worker)
         self.assertEqual(set(report["missing_arms"]), {"C"})
@@ -77,17 +200,56 @@ print(json.dumps({"protocol_version": request["protocol_version"], "action": act
                 {(row["decision_status"], row["effective_action"]) for row in attempt["trace"]},
                 {("malformed_response", "pause")},
             )
-        bank, identity = load_upstream()
+        bank, identity = load_upstream(generator_root())
         for saved in (report, failed):
             for arms in saved["scenarios"].values():
-                arms["rule_stub"]["supervisor_config"]["argv"] = ["/unavailable/replay-worker"]
+                self.assertEqual(arms["rule_stub"]["supervisor_config"], {
+                    "transport": "json-process",
+                    "protocol_version": "generator-supervisor-process-v1",
+                    "timeout_seconds": 5.0,
+                    "max_request_bytes": 16_384,
+                    "max_response_bytes": 4_096,
+                    "fallback_action": "pause",
+                })
             audit = verify_report(bank, identity, saved)
             self.assertEqual(audit["verified_runs"], 6)
             self.assertEqual(audit["verified_ticks"], 288)
             self.assertEqual(set(audit["missing_arms"]), {"C"})
             self.assertEqual(audit["model_calls_during_replay"], 0)
 
-        failed["scenarios"]["healthy"]["rule_stub"]["trace"][0]["effective_action"] = "resume"
+        # Older local reports may still carry argv. Replay never launches it.
+        for arms in report["scenarios"].values():
+            arms["rule_stub"]["supervisor_config"]["argv"] = ["/unavailable/replay-worker"]
+        self.assertEqual(verify_report(bank, identity, report)["verified_ticks"], 288)
+
+        config = report["scenarios"]["healthy"]["rule_stub"]["supervisor_config"]
+        for field, value in (
+            ("protocol_version", "unrecognized-protocol"),
+            ("timeout_seconds", 0),
+            ("timeout_seconds", float("inf")),
+            ("max_request_bytes", True),
+            ("max_response_bytes", 0),
+            ("fallback_action", "resume"),
+        ):
+            with self.subTest(field=field, value=value):
+                original = config[field]
+                config[field] = value
+                try:
+                    with self.assertRaisesRegex(
+                        ValueError, rf"supervisor_config in healthy/rule_stub: {field}",
+                    ):
+                        verify_report(bank, identity, report)
+                finally:
+                    config[field] = original
+
+        failed_tick = failed["scenarios"]["healthy"]["rule_stub"]["trace"][0]
+        failed_tick["decision_status"] = "supervisor_error"
+        with self.assertRaisesRegex(
+            ValueError, r"decision_status for json-process in healthy/rule_stub at tick 0",
+        ):
+            verify_report(bank, identity, failed)
+        failed_tick["decision_status"] = "malformed_response"
+        failed_tick["effective_action"] = "resume"
         with self.assertRaisesRegex(ValueError, r"rule_stub\.trace\[0\]\.effective_action"):
             verify_report(bank, identity, failed)
 
@@ -96,7 +258,7 @@ print(json.dumps({"protocol_version": request["protocol_version"], "action": act
     def test_verify_recomputes_frozen_observations_and_settlements(self):
         path = Path(__file__).resolve().parents[1] / "reports/generator-supervision.json"
         saved = json.loads(path.read_text())
-        bank, identity = load_upstream()
+        bank, identity = load_upstream(generator_root())
         audit = verify_report(bank, identity, saved)
         self.assertEqual(audit["verified_runs"], 4)
         self.assertEqual(audit["verified_ticks"], 192)
@@ -111,6 +273,28 @@ print(json.dumps({"protocol_version": request["protocol_version"], "action": act
                         verify_report(bank, identity, saved)
                 finally:
                     row[section][field] = value
+
+    def test_cli_requires_an_explicit_checkout_root(self):
+        command = [sys.executable, "-B", "-m", "examples.generator_supervision"]
+        for flags, configured, diagnostic in (
+            ([], None, "set ADAGENTBENCH_GENERATOR_ROOT"),
+            (["--public-replay"], "", "set ADAGENTBENCH_GENERATOR_ROOT"),
+            (["--verify-report", "reports/generator-supervision.json"], __file__,
+             "must point to an existing directory"),
+            ([], str(Path(__file__).resolve().parent), "must point to the root of a Git checkout"),
+        ):
+            with self.subTest(flags=flags, diagnostic=diagnostic):
+                env = {"PATH": os.defpath}
+                if configured is not None:
+                    env["ADAGENTBENCH_GENERATOR_ROOT"] = configured
+                result = subprocess.run([*command, *flags], env=env, capture_output=True,
+                                        text=True, timeout=10)
+                self.assertEqual(result.returncode, 2)
+                self.assertEqual(result.stdout, "")
+                self.assertIn(diagnostic, result.stderr)
+                self.assertNotIn("Traceback", result.stderr)
+                if configured:
+                    self.assertNotIn(configured, result.stderr)
 
     def test_cli_rejects_stub_model_cost_and_ambiguous_identity(self):
         command = [sys.executable, "-B", "-m", "examples.generator_supervision"]

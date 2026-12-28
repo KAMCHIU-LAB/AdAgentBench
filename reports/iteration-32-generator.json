@@ -1,0 +1,32 @@
+{
+  "iteration": 32,
+  "outcome": "changed",
+  "summary": "Keep local supervisor launch arguments out of new report traces; verify both paired cases and offline replay.",
+  "public_report": "reports/generator-public-replay.json",
+  "synthetic_report": "reports/generator-supervision.json",
+  "missing_arms": [
+    "C"
+  ],
+  "agent_comparison": null,
+  "audit": {
+    "contract": "generator-supervision-v1",
+    "missing_arms": {
+      "C": "no authorized offline model supervisor configured"
+    },
+    "mode": "recorded_action_replay",
+    "model_calls_during_replay": 0,
+    "verified_runs": 4,
+    "verified_ticks": 192
+  },
+  "sources": [
+    "https://docs.python.org/3.12/library/subprocess.html#subprocess.Popen",
+    "https://github.com/sierra-research/hyper-tau-bench/blob/main/README.md"
+  ],
+  "rule_diagnostics": {
+    "model_calls": 0,
+    "valid_responses_matching_B": 96,
+    "malformed_responses_paused": 96,
+    "verified_runs_per_report": 6,
+    "verified_ticks_per_report": 288
+  }
+}

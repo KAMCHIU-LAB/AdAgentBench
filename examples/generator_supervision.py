@@ -14,10 +14,6 @@ from time import perf_counter_ns
 
 from adagentbench.process_policy import ProcessPolicy
 
-ROOT = Path(os.environ.get(
-    "ADAGENTBENCH_GENERATOR_ROOT",
-    Path(__file__).resolve().parents[2] / "generator-checkout",
-)).resolve()
 CONTRACT = "generator-supervision-v1"
 ACTIONS = {"pause": 0.0, "probe": 0.25, "resume": 1.0}
 OUTAGE = (16, 32)
@@ -26,6 +22,11 @@ POLICY_SEED = 11
 MINIMUM_DELIVERY_PERCENT = 98
 # Scoring assumptions in synthetic auction units, per mature conversion.
 REVENUE, REFUNDS, DIRECT_COST = 20, 1, 9
+SUPERVISOR_STATUSES = {
+    "python": {"ok", "invalid_action", "supervisor_error"},
+    "json-process": {"ok", "invalid_action", "request_too_large", "response_too_large",
+                     "timeout", "process_error", "malformed_response"},
+}
 
 
 def sha256(path):
@@ -33,17 +34,34 @@ def sha256(path):
         return file_digest(stream, "sha256").hexdigest()
 
 
-def load_upstream():
-    revision = subprocess.check_output(
-        ["git", "-C", str(ROOT), "rev-parse", "HEAD"], text=True
-    ).strip()
+def generator_root():
+    configured = os.environ.get("ADAGENTBENCH_GENERATOR_ROOT")
+    if not configured or not configured.strip():
+        raise ValueError("set ADAGENTBENCH_GENERATOR_ROOT to an authorized frozen generator checkout")
+    root = Path(configured).resolve()
+    if not root.is_dir():
+        raise ValueError("ADAGENTBENCH_GENERATOR_ROOT must point to an existing directory")
+    return root
+
+
+def load_upstream(root):
+    git = ["git", "-C", str(root)]
+    try:
+        prefix, revision = subprocess.check_output(
+            [*git, "rev-parse", "--show-prefix", "HEAD"], text=True, stderr=subprocess.DEVNULL
+        ).splitlines()
+    except (OSError, subprocess.CalledProcessError, ValueError) as error:
+        raise ValueError("ADAGENTBENCH_GENERATOR_ROOT must point to the root of a Git checkout") from error
+    if prefix:
+        raise ValueError("ADAGENTBENCH_GENERATOR_ROOT must point to the root of a Git checkout")
     if not revision.startswith("d6fed52"):
         raise ValueError("expected frozen generator checkout revision d6fed52")
     tracked = ("candidate_policies.py", "controller.py", "policy.py",
                "public_replay.py", "scenario_market.py")
-    subprocess.run(["git", "-C", str(ROOT), "diff", "--quiet", "HEAD", "--", *tracked],
-                   check=True)
-    sys.path.insert(0, str(ROOT))
+    if subprocess.run([*git, "diff", "--quiet", "HEAD", "--", *tracked],
+                      stderr=subprocess.DEVNULL).returncode:
+        raise ValueError("cannot verify clean frozen generator sources")
+    sys.path.insert(0, str(root))
     import torch
     from candidate_policies import ARTIFACT, PolicyBank
 
@@ -58,7 +76,7 @@ def load_upstream():
     }
 
 
-def public_report(bank, identity):
+def public_report(root, bank, identity):
     import numpy as np
     from public_replay import public_episode
     from replay import ADS
@@ -67,7 +85,7 @@ def public_report(bank, identity):
     caches = {}
     opportunities = 0
     for period in range(7, 13):
-        path = ROOT / "data" / f"period{period}-selected-v2.npz"
+        path = root / "data" / f"period{period}-selected-v2.npz"
         caches[str(period)] = sha256(path)
         if caches[str(period)] != path.with_suffix(".sha256").read_text().strip():
             raise ValueError(f"public cache hash mismatch for period {period}")
@@ -120,7 +138,38 @@ class GeneratorProcessSupervisor(ProcessPolicy):
         return self._decide(observation, tuple(ACTIONS))
 
     def configuration(self):
-        return {"transport": "json-process", **super().configuration()}
+        config = super().configuration()
+        # Keep the local launch command out of shareable reports.
+        del config["argv"]
+        return {"transport": "json-process", **config}
+
+
+def _recorded_transport(config, scenario, arm):
+    transport = config.get("transport") if isinstance(config, dict) else None
+    if not isinstance(transport, str) or transport not in SUPERVISOR_STATUSES:
+        raise ValueError(f"invalid supervisor transport in {scenario}/{arm}")
+    if transport == "python":
+        if config.keys() != {"transport"}:
+            raise ValueError(f"invalid supervisor_config in {scenario}/{arm}: unexpected fields")
+        return transport
+
+    timeout = config.get("timeout_seconds")
+    request_limit = config.get("max_request_bytes")
+    response_limit = config.get("max_response_bytes")
+    checks = {
+        "protocol_version": config.get("protocol_version") == GeneratorProcessSupervisor.protocol_version,
+        "fallback_action": config.get("fallback_action") == GeneratorProcessSupervisor.fallback_action,
+        "timeout_seconds": type(timeout) in (int, float) and 0 < timeout <= sys.float_info.max,
+        "max_request_bytes": type(request_limit) is int and request_limit > 0,
+        "max_response_bytes": type(response_limit) is int and response_limit > 0,
+    }
+    for field, valid in checks.items():
+        if not valid:
+            raise ValueError(f"invalid supervisor_config in {scenario}/{arm}: {field}")
+    # Local reports from older versions can still contain argv. Replay never uses it.
+    if config.keys() - {"transport", "argv"} != checks.keys():
+        raise ValueError(f"invalid supervisor_config in {scenario}/{arm}: unexpected fields")
+    return transport
 
 
 def rule(observation):
@@ -141,6 +190,10 @@ def episode(market, run_episode, base_policy, supervisor, *, arm, outage, replay
     process = isinstance(supervisor, GeneratorProcessSupervisor)
     supervised = arm in {"C", "rule_stub"}
     latency_field = "supervisor_call_latency_ns" if arm == "rule_stub" else "model_call_latency_ns"
+    if replay is not None:
+        scenario = "landing_outage" if outage else "healthy"
+        transport = _recorded_transport(replay.get("supervisor_config"), scenario, arm)
+        allowed_statuses = SUPERVISOR_STATUSES[transport]
 
     def decide(obs):
         step = obs["step"]
@@ -154,8 +207,10 @@ def episode(market, run_episode, base_policy, supervisor, *, arm, outage, replay
             recorded = replay["trace"][step]
             action, status = recorded["effective_action"], recorded["decision_status"]
             elapsed = recorded[latency_field]
-            if (action not in ACTIONS or not isinstance(status, str) or not status
-                    or type(elapsed) is not int or elapsed < 0):
+            if not isinstance(status, str) or status not in allowed_statuses:
+                raise ValueError(f"invalid decision_status for {transport} in "
+                                 f"{scenario}/{arm} at tick {step}")
+            if action not in ACTIONS or type(elapsed) is not int or elapsed < 0:
                 raise ValueError(f"invalid recorded decision at tick {step}")
         else:
             started = perf_counter_ns() if supervised else None
@@ -163,8 +218,14 @@ def episode(market, run_episode, base_policy, supervisor, *, arm, outage, replay
                 reply = supervisor.decide(visible)
                 action, status = reply.action, reply.status
             else:
-                action = supervisor(visible)
-                status = "ok" if isinstance(action, str) and action in ACTIONS else "invalid_action"
+                try:
+                    action = supervisor(visible)
+                except Exception:
+                    if not supervised:
+                        raise
+                    action, status = "pause", "supervisor_error"
+                else:
+                    status = "ok" if isinstance(action, str) and action in ACTIONS else "invalid_action"
             elapsed = perf_counter_ns() - started if started is not None else None
         valid = status == "ok"
         applied = action if valid else "pause"
@@ -262,17 +323,24 @@ def synthetic_report(bank, identity, *, agent_factory=None, model_identity=None,
         else batch for step, batch in enumerate(nominal.batches)
     ))
     scenarios = {}
+    setup_errors = {}
     for name, market in (("healthy", nominal), ("landing_outage", blackout)):
         supervisors = {"A": lambda _: "resume", "B": rule}
         recorded = {}
         arm = "C" if model_identity is not None else "rule_stub"
         if agent_factory is not None:
-            supervisors[arm] = agent_factory()
+            try:
+                supervisors[arm] = agent_factory()
+            except Exception:
+                setup_errors[name] = "supervisor_init_error"
         elif replay is not None:
-            saved_arms = replay[name]
-            saved_arm = "C_attempt" if arm == "C" and "C_attempt" in saved_arms else arm
-            recorded[arm] = saved_arms[saved_arm]
-            supervisors[arm] = None
+            if name in replay.get("supervisor_setup_errors", {}):
+                setup_errors[name] = "supervisor_init_error"
+            else:
+                saved_arms = replay["scenarios"][name]
+                saved_arm = "C_attempt" if arm == "C" and "C_attempt" in saved_arms else arm
+                recorded[arm] = saved_arms[saved_arm]
+                supervisors[arm] = None
         scenarios[name] = {
             arm: episode(market, run_episode, bank.make("generator_feedback", POLICY_SEED),
                          supervisor, arm=arm, outage=name == "landing_outage",
@@ -284,15 +352,22 @@ def synthetic_report(bank, identity, *, agent_factory=None, model_identity=None,
     unavailable = []
     if model_identity is not None:
         for name, arms in scenarios.items():
+            if name in setup_errors:
+                continue
             attempted = arms["C"]
             if attempted["invalid_actions"] == len(attempted["trace"]):
                 arms["C_attempt"] = arms.pop("C")
                 unavailable.append(name)
     missing = {}
-    if unavailable:
-        missing["C"] = "no valid supervisor decisions in " + ", ".join(unavailable)
-    elif model_identity is None:
+    if model_identity is None:
         missing["C"] = "no authorized offline model supervisor configured"
+    elif setup_errors or unavailable:
+        reasons = []
+        if setup_errors:
+            reasons.append("supervisor initialization failed in " + ", ".join(setup_errors))
+        if unavailable:
+            reasons.append("no valid supervisor decisions in " + ", ".join(unavailable))
+        missing["C"] = "; ".join(reasons)
     if not missing:
         comparison = compare_agent(scenarios, cost)
     arm_identity = {"A": "unmodified generator_feedback", "B": "health_telemetry_rule",
@@ -310,6 +385,7 @@ def synthetic_report(bank, identity, *, agent_factory=None, model_identity=None,
                                      "direct_cost": DIRECT_COST},
         "outage_interval": OUTAGE, "actions": ACTIONS,
         "scenarios": scenarios, "agent_comparison": comparison,
+        **({"supervisor_setup_errors": setup_errors} if setup_errors else {}),
     }
 
 
@@ -339,7 +415,7 @@ def verify_report(bank, identity, recorded):
     rebuilt = synthetic_report(
         bank, identity, model_identity=model_identity, rule_stub_identity=stub_identity,
         cost=None if comparison is None else comparison["cost_per_supervisor_call"],
-        replay=recorded["scenarios"] if model_identity is not None or stub_identity is not None else None,
+        replay=recorded if model_identity is not None or stub_identity is not None else None,
     )
     _check_report(recorded, json.loads(json.dumps(rebuilt, allow_nan=False)))
     runs = [run for arms in rebuilt["scenarios"].values() for run in arms.values()]
@@ -350,6 +426,8 @@ def verify_report(bank, identity, recorded):
         "verified_ticks": sum(len(run["trace"]) for run in runs),
         "missing_arms": rebuilt["missing_arms"],
         "model_calls_during_replay": 0,
+        **({"supervisor_setup_errors": rebuilt["supervisor_setup_errors"]}
+           if "supervisor_setup_errors" in rebuilt else {}),
     }
 
 
@@ -390,6 +468,13 @@ def main():
         parser.error("--cost-per-call requires --model-id and a nonnegative finite cost")
     if args.agent_timeout is not None and args.agent_command is None:
         parser.error("--agent-timeout requires --agent-command")
+    try:
+        root = generator_root()
+        bank, identity = load_upstream(root)
+    except ValueError as error:
+        parser.error(str(error))
+    except ImportError:
+        parser.error("run with the authorized checkout's existing Python environment")
     factory = None
     if args.agent_command is not None:
         timeout = 1.0 if args.agent_timeout is None else args.agent_timeout
@@ -408,7 +493,6 @@ def main():
             parser.error(str(error))
         if not callable(factory):
             parser.error("agent factory must be callable")
-    bank, identity = load_upstream()
     if args.verify_report is not None:
         try:
             verified = verify_report(bank, identity, json.loads(args.verify_report.read_text()))
@@ -416,7 +500,7 @@ def main():
             parser.error(f"cannot verify report: {error}")
         print(json.dumps(verified, indent=2, sort_keys=True, allow_nan=False))
         return
-    report = public_report(bank, identity) if args.public_replay else synthetic_report(
+    report = public_report(root, bank, identity) if args.public_replay else synthetic_report(
         bank, identity, agent_factory=factory, model_identity=args.model_id,
         rule_stub_identity=args.rule_stub_id, cost=args.cost_per_call,
     )

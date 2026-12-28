@@ -2,13 +2,49 @@
 
 [简体中文](演进记录.md) · [Project overview](../README.md)
 
+## Agent configuration uplift · 2026-12-29
+
+The frozen bidder had an available pending-feedback setting, with no measured gain attributable to a model choosing it after launch. A paired development/test experiment now gates real model decisions against a rule using the same telemetry, and replays each evaluated action from the saved evidence. [Result](../reports/generator-feedback-agent.json)
+
 ## Industry agent bidding · 2026-12-28
 
 The term “end-to-end Agent bidding” blurred live control, model training and a conventional inference pipeline, while the benchmark had no concise account of how its own evidence compared with published systems. Added a bilingual architecture note that separates the planner, tactical controller and per-auction bidder, reports paper results with their evaluation scope, and states the missing model-supervisor comparison explicitly. [Architecture note](agent-bidding.md)
 
+## Stage 38 · Model comparison deferred · 2026-12-29
+
+The public competition replay and frozen synthetic controls reproduced, and both synthetic cases still lack an authorized offline model supervisor. The acceptance report retains both controls and defers the Agent comparison until C can run under the frozen contract. [Stage 38 verification](../reports/iteration.json)
+
+## Stage 37 · Model comparison deferred · 2026-12-28
+
+Both frozen cases lacked an authorized offline model supervisor for C. The iteration reverified A/B and the archived rule diagnostic, and records the model comparison as pending. [Stage 37 verification](../reports/iteration-37-generator.json)
+
+## Stage 36 · Saved supervisor configuration · 2026-12-28
+
+A saved JSON process trace could pass offline replay under an unsupported protocol or impossible execution limits. Replay now checks the supervisor configuration before applying recorded actions to the frozen market. [Stage 36 verification](../reports/iteration-36-generator.json)
+
+## Stage 35 · Supervisor decision status verification · 2026-12-28
+
+A saved failure status could be changed to one that the recorded supervisor transport never emits while its settlement still verified. Offline replay now checks each decision status against its transport and identifies the affected case, arm and tick. [Stage 35 verification](../reports/iteration-35-generator.json)
+
+## Stage 34 · Supervisor initialization failure · 2026-12-28
+
+A Python supervisor factory failure could discard the entire paired run before its first decision. The runner records the affected case and retains both controls and any completed supervised trace for offline replay. [Stage 34 verification](../reports/iteration-34-generator.json)
+
+## Stage 33 · Python supervisor failure traces · 2026-12-28
+
+A Python supervisor exception could abort both cases before the paired report was written. The runner now pauses for the failed tick, records its status and latency, and keeps the traces available for offline settlement verification. [Stage 33 verification](../reports/iteration-33-generator.json)
+
+## Stage 32 · Shareable supervisor traces · 2026-12-28
+
+The supervisor report copied the process launch arguments, which can include local model paths. It now records the transport and execution limits while keeping the launch command local, and saved actions can still be verified offline. [Stage 32 verification](../reports/iteration-32-generator.json)
+
+## Stage 31 · Explicit frozen generator checkout · 2026-12-28
+
+The optional runner could load a default neighboring checkout when configuration was absent. It now requires `ADAGENTBENCH_GENERATOR_ROOT` for public replay, synthetic comparisons and saved-trace verification. [Stage 31 verification](../reports/iteration-31-generator.json)
+
 ## Stage 30 · Offline replay of supervised bidding · 2026-12-28
 
-Reviewing a saved supervision trace previously required either trusting its aggregates or rerunning the supervisor. The frozen runner now recomputes paired observations, settlements and verdicts from recorded actions without invoking the worker. [Replay verification](../reports/iteration.json)
+Reviewing a saved supervision trace previously required either trusting its aggregates or rerunning the supervisor. The frozen runner now recomputes paired observations, settlements and verdicts from recorded actions without invoking the worker. [Replay verification](../reports/iteration-30-generator.json)
 
 ## Stage 29 · Admission with unknown model cost · 2026-12-28
 

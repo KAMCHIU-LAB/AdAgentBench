@@ -1,0 +1,54 @@
+{
+  "iteration": 33,
+  "outcome": "changed",
+  "summary": "Preserve paired bidding reports when a Python supervisor decision raises by pausing the failed tick and recording its status.",
+  "public_report": "reports/generator-public-replay.json",
+  "synthetic_report": "reports/generator-supervision.json",
+  "missing_arms": [
+    "C"
+  ],
+  "agent_comparison": null,
+  "audit": {
+    "contract": "generator-supervision-v1",
+    "missing_arms": {
+      "C": "no authorized offline model supervisor configured"
+    },
+    "mode": "recorded_action_replay",
+    "model_calls_during_replay": 0,
+    "verified_runs": 4,
+    "verified_ticks": 192
+  },
+  "sources": [
+    "https://arxiv.org/abs/2610.32285v1",
+    "https://docs.python.org/3.12/library/exceptions.html#Exception"
+  ],
+  "rule_diagnostics": {
+    "model_calls": 0,
+    "mode": "python_rule_stub",
+    "cases": {
+      "healthy": {
+        "supervisor_calls": 48,
+        "failed_ticks": [4],
+        "impressions": 8412,
+        "mature_conversions": 93,
+        "ad_spend": 328.4177060262911,
+        "outage_spend": 0.0,
+        "recovery_delay_ticks": null,
+        "net_contribution_before_model_cost": 601.5822939737088
+      },
+      "landing_outage": {
+        "supervisor_calls": 48,
+        "failed_tick_interval": [0, 48],
+        "impressions": 0,
+        "mature_conversions": 0,
+        "ad_spend": 0.0,
+        "outage_spend": 0.0,
+        "recovery_delay_ticks": null,
+        "net_contribution_before_model_cost": 0.0
+      }
+    },
+    "exceptions_paused": 49,
+    "verified_runs": 6,
+    "verified_ticks": 288
+  }
+}

@@ -55,14 +55,14 @@ python3.12 -B -m examples.daypart_pacing | cmp - reports/economics-daypart-pacin
 
 ### 冻结出价器与监督对照
 
-[阶段 26 入口](examples/generator_supervision.py)使用本地获授权的冻结生成器检出及其 Python 环境，让原生成策略 A 与规则监督 B 使用同一结算器，并产出[公开日志重放](reports/generator-public-replay.json)及独立的[合成健康与故障轨迹](reports/generator-supervision.json)。将 `ADAGENTBENCH_GENERATOR_ROOT` 设为该检出目录。生成器源码和权重未包含在本公开仓库中，因此这部分可选集成需要本地有权访问；其余合成基准可从干净克隆独立运行。C 等待获授权的本地模型。接入参数为 `--agent MODULE:FACTORY --model-id VERSION`，工厂为每场创建一个监督器，每拍接收 `SupervisorObservation`，返回 `pause`、`probe` 或 `resume`。可用 `--cost-per-call` 指定以合成竞价单位计量的成本。
+[阶段 26 入口](examples/generator_supervision.py)使用本地获授权的冻结生成器检出及其 Python 环境，让原生成策略 A 与规则监督 B 使用同一结算器，并产出[公开日志重放](reports/generator-public-replay.json)及独立的[合成健康与故障轨迹](reports/generator-supervision.json)。将 `ADAGENTBENCH_GENERATOR_ROOT` 设为该检出目录。生成器源码和权重未包含在本公开仓库中，因此这部分可选集成需要本地有权访问；该入口要求显式设置此变量，缺少配置或检出目录无效时会报告配置错误。其余合成基准可从干净克隆独立运行。C 等待获授权的本地模型。接入参数为 `--agent MODULE:FACTORY --model-id VERSION`，工厂为每场创建一个监督器，每拍接收 `SupervisorObservation`，返回 `pause`、`probe` 或 `resume`。可用 `--cost-per-call` 指定以合成竞价单位计量的成本。
 
 ```sh
 export ADAGENTBENCH_GENERATOR_ROOT="/path/to/authorized-generator-checkout"
 "$ADAGENTBENCH_GENERATOR_ROOT/.venv/bin/python" -B -m examples.generator_supervision | cmp - reports/generator-supervision.json
 ```
 
-[阶段 27](reports/iteration-27-generator.json)为可信本地模型增加 JSON 进程入口。每拍发送一次请求，包含 `protocol_version: "generator-supervisor-process-v1"`、`observation`（与 B 相同的可见字段）及 `actions`。工作进程返回一个 JSON 对象，包含相同的 `protocol_version` 和一个 `action`。每次请求启动新进程，环境变量为空，默认超时 1 秒，输入和输出上限分别为 16,384 和 4,096 字节。交换失败时当拍执行 `pause` 并记录原因。延时包含进程启动。按次计费时，工作进程须每拍推理一次。命令路径及参数会记录在结果中。
+[阶段 27](reports/iteration-27-generator.json)为可信本地模型增加 JSON 进程入口。每拍发送一次请求，包含 `protocol_version: "generator-supervisor-process-v1"`、`observation`（与 B 相同的可见字段）及 `actions`。工作进程返回一个 JSON 对象，包含相同的 `protocol_version` 和一个 `action`。每次请求启动新进程，环境变量为空，默认超时 1 秒，输入和输出上限分别为 16,384 和 4,096 字节。交换失败时当拍执行 `pause` 并记录原因。延时包含进程启动。按次计费时，工作进程须每拍推理一次。报告记录传输方式、协议版本、时限、字节上限和失败回退。启动命令仅在本地使用。模型和规则诊断请使用可公开的版本标识。
 
 ```sh
 "$ADAGENTBENCH_GENERATOR_ROOT/.venv/bin/python" -B -m examples.generator_supervision \
@@ -73,16 +73,42 @@ export ADAGENTBENCH_GENERATOR_ROOT="/path/to/authorized-generator-checkout"
 
 完成 A/B/C 对照后，只要出现监督决策失败、任一场展示低于 A 或 B 的 98%，或调用免费时两场合计净贡献仍无法严格超过两条基线，`admitted` 就为 false。其余门槛均通过但价格未知时，`admitted` 为 null，报告每次调用的盈亏平衡成本。要取得正向净收益，实际单价须低于该值。[阶段 29 判定验收](reports/iteration-29-generator.json)
 
-阶段 30 增加已保存合成报告的离线核验。冻结执行器重跑 A 和 B，并将记录的监督动作交给原报价器和结算器，核对逐拍观测、结算、终局指标及已有判定。遇到差异时命令以非零状态退出。模型身份、单拍延时和填报单价须由原运行提供证据。[阶段 30 报告](reports/iteration.json)
+阶段 30 增加已保存合成报告的离线核验。冻结执行器重跑 A 和 B，并将记录的监督动作交给原报价器和结算器，核对逐拍观测、结算、终局指标及已有判定。遇到差异时命令以非零状态退出。模型身份、单拍延时和填报单价须由原运行提供证据。[阶段 30 报告](reports/iteration-30-generator.json)
 
 ```sh
 "$ADAGENTBENCH_GENERATOR_ROOT/.venv/bin/python" -B -m examples.generator_supervision --verify-report reports/generator-supervision.json
 ```
 
-使用本地授权生成器检出的现有环境运行两场传输测试，逐拍核对规则桩与 B，并复跑畸形响应回退。
+Python 监督器在决策时抛出异常，当拍记为 `supervisor_error` 并暂停。配对运行继续，轨迹记录状态与延时，异常详情留在本机。测试覆盖两种接入方式，包括仅一拍失败和整场失败的规则诊断。[阶段 33 验收](reports/iteration-33-generator.json)
+
+Python 工厂初始化某场时抛出异常，运行器在 `supervisor_setup_errors` 中记下该场的 `supervisor_init_error`。该场监督决策调用为零，两场的对照和另一场监督继续执行。模型初始化失败时，配对判定为空，保存的报告仍可离线复算。[阶段 34 规则诊断](reports/iteration-34-generator.json)
+
+保存轨迹的离线核验会检查逐拍决策状态是否属于报告所声明的接入方式。例如，Python 轨迹中出现 `timeout`，即使暂停动作和结算一致，核验也会失败，并指出场景、组别和拍号。实际模型执行仍需原运行提供证据。[阶段 35 验收](reports/iteration-35-generator.json)
+
+阶段 36 进一步核对保存的 JSON 进程报告是否声明受支持的协议、暂停回退、有限正数时限和正整数字节上限。配置不符时报告场景、组别和字段。离线复算检查声明的配置，并从保存的动作重算结算。[阶段 36 验收](reports/iteration-36-generator.json)
+
+阶段 38 复跑了公开竞赛回放与两场冻结合成 A/B。健康和落地页故障两场的 C 仍待获授权的离线模型监督器，同场 Agent 对照延期。[阶段 38 验收](reports/iteration.json)
 
 ```sh
 ADAGENTBENCH_FROZEN_PANEL=1 "$ADAGENTBENCH_GENERATOR_ROOT/.venv/bin/python" -B -m unittest discover -s tests -p test_generator_supervision.py
+```
+
+### Agent 调参的增量收益
+
+[反馈权重实验](examples/generator_feedback_panel.py)统一热身 12 拍，此后只调整一次待回传转化估计的权重。A 是原出价器，B 是在 48 个开发案例中选出的固定权重，B2 是用同一开发集选择的规则，输入为待回传占比和消耗节奏。规则准备调参时，C 才调用 GPT‑6.2 Sol。48 个独立测试案例中，每一场的各臂共享冻结出价器、投放机会和结算。
+
+| 实验臂 | 展示 | 成熟转化 | 推理成本前净贡献 |
+|---|---:|---:|---:|
+| A / B | 332,786 | 3,539 | 21,368.13 |
+| B2 | 337,824 | 3,577 | 21,553.37 |
+| C | 337,824 | 3,577 | 21,553.37 |
+
+C 的 3 次模型调用都选择了 B2 的权重，达到投放量和预算门槛，**计入推理成本前相对 B2 的净贡献增量为 0.00**，未达到增收门槛。规则相对 A 增加 185.24 合成单位的净贡献。事后可见最终结算的最优选项，在四档权重内相对 B2 共剩 38.65 合成单位空间。案例涵盖四个合成市场种子，结果用于描述这组条件下的表现。模型账单尚无换算成合成竞价单位的口径。[冻结实验](reports/generator-feedback-panel.json) · [Agent 同场结果](reports/generator-feedback-agent.json) · [模型请求证据](reports/generator-feedback-agent-evidence.json)
+
+```sh
+python3.12 -B -m examples.generator_model_evidence --study feedback
+"$ADAGENTBENCH_GENERATOR_ROOT/.venv/bin/python" -B -m examples.generator_feedback_panel \
+  --verify-report reports/generator-feedback-panel.json --verify-agent reports/generator-feedback-agent.json
 ```
 
 ## 模拟环境与策略接入

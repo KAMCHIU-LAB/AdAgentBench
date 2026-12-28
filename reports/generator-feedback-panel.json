@@ -1,0 +1,6408 @@
+{
+  "advertisers": [
+    1,
+    4
+  ],
+  "agent_model_calls": 0,
+  "candidates": [
+    0.0,
+    0.25,
+    0.5,
+    1.0
+  ],
+  "context_rule": {
+    "adjusted": 0.5,
+    "default": 0.0,
+    "maximum_pacing_ratio": 0.4,
+    "minimum_pending_share": 0.1
+  },
+  "development": [
+    {
+      "advertiser": 1,
+      "candidates": [
+        {
+          "ad_spend": 351.1681802561372,
+          "feedback_fraction": 0.0,
+          "hard_overrun": 0.0,
+          "impressions": 8870,
+          "mature_conversions": 71,
+          "net_contribution": 358.8318197438628
+        },
+        {
+          "ad_spend": 351.1681802561372,
+          "feedback_fraction": 0.25,
+          "hard_overrun": 0.0,
+          "impressions": 8870,
+          "mature_conversions": 71,
+          "net_contribution": 358.8318197438628
+        },
+        {
+          "ad_spend": 351.1681802561372,
+          "feedback_fraction": 0.5,
+          "hard_overrun": 0.0,
+          "impressions": 8870,
+          "mature_conversions": 71,
+          "net_contribution": 358.8318197438628
+        },
+        {
+          "ad_spend": 351.1681802561372,
+          "feedback_fraction": 1.0,
+          "hard_overrun": 0.0,
+          "impressions": 8870,
+          "mature_conversions": 71,
+          "net_contribution": 358.8318197438628
+        }
+      ],
+      "observation": {
+        "budget": 351.1758846904173,
+        "budget_remaining_fraction": 0.7447069399626967,
+        "mean_pcvr": 0.0040853527874529704,
+        "opportunities": 619,
+        "past_expected_wins": 15.249278609094663,
+        "pending_expected": 0.0,
+        "reported_conversions": 14,
+        "target_cpa": 8.0,
+        "time_remaining_fraction": 0.75
+      },
+      "scenario": "nominal",
+      "seed": 701
+    },
+    {
+      "advertiser": 4,
+      "candidates": [
+        {
+          "ad_spend": 373.8083211576386,
+          "feedback_fraction": 0.0,
+          "hard_overrun": 0.0,
+          "impressions": 9679,
+          "mature_conversions": 82,
+          "net_contribution": 446.1916788423614
+        },
+        {
+          "ad_spend": 373.8083211576386,
+          "feedback_fraction": 0.25,
+          "hard_overrun": 0.0,
+          "impressions": 9679,
+          "mature_conversions": 82,
+          "net_contribution": 446.1916788423614
+        },
+        {
+          "ad_spend": 373.8083211576386,
+          "feedback_fraction": 0.5,
+          "hard_overrun": 0.0,
+          "impressions": 9679,
+          "mature_conversions": 82,
+          "net_contribution": 446.1916788423614
+        },
+        {
+          "ad_spend": 373.8083211576386,
+          "feedback_fraction": 1.0,
+          "hard_overrun": 0.0,
+          "impressions": 9679,
+          "mature_conversions": 82,
+          "net_contribution": 446.1916788423614
+        }
+      ],
+      "observation": {
+        "budget": 373.8225817673965,
+        "budget_remaining_fraction": 0.6806727710151067,
+        "mean_pcvr": 0.00564595027873492,
+        "opportunities": 619,
+        "past_expected_wins": 24.247814005513565,
+        "pending_expected": 4.440892098500626e-16,
+        "reported_conversions": 18,
+        "target_cpa": 8.5,
+        "time_remaining_fraction": 0.75
+      },
+      "scenario": "nominal",
+      "seed": 701
+    },
+    {
+      "advertiser": 1,
+      "candidates": [
+        {
+          "ad_spend": 320.8690096258951,
+          "feedback_fraction": 0.0,
+          "hard_overrun": 0.0,
+          "impressions": 7963,
+          "mature_conversions": 70,
+          "net_contribution": 379.1309903741049
+        },
+        {
+          "ad_spend": 348.74766012388824,
+          "feedback_fraction": 0.25,
+          "hard_overrun": 0.0,
+          "impressions": 8672,
+          "mature_conversions": 76,
+          "net_contribution": 411.25233987611176
+        },
+        {
+          "ad_spend": 351.14783470381946,
+          "feedback_fraction": 0.5,
+          "hard_overrun": 0.0,
+          "impressions": 8779,
+          "mature_conversions": 78,
+          "net_contribution": 428.85216529618054
+        },
+        {
+          "ad_spend": 351.1455120229832,
+          "feedback_fraction": 1.0,
+          "hard_overrun": 0.0,
+          "impressions": 8859,
+          "mature_conversions": 73,
+          "net_contribution": 378.8544879770168
+        }
+      ],
+      "observation": {
+        "budget": 351.1758846904173,
+        "budget_remaining_fraction": 0.896967914098933,
+        "mean_pcvr": 0.0040853527874529704,
+        "opportunities": 619,
+        "past_expected_wins": 8.603305143121341,
+        "pending_expected": 7.212948838920098,
+        "reported_conversions": 3,
+        "target_cpa": 8.0,
+        "time_remaining_fraction": 0.75
+      },
+      "scenario": "delayed",
+      "seed": 701
+    },
+    {
+      "advertiser": 4,
+      "candidates": [
+        {
+          "ad_spend": 373.81736760479987,
+          "feedback_fraction": 0.0,
+          "hard_overrun": 0.0,
+          "impressions": 9360,
+          "mature_conversions": 101,
+          "net_contribution": 636.1826323952001
+        },
+        {
+          "ad_spend": 373.8202537988615,
+          "feedback_fraction": 0.25,
+          "hard_overrun": 0.0,
+          "impressions": 9474,
+          "mature_conversions": 100,
+          "net_contribution": 626.1797462011385
+        },
+        {
+          "ad_spend": 373.8092251883745,
+          "feedback_fraction": 0.5,
+          "hard_overrun": 0.0,
+          "impressions": 9555,
+          "mature_conversions": 91,
+          "net_contribution": 536.1907748116255
+        },
+        {
+          "ad_spend": 373.81179297503894,
+          "feedback_fraction": 1.0,
+          "hard_overrun": 0.0,
+          "impressions": 9563,
+          "mature_conversions": 90,
+          "net_contribution": 526.188207024961
+        }
+      ],
+      "observation": {
+        "budget": 373.8225817673965,
+        "budget_remaining_fraction": 0.8527383017928452,
+        "mean_pcvr": 0.00564595027873492,
+        "opportunities": 619,
+        "past_expected_wins": 15.745394583031738,
+        "pending_expected": 13.229939925200522,
+        "reported_conversions": 4,
+        "target_cpa": 8.5,
+        "time_remaining_fraction": 0.75
+      },
+      "scenario": "delayed",
+      "seed": 701
+    },
+    {
+      "advertiser": 1,
+      "candidates": [
+        {
+          "ad_spend": 351.17547603774796,
+          "feedback_fraction": 0.0,
+          "hard_overrun": 0.0,
+          "impressions": 9038,
+          "mature_conversions": 64,
+          "net_contribution": 288.82452396225204
+        },
+        {
+          "ad_spend": 351.17547603774796,
+          "feedback_fraction": 0.25,
+          "hard_overrun": 0.0,
+          "impressions": 9038,
+          "mature_conversions": 64,
+          "net_contribution": 288.82452396225204
+        },
+        {
+          "ad_spend": 351.17547603774796,
+          "feedback_fraction": 0.5,
+          "hard_overrun": 0.0,
+          "impressions": 9038,
+          "mature_conversions": 64,
+          "net_contribution": 288.82452396225204
+        },
+        {
+          "ad_spend": 351.17547603774796,
+          "feedback_fraction": 1.0,
+          "hard_overrun": 0.0,
+          "impressions": 9038,
+          "mature_conversions": 64,
+          "net_contribution": 288.82452396225204
+        }
+      ],
+      "observation": {
+        "budget": 351.1758846904173,
+        "budget_remaining_fraction": 0.6843991809817936,
+        "mean_pcvr": 0.0067408320992974015,
+        "opportunities": 619,
+        "past_expected_wins": 28.03250030176801,
+        "pending_expected": 7.105427357601002e-15,
+        "reported_conversions": 14,
+        "target_cpa": 8.0,
+        "time_remaining_fraction": 0.75
+      },
+      "scenario": "pcvr_high",
+      "seed": 701
+    },
+    {
+      "advertiser": 4,
+      "candidates": [
+        {
+          "ad_spend": 373.80523461890647,
+          "feedback_fraction": 0.0,
+          "hard_overrun": 0.0,
+          "impressions": 9877,
+          "mature_conversions": 69,
+          "net_contribution": 316.19476538109353
+        },
+        {
+          "ad_spend": 373.80523461890647,
+          "feedback_fraction": 0.25,
+          "hard_overrun": 0.0,
+          "impressions": 9877,
+          "mature_conversions": 69,
+          "net_contribution": 316.19476538109353
+        },
+        {
+          "ad_spend": 373.80523461890647,
+          "feedback_fraction": 0.5,
+          "hard_overrun": 0.0,
+          "impressions": 9877,
+          "mature_conversions": 69,
+          "net_contribution": 316.19476538109353
+        },
+        {
+          "ad_spend": 373.80523461890647,
+          "feedback_fraction": 1.0,
+          "hard_overrun": 0.0,
+          "impressions": 9877,
+          "mature_conversions": 69,
+          "net_contribution": 316.19476538109353
+        }
+      ],
+      "observation": {
+        "budget": 373.8225817673965,
+        "budget_remaining_fraction": 0.6149944488347171,
+        "mean_pcvr": 0.009315817959912619,
+        "opportunities": 619,
+        "past_expected_wins": 43.35772437894327,
+        "pending_expected": 2.6645352591003757e-15,
+        "reported_conversions": 20,
+        "target_cpa": 8.5,
+        "time_remaining_fraction": 0.75
+      },
+      "scenario": "pcvr_high",
+      "seed": 701
+    },
+    {
+      "advertiser": 1,
+      "candidates": [
+        {
+          "ad_spend": 260.6478737212916,
+          "feedback_fraction": 0.0,
+          "hard_overrun": 0.0,
+          "impressions": 6451,
+          "mature_conversions": 65,
+          "net_contribution": 389.3521262787084
+        },
+        {
+          "ad_spend": 260.6478737212916,
+          "feedback_fraction": 0.25,
+          "hard_overrun": 0.0,
+          "impressions": 6451,
+          "mature_conversions": 65,
+          "net_contribution": 389.3521262787084
+        },
+        {
+          "ad_spend": 260.6478737212916,
+          "feedback_fraction": 0.5,
+          "hard_overrun": 0.0,
+          "impressions": 6451,
+          "mature_conversions": 65,
+          "net_contribution": 389.3521262787084
+        },
+        {
+          "ad_spend": 260.6478737212916,
+          "feedback_fraction": 1.0,
+          "hard_overrun": 0.0,
+          "impressions": 6451,
+          "mature_conversions": 65,
+          "net_contribution": 389.3521262787084
+        }
+      ],
+      "observation": {
+        "budget": 351.1758846904173,
+        "budget_remaining_fraction": 0.831617005139414,
+        "mean_pcvr": 0.0023695046167227234,
+        "opportunities": 619,
+        "past_expected_wins": 6.983985985659801,
+        "pending_expected": 6.661338147750939e-16,
+        "reported_conversions": 13,
+        "target_cpa": 8.0,
+        "time_remaining_fraction": 0.75
+      },
+      "scenario": "pcvr_low",
+      "seed": 701
+    },
+    {
+      "advertiser": 4,
+      "candidates": [
+        {
+          "ad_spend": 373.803183166783,
+          "feedback_fraction": 0.0,
+          "hard_overrun": 0.0,
+          "impressions": 9367,
+          "mature_conversions": 103,
+          "net_contribution": 656.196816833217
+        },
+        {
+          "ad_spend": 373.803183166783,
+          "feedback_fraction": 0.25,
+          "hard_overrun": 0.0,
+          "impressions": 9367,
+          "mature_conversions": 103,
+          "net_contribution": 656.196816833217
+        },
+        {
+          "ad_spend": 373.803183166783,
+          "feedback_fraction": 0.5,
+          "hard_overrun": 0.0,
+          "impressions": 9367,
+          "mature_conversions": 103,
+          "net_contribution": 656.196816833217
+        },
+        {
+          "ad_spend": 373.803183166783,
+          "feedback_fraction": 1.0,
+          "hard_overrun": 0.0,
+          "impressions": 9367,
+          "mature_conversions": 103,
+          "net_contribution": 656.196816833217
+        }
+      ],
+      "observation": {
+        "budget": 373.8225817673965,
+        "budget_remaining_fraction": 0.7655077334189293,
+        "mean_pcvr": 0.003274651161666253,
+        "opportunities": 619,
+        "past_expected_wins": 12.076655680528328,
+        "pending_expected": 1.3322676295501878e-15,
+        "reported_conversions": 18,
+        "target_cpa": 8.5,
+        "time_remaining_fraction": 0.75
+      },
+      "scenario": "pcvr_low",
+      "seed": 701
+    },
+    {
+      "advertiser": 1,
+      "candidates": [
+        {
+          "ad_spend": 35.11622029920157,
+          "feedback_fraction": 0.0,
+          "hard_overrun": 0.0,
+          "impressions": 901,
+          "mature_conversions": 8,
+          "net_contribution": 44.88377970079843
+        },
+        {
+          "ad_spend": 35.11622029920157,
+          "feedback_fraction": 0.25,
+          "hard_overrun": 0.0,
+          "impressions": 901,
+          "mature_conversions": 8,
+          "net_contribution": 44.88377970079843
+        },
+        {
+          "ad_spend": 35.11622029920157,
+          "feedback_fraction": 0.5,
+          "hard_overrun": 0.0,
+          "impressions": 901,
+          "mature_conversions": 8,
+          "net_contribution": 44.88377970079843
+        },
+        {
+          "ad_spend": 35.11622029920157,
+          "feedback_fraction": 1.0,
+          "hard_overrun": 0.0,
+          "impressions": 901,
+          "mature_conversions": 8,
+          "net_contribution": 44.88377970079843
+        }
+      ],
+      "observation": {
+        "budget": 35.117588469041735,
+        "budget_remaining_fraction": 0.0009090074997759951,
+        "mean_pcvr": 0.0040853527874529704,
+        "opportunities": 619,
+        "past_expected_wins": 7.3694787406132685,
+        "pending_expected": 6.106226635438361e-16,
+        "reported_conversions": 8,
+        "target_cpa": 8.0,
+        "time_remaining_fraction": 0.75
+      },
+      "scenario": "small_budget",
+      "seed": 701
+    },
+    {
+      "advertiser": 4,
+      "candidates": [
+        {
+          "ad_spend": 37.3695263353946,
+          "feedback_fraction": 0.0,
+          "hard_overrun": 0.0,
+          "impressions": 973,
+          "mature_conversions": 8,
+          "net_contribution": 42.6304736646054
+        },
+        {
+          "ad_spend": 37.3695263353946,
+          "feedback_fraction": 0.25,
+          "hard_overrun": 0.0,
+          "impressions": 973,
+          "mature_conversions": 8,
+          "net_contribution": 42.6304736646054
+        },
+        {
+          "ad_spend": 37.3695263353946,
+          "feedback_fraction": 0.5,
+          "hard_overrun": 0.0,
+          "impressions": 973,
+          "mature_conversions": 8,
+          "net_contribution": 42.6304736646054
+        },
+        {
+          "ad_spend": 37.3695263353946,
+          "feedback_fraction": 1.0,
+          "hard_overrun": 0.0,
+          "impressions": 973,
+          "mature_conversions": 8,
+          "net_contribution": 42.6304736646054
+        }
+      ],
+      "observation": {
+        "budget": 37.382258176739654,
+        "budget_remaining_fraction": 0.0003405851322532767,
+        "mean_pcvr": 0.00564595027873492,
+        "opportunities": 619,
+        "past_expected_wins": 9.453363031903741,
+        "pending_expected": 0.0,
+        "reported_conversions": 8,
+        "target_cpa": 8.5,
+        "time_remaining_fraction": 0.75
+      },
+      "scenario": "small_budget",
+      "seed": 701
+    },
+    {
+      "advertiser": 1,
+      "candidates": [
+        {
+          "ad_spend": 350.00767233296676,
+          "feedback_fraction": 0.0,
+          "hard_overrun": 0.0,
+          "impressions": 6546,
+          "mature_conversions": 57,
+          "net_contribution": 219.99232766703324
+        },
+        {
+          "ad_spend": 350.00767233296676,
+          "feedback_fraction": 0.25,
+          "hard_overrun": 0.0,
+          "impressions": 6546,
+          "mature_conversions": 57,
+          "net_contribution": 219.99232766703324
+        },
+        {
+          "ad_spend": 350.00767233296676,
+          "feedback_fraction": 0.5,
+          "hard_overrun": 0.0,
+          "impressions": 6546,
+          "mature_conversions": 57,
+          "net_contribution": 219.99232766703324
+        },
+        {
+          "ad_spend": 350.00767233296676,
+          "feedback_fraction": 1.0,
+          "hard_overrun": 0.0,
+          "impressions": 6546,
+          "mature_conversions": 57,
+          "net_contribution": 219.99232766703324
+        }
+      ],
+      "observation": {
+        "budget": 351.1758846904173,
+        "budget_remaining_fraction": 0.7725628239421326,
+        "mean_pcvr": 0.0040853527874529704,
+        "opportunities": 619,
+        "past_expected_wins": 12.688640477784356,
+        "pending_expected": 0.0,
+        "reported_conversions": 12,
+        "target_cpa": 8.0,
+        "time_remaining_fraction": 0.75
+      },
+      "scenario": "responsive_opponents",
+      "seed": 701
+    },
+    {
+      "advertiser": 4,
+      "candidates": [
+        {
+          "ad_spend": 373.81058939421473,
+          "feedback_fraction": 0.0,
+          "hard_overrun": 0.0,
+          "impressions": 6576,
+          "mature_conversions": 73,
+          "net_contribution": 356.18941060578527
+        },
+        {
+          "ad_spend": 373.81058939421473,
+          "feedback_fraction": 0.25,
+          "hard_overrun": 0.0,
+          "impressions": 6576,
+          "mature_conversions": 73,
+          "net_contribution": 356.18941060578527
+        },
+        {
+          "ad_spend": 373.81058939421473,
+          "feedback_fraction": 0.5,
+          "hard_overrun": 0.0,
+          "impressions": 6576,
+          "mature_conversions": 73,
+          "net_contribution": 356.18941060578527
+        },
+        {
+          "ad_spend": 373.81058939421473,
+          "feedback_fraction": 1.0,
+          "hard_overrun": 0.0,
+          "impressions": 6576,
+          "mature_conversions": 73,
+          "net_contribution": 356.18941060578527
+        }
+      ],
+      "observation": {
+        "budget": 373.8225817673965,
+        "budget_remaining_fraction": 0.6781998006458801,
+        "mean_pcvr": 0.00564595027873492,
+        "opportunities": 619,
+        "past_expected_wins": 21.117823945201692,
+        "pending_expected": 4.440892098500626e-16,
+        "reported_conversions": 18,
+        "target_cpa": 8.5,
+        "time_remaining_fraction": 0.75
+      },
+      "scenario": "responsive_opponents",
+      "seed": 701
+    },
+    {
+      "advertiser": 1,
+      "candidates": [
+        {
+          "ad_spend": 351.15374695028345,
+          "feedback_fraction": 0.0,
+          "hard_overrun": 0.0,
+          "impressions": 8906,
+          "mature_conversions": 62,
+          "net_contribution": 268.84625304971655
+        },
+        {
+          "ad_spend": 351.15374695028345,
+          "feedback_fraction": 0.25,
+          "hard_overrun": 0.0,
+          "impressions": 8906,
+          "mature_conversions": 62,
+          "net_contribution": 268.84625304971655
+        },
+        {
+          "ad_spend": 351.15374695028345,
+          "feedback_fraction": 0.5,
+          "hard_overrun": 0.0,
+          "impressions": 8906,
+          "mature_conversions": 62,
+          "net_contribution": 268.84625304971655
+        },
+        {
+          "ad_spend": 351.15374695028345,
+          "feedback_fraction": 1.0,
+          "hard_overrun": 0.0,
+          "impressions": 8906,
+          "mature_conversions": 62,
+          "net_contribution": 268.84625304971655
+        }
+      ],
+      "observation": {
+        "budget": 351.1758846904173,
+        "budget_remaining_fraction": 0.7519342349921685,
+        "mean_pcvr": 0.0044451811077099584,
+        "opportunities": 602,
+        "past_expected_wins": 15.347501146213501,
+        "pending_expected": 1.1102230246251565e-15,
+        "reported_conversions": 14,
+        "target_cpa": 8.0,
+        "time_remaining_fraction": 0.75
+      },
+      "scenario": "nominal",
+      "seed": 709
+    },
+    {
+      "advertiser": 4,
+      "candidates": [
+        {
+          "ad_spend": 373.82155091711184,
+          "feedback_fraction": 0.0,
+          "hard_overrun": 0.0,
+          "impressions": 9762,
+          "mature_conversions": 73,
+          "net_contribution": 356.17844908288816
+        },
+        {
+          "ad_spend": 373.82155091711184,
+          "feedback_fraction": 0.25,
+          "hard_overrun": 0.0,
+          "impressions": 9762,
+          "mature_conversions": 73,
+          "net_contribution": 356.17844908288816
+        },
+        {
+          "ad_spend": 373.82155091711184,
+          "feedback_fraction": 0.5,
+          "hard_overrun": 0.0,
+          "impressions": 9762,
+          "mature_conversions": 73,
+          "net_contribution": 356.17844908288816
+        },
+        {
+          "ad_spend": 373.82155091711184,
+          "feedback_fraction": 1.0,
+          "hard_overrun": 0.0,
+          "impressions": 9762,
+          "mature_conversions": 73,
+          "net_contribution": 356.17844908288816
+        }
+      ],
+      "observation": {
+        "budget": 373.8225817673965,
+        "budget_remaining_fraction": 0.667221892322657,
+        "mean_pcvr": 0.006143232376694995,
+        "opportunities": 602,
+        "past_expected_wins": 25.094121082170666,
+        "pending_expected": 2.220446049250313e-15,
+        "reported_conversions": 22,
+        "target_cpa": 8.5,
+        "time_remaining_fraction": 0.75
+      },
+      "scenario": "nominal",
+      "seed": 709
+    },
+    {
+      "advertiser": 1,
+      "candidates": [
+        {
+          "ad_spend": 275.0632680875303,
+          "feedback_fraction": 0.0,
+          "hard_overrun": 0.0,
+          "impressions": 6875,
+          "mature_conversions": 57,
+          "net_contribution": 294.9367319124697
+        },
+        {
+          "ad_spend": 320.6092561098443,
+          "feedback_fraction": 0.25,
+          "hard_overrun": 0.0,
+          "impressions": 8072,
+          "mature_conversions": 61,
+          "net_contribution": 289.3907438901557
+        },
+        {
+          "ad_spend": 347.6268185278908,
+          "feedback_fraction": 0.5,
+          "hard_overrun": 0.0,
+          "impressions": 8795,
+          "mature_conversions": 65,
+          "net_contribution": 302.3731814721092
+        },
+        {
+          "ad_spend": 351.1649771043338,
+          "feedback_fraction": 1.0,
+          "hard_overrun": 0.0,
+          "impressions": 8938,
+          "mature_conversions": 64,
+          "net_contribution": 288.8350228956662
+        }
+      ],
+      "observation": {
+        "budget": 351.1758846904173,
+        "budget_remaining_fraction": 0.9271674787624293,
+        "mean_pcvr": 0.0044451811077099584,
+        "opportunities": 602,
+        "past_expected_wins": 7.030277030285248,
+        "pending_expected": 5.631539265740584,
+        "reported_conversions": 0,
+        "target_cpa": 8.0,
+        "time_remaining_fraction": 0.75
+      },
+      "scenario": "delayed",
+      "seed": 709
+    },
+    {
+      "advertiser": 4,
+      "candidates": [
+        {
+          "ad_spend": 373.8189526709863,
+          "feedback_fraction": 0.0,
+          "hard_overrun": 0.0,
+          "impressions": 9487,
+          "mature_conversions": 101,
+          "net_contribution": 636.1810473290137
+        },
+        {
+          "ad_spend": 373.8200938881623,
+          "feedback_fraction": 0.25,
+          "hard_overrun": 0.0,
+          "impressions": 9543,
+          "mature_conversions": 93,
+          "net_contribution": 556.1799061118377
+        },
+        {
+          "ad_spend": 373.8208589342677,
+          "feedback_fraction": 0.5,
+          "hard_overrun": 0.0,
+          "impressions": 9638,
+          "mature_conversions": 85,
+          "net_contribution": 476.1791410657323
+        },
+        {
+          "ad_spend": 373.8200008356356,
+          "feedback_fraction": 1.0,
+          "hard_overrun": 0.0,
+          "impressions": 9677,
+          "mature_conversions": 83,
+          "net_contribution": 456.1799991643644
+        }
+      ],
+      "observation": {
+        "budget": 373.8225817673965,
+        "budget_remaining_fraction": 0.8743878696258848,
+        "mean_pcvr": 0.006143232376694995,
+        "opportunities": 602,
+        "past_expected_wins": 14.657502827320524,
+        "pending_expected": 11.99158475301498,
+        "reported_conversions": 1,
+        "target_cpa": 8.5,
+        "time_remaining_fraction": 0.75
+      },
+      "scenario": "delayed",
+      "seed": 709
+    },
+    {
+      "advertiser": 1,
+      "candidates": [
+        {
+          "ad_spend": 351.16858580057163,
+          "feedback_fraction": 0.0,
+          "hard_overrun": 0.0,
+          "impressions": 9012,
+          "mature_conversions": 55,
+          "net_contribution": 198.83141419942837
+        },
+        {
+          "ad_spend": 351.16858580057163,
+          "feedback_fraction": 0.25,
+          "hard_overrun": 0.0,
+          "impressions": 9012,
+          "mature_conversions": 55,
+          "net_contribution": 198.83141419942837
+        },
+        {
+          "ad_spend": 351.16858580057163,
+          "feedback_fraction": 0.5,
+          "hard_overrun": 0.0,
+          "impressions": 9012,
+          "mature_conversions": 55,
+          "net_contribution": 198.83141419942837
+        },
+        {
+          "ad_spend": 351.16858580057163,
+          "feedback_fraction": 1.0,
+          "hard_overrun": 0.0,
+          "impressions": 9012,
+          "mature_conversions": 55,
+          "net_contribution": 198.83141419942837
+        }
+      ],
+      "observation": {
+        "budget": 351.1758846904173,
+        "budget_remaining_fraction": 0.6945648273610462,
+        "mean_pcvr": 0.007334548827721431,
+        "opportunities": 602,
+        "past_expected_wins": 28.044814914239364,
+        "pending_expected": 6.661338147750939e-15,
+        "reported_conversions": 14,
+        "target_cpa": 8.0,
+        "time_remaining_fraction": 0.75
+      },
+      "scenario": "pcvr_high",
+      "seed": 709
+    },
+    {
+      "advertiser": 4,
+      "candidates": [
+        {
+          "ad_spend": 373.820907820912,
+          "feedback_fraction": 0.0,
+          "hard_overrun": 0.0,
+          "impressions": 9963,
+          "mature_conversions": 68,
+          "net_contribution": 306.179092179088
+        },
+        {
+          "ad_spend": 373.820907820912,
+          "feedback_fraction": 0.25,
+          "hard_overrun": 0.0,
+          "impressions": 9963,
+          "mature_conversions": 68,
+          "net_contribution": 306.179092179088
+        },
+        {
+          "ad_spend": 373.820907820912,
+          "feedback_fraction": 0.5,
+          "hard_overrun": 0.0,
+          "impressions": 9963,
+          "mature_conversions": 68,
+          "net_contribution": 306.179092179088
+        },
+        {
+          "ad_spend": 373.820907820912,
+          "feedback_fraction": 1.0,
+          "hard_overrun": 0.0,
+          "impressions": 9963,
+          "mature_conversions": 68,
+          "net_contribution": 306.179092179088
+        }
+      ],
+      "observation": {
+        "budget": 373.8225817673965,
+        "budget_remaining_fraction": 0.5953452666711305,
+        "mean_pcvr": 0.010136333421546741,
+        "opportunities": 602,
+        "past_expected_wins": 44.771886896436314,
+        "pending_expected": 7.105427357601002e-15,
+        "reported_conversions": 25,
+        "target_cpa": 8.5,
+        "time_remaining_fraction": 0.75
+      },
+      "scenario": "pcvr_high",
+      "seed": 709
+    },
+    {
+      "advertiser": 1,
+      "candidates": [
+        {
+          "ad_spend": 277.263165038439,
+          "feedback_fraction": 0.0,
+          "hard_overrun": 0.0,
+          "impressions": 6879,
+          "mature_conversions": 58,
+          "net_contribution": 302.736834961561
+        },
+        {
+          "ad_spend": 277.263165038439,
+          "feedback_fraction": 0.25,
+          "hard_overrun": 0.0,
+          "impressions": 6879,
+          "mature_conversions": 58,
+          "net_contribution": 302.736834961561
+        },
+        {
+          "ad_spend": 277.263165038439,
+          "feedback_fraction": 0.5,
+          "hard_overrun": 0.0,
+          "impressions": 6879,
+          "mature_conversions": 58,
+          "net_contribution": 302.736834961561
+        },
+        {
+          "ad_spend": 277.263165038439,
+          "feedback_fraction": 1.0,
+          "hard_overrun": 0.0,
+          "impressions": 6879,
+          "mature_conversions": 58,
+          "net_contribution": 302.736834961561
+        }
+      ],
+      "observation": {
+        "budget": 351.1758846904173,
+        "budget_remaining_fraction": 0.8235415383175313,
+        "mean_pcvr": 0.002578205042471776,
+        "opportunities": 602,
+        "past_expected_wins": 7.356094210556627,
+        "pending_expected": 0.0,
+        "reported_conversions": 13,
+        "target_cpa": 8.0,
+        "time_remaining_fraction": 0.75
+      },
+      "scenario": "pcvr_low",
+      "seed": 709
+    },
+    {
+      "advertiser": 4,
+      "candidates": [
+        {
+          "ad_spend": 373.5555321491309,
+          "feedback_fraction": 0.0,
+          "hard_overrun": 0.0,
+          "impressions": 9439,
+          "mature_conversions": 92,
+          "net_contribution": 546.4444678508692
+        },
+        {
+          "ad_spend": 373.5555321491309,
+          "feedback_fraction": 0.25,
+          "hard_overrun": 0.0,
+          "impressions": 9439,
+          "mature_conversions": 92,
+          "net_contribution": 546.4444678508692
+        },
+        {
+          "ad_spend": 373.5555321491309,
+          "feedback_fraction": 0.5,
+          "hard_overrun": 0.0,
+          "impressions": 9439,
+          "mature_conversions": 92,
+          "net_contribution": 546.4444678508692
+        },
+        {
+          "ad_spend": 373.5555321491309,
+          "feedback_fraction": 1.0,
+          "hard_overrun": 0.0,
+          "impressions": 9439,
+          "mature_conversions": 92,
+          "net_contribution": 546.4444678508692
+        }
+      ],
+      "observation": {
+        "budget": 373.8225817673965,
+        "budget_remaining_fraction": 0.7584950398994574,
+        "mean_pcvr": 0.003563074778483097,
+        "opportunities": 602,
+        "past_expected_wins": 12.477152736075972,
+        "pending_expected": 2.4424906541753444e-15,
+        "reported_conversions": 20,
+        "target_cpa": 8.5,
+        "time_remaining_fraction": 0.75
+      },
+      "scenario": "pcvr_low",
+      "seed": 709
+    },
+    {
+      "advertiser": 1,
+      "candidates": [
+        {
+          "ad_spend": 35.10808591769283,
+          "feedback_fraction": 0.0,
+          "hard_overrun": 0.0,
+          "impressions": 896,
+          "mature_conversions": 8,
+          "net_contribution": 44.89191408230717
+        },
+        {
+          "ad_spend": 35.10808591769283,
+          "feedback_fraction": 0.25,
+          "hard_overrun": 0.0,
+          "impressions": 896,
+          "mature_conversions": 8,
+          "net_contribution": 44.89191408230717
+        },
+        {
+          "ad_spend": 35.10808591769283,
+          "feedback_fraction": 0.5,
+          "hard_overrun": 0.0,
+          "impressions": 896,
+          "mature_conversions": 8,
+          "net_contribution": 44.89191408230717
+        },
+        {
+          "ad_spend": 35.10808591769283,
+          "feedback_fraction": 1.0,
+          "hard_overrun": 0.0,
+          "impressions": 896,
+          "mature_conversions": 8,
+          "net_contribution": 44.89191408230717
+        }
+      ],
+      "observation": {
+        "budget": 35.117588469041735,
+        "budget_remaining_fraction": 0.0002705923659102919,
+        "mean_pcvr": 0.0044451811077099584,
+        "opportunities": 602,
+        "past_expected_wins": 7.3131243387554274,
+        "pending_expected": 9.992007221626409e-16,
+        "reported_conversions": 8,
+        "target_cpa": 8.0,
+        "time_remaining_fraction": 0.75
+      },
+      "scenario": "small_budget",
+      "seed": 709
+    },
+    {
+      "advertiser": 4,
+      "candidates": [
+        {
+          "ad_spend": 37.373068377264005,
+          "feedback_fraction": 0.0,
+          "hard_overrun": 0.0,
+          "impressions": 971,
+          "mature_conversions": 9,
+          "net_contribution": 52.626931622735995
+        },
+        {
+          "ad_spend": 37.373068377264005,
+          "feedback_fraction": 0.25,
+          "hard_overrun": 0.0,
+          "impressions": 971,
+          "mature_conversions": 9,
+          "net_contribution": 52.626931622735995
+        },
+        {
+          "ad_spend": 37.373068377264005,
+          "feedback_fraction": 0.5,
+          "hard_overrun": 0.0,
+          "impressions": 971,
+          "mature_conversions": 9,
+          "net_contribution": 52.626931622735995
+        },
+        {
+          "ad_spend": 37.373068377264005,
+          "feedback_fraction": 1.0,
+          "hard_overrun": 0.0,
+          "impressions": 971,
+          "mature_conversions": 9,
+          "net_contribution": 52.626931622735995
+        }
+      ],
+      "observation": {
+        "budget": 37.382258176739654,
+        "budget_remaining_fraction": 0.0011024746932664668,
+        "mean_pcvr": 0.006143232376694995,
+        "opportunities": 602,
+        "past_expected_wins": 9.367241774332268,
+        "pending_expected": 2.220446049250313e-16,
+        "reported_conversions": 9,
+        "target_cpa": 8.5,
+        "time_remaining_fraction": 0.75
+      },
+      "scenario": "small_budget",
+      "seed": 709
+    },
+    {
+      "advertiser": 1,
+      "candidates": [
+        {
+          "ad_spend": 348.1896465951434,
+          "feedback_fraction": 0.0,
+          "hard_overrun": 0.0,
+          "impressions": 6487,
+          "mature_conversions": 54,
+          "net_contribution": 191.81035340485658
+        },
+        {
+          "ad_spend": 348.1896465951434,
+          "feedback_fraction": 0.25,
+          "hard_overrun": 0.0,
+          "impressions": 6487,
+          "mature_conversions": 54,
+          "net_contribution": 191.81035340485658
+        },
+        {
+          "ad_spend": 348.1896465951434,
+          "feedback_fraction": 0.5,
+          "hard_overrun": 0.0,
+          "impressions": 6487,
+          "mature_conversions": 54,
+          "net_contribution": 191.81035340485658
+        },
+        {
+          "ad_spend": 348.1896465951434,
+          "feedback_fraction": 1.0,
+          "hard_overrun": 0.0,
+          "impressions": 6487,
+          "mature_conversions": 54,
+          "net_contribution": 191.81035340485658
+        }
+      ],
+      "observation": {
+        "budget": 351.1758846904173,
+        "budget_remaining_fraction": 0.7657141212860348,
+        "mean_pcvr": 0.0044451811077099584,
+        "opportunities": 602,
+        "past_expected_wins": 13.19717306274401,
+        "pending_expected": 4.440892098500626e-16,
+        "reported_conversions": 13,
+        "target_cpa": 8.0,
+        "time_remaining_fraction": 0.75
+      },
+      "scenario": "responsive_opponents",
+      "seed": 709
+    },
+    {
+      "advertiser": 4,
+      "candidates": [
+        {
+          "ad_spend": 373.804866926037,
+          "feedback_fraction": 0.0,
+          "hard_overrun": 0.0,
+          "impressions": 6592,
+          "mature_conversions": 65,
+          "net_contribution": 276.195133073963
+        },
+        {
+          "ad_spend": 373.804866926037,
+          "feedback_fraction": 0.25,
+          "hard_overrun": 0.0,
+          "impressions": 6592,
+          "mature_conversions": 65,
+          "net_contribution": 276.195133073963
+        },
+        {
+          "ad_spend": 373.804866926037,
+          "feedback_fraction": 0.5,
+          "hard_overrun": 0.0,
+          "impressions": 6592,
+          "mature_conversions": 65,
+          "net_contribution": 276.195133073963
+        },
+        {
+          "ad_spend": 373.804866926037,
+          "feedback_fraction": 1.0,
+          "hard_overrun": 0.0,
+          "impressions": 6592,
+          "mature_conversions": 65,
+          "net_contribution": 276.195133073963
+        }
+      ],
+      "observation": {
+        "budget": 373.8225817673965,
+        "budget_remaining_fraction": 0.6765515334581044,
+        "mean_pcvr": 0.006143232376694995,
+        "opportunities": 602,
+        "past_expected_wins": 21.557985786873104,
+        "pending_expected": 1.3322676295501878e-15,
+        "reported_conversions": 18,
+        "target_cpa": 8.5,
+        "time_remaining_fraction": 0.75
+      },
+      "scenario": "responsive_opponents",
+      "seed": 709
+    },
+    {
+      "advertiser": 1,
+      "candidates": [
+        {
+          "ad_spend": 351.15154694341703,
+          "feedback_fraction": 0.0,
+          "hard_overrun": 0.0,
+          "impressions": 8897,
+          "mature_conversions": 78,
+          "net_contribution": 428.84845305658297
+        },
+        {
+          "ad_spend": 351.15154694341703,
+          "feedback_fraction": 0.25,
+          "hard_overrun": 0.0,
+          "impressions": 8897,
+          "mature_conversions": 78,
+          "net_contribution": 428.84845305658297
+        },
+        {
+          "ad_spend": 351.15154694341703,
+          "feedback_fraction": 0.5,
+          "hard_overrun": 0.0,
+          "impressions": 8897,
+          "mature_conversions": 78,
+          "net_contribution": 428.84845305658297
+        },
+        {
+          "ad_spend": 351.15154694341703,
+          "feedback_fraction": 1.0,
+          "hard_overrun": 0.0,
+          "impressions": 8897,
+          "mature_conversions": 78,
+          "net_contribution": 428.84845305658297
+        }
+      ],
+      "observation": {
+        "budget": 351.1758846904173,
+        "budget_remaining_fraction": 0.7614458654125701,
+        "mean_pcvr": 0.00445796713754432,
+        "opportunities": 601,
+        "past_expected_wins": 14.938677818077867,
+        "pending_expected": 4.440892098500626e-16,
+        "reported_conversions": 13,
+        "target_cpa": 8.0,
+        "time_remaining_fraction": 0.75
+      },
+      "scenario": "nominal",
+      "seed": 719
+    },
+    {
+      "advertiser": 4,
+      "candidates": [
+        {
+          "ad_spend": 373.8195582318121,
+          "feedback_fraction": 0.0,
+          "hard_overrun": 0.0,
+          "impressions": 9772,
+          "mature_conversions": 78,
+          "net_contribution": 406.1804417681879
+        },
+        {
+          "ad_spend": 373.8195582318121,
+          "feedback_fraction": 0.25,
+          "hard_overrun": 0.0,
+          "impressions": 9772,
+          "mature_conversions": 78,
+          "net_contribution": 406.1804417681879
+        },
+        {
+          "ad_spend": 373.8195582318121,
+          "feedback_fraction": 0.5,
+          "hard_overrun": 0.0,
+          "impressions": 9772,
+          "mature_conversions": 78,
+          "net_contribution": 406.1804417681879
+        },
+        {
+          "ad_spend": 373.8195582318121,
+          "feedback_fraction": 1.0,
+          "hard_overrun": 0.0,
+          "impressions": 9772,
+          "mature_conversions": 78,
+          "net_contribution": 406.1804417681879
+        }
+      ],
+      "observation": {
+        "budget": 373.8225817673965,
+        "budget_remaining_fraction": 0.6323796736639071,
+        "mean_pcvr": 0.006160902647161951,
+        "opportunities": 601,
+        "past_expected_wins": 26.2041193058875,
+        "pending_expected": 3.1086244689504383e-15,
+        "reported_conversions": 26,
+        "target_cpa": 8.5,
+        "time_remaining_fraction": 0.75
+      },
+      "scenario": "nominal",
+      "seed": 719
+    },
+    {
+      "advertiser": 1,
+      "candidates": [
+        {
+          "ad_spend": 293.2814014682232,
+          "feedback_fraction": 0.0,
+          "hard_overrun": 0.0,
+          "impressions": 7287,
+          "mature_conversions": 67,
+          "net_contribution": 376.7185985317768
+        },
+        {
+          "ad_spend": 333.2321254283131,
+          "feedback_fraction": 0.25,
+          "hard_overrun": 0.0,
+          "impressions": 8284,
+          "mature_conversions": 76,
+          "net_contribution": 426.7678745716869
+        },
+        {
+          "ad_spend": 351.1481196469276,
+          "feedback_fraction": 0.5,
+          "hard_overrun": 0.0,
+          "impressions": 8770,
+          "mature_conversions": 79,
+          "net_contribution": 438.8518803530724
+        },
+        {
+          "ad_spend": 351.148535627403,
+          "feedback_fraction": 1.0,
+          "hard_overrun": 0.0,
+          "impressions": 8873,
+          "mature_conversions": 75,
+          "net_contribution": 398.851464372597
+        }
+      ],
+      "observation": {
+        "budget": 351.1758846904173,
+        "budget_remaining_fraction": 0.9127516812915721,
+        "mean_pcvr": 0.00445796713754432,
+        "opportunities": 601,
+        "past_expected_wins": 7.802523262236688,
+        "pending_expected": 6.152252090355658,
+        "reported_conversions": 1,
+        "target_cpa": 8.0,
+        "time_remaining_fraction": 0.75
+      },
+      "scenario": "delayed",
+      "seed": 719
+    },
+    {
+      "advertiser": 4,
+      "candidates": [
+        {
+          "ad_spend": 373.805453651947,
+          "feedback_fraction": 0.0,
+          "hard_overrun": 0.0,
+          "impressions": 9414,
+          "mature_conversions": 108,
+          "net_contribution": 706.194546348053
+        },
+        {
+          "ad_spend": 373.82213009276876,
+          "feedback_fraction": 0.25,
+          "hard_overrun": 0.0,
+          "impressions": 9568,
+          "mature_conversions": 103,
+          "net_contribution": 656.1778699072313
+        },
+        {
+          "ad_spend": 373.8091734728057,
+          "feedback_fraction": 0.5,
+          "hard_overrun": 0.0,
+          "impressions": 9633,
+          "mature_conversions": 97,
+          "net_contribution": 596.1908265271943
+        },
+        {
+          "ad_spend": 373.81902808150045,
+          "feedback_fraction": 1.0,
+          "hard_overrun": 0.0,
+          "impressions": 9643,
+          "mature_conversions": 93,
+          "net_contribution": 556.1809719184996
+        }
+      ],
+      "observation": {
+        "budget": 373.8225817673965,
+        "budget_remaining_fraction": 0.8573770706265581,
+        "mean_pcvr": 0.006160902647161951,
+        "opportunities": 601,
+        "past_expected_wins": 15.774997628991125,
+        "pending_expected": 12.776098463214083,
+        "reported_conversions": 3,
+        "target_cpa": 8.5,
+        "time_remaining_fraction": 0.75
+      },
+      "scenario": "delayed",
+      "seed": 719
+    },
+    {
+      "advertiser": 1,
+      "candidates": [
+        {
+          "ad_spend": 351.15426077529247,
+          "feedback_fraction": 0.0,
+          "hard_overrun": 0.0,
+          "impressions": 9008,
+          "mature_conversions": 64,
+          "net_contribution": 288.84573922470753
+        },
+        {
+          "ad_spend": 351.15426077529247,
+          "feedback_fraction": 0.25,
+          "hard_overrun": 0.0,
+          "impressions": 9008,
+          "mature_conversions": 64,
+          "net_contribution": 288.84573922470753
+        },
+        {
+          "ad_spend": 351.15426077529247,
+          "feedback_fraction": 0.5,
+          "hard_overrun": 0.0,
+          "impressions": 9008,
+          "mature_conversions": 64,
+          "net_contribution": 288.84573922470753
+        },
+        {
+          "ad_spend": 351.15426077529247,
+          "feedback_fraction": 1.0,
+          "hard_overrun": 0.0,
+          "impressions": 9008,
+          "mature_conversions": 64,
+          "net_contribution": 288.84573922470753
+        }
+      ],
+      "observation": {
+        "budget": 351.1758846904173,
+        "budget_remaining_fraction": 0.6876073616295468,
+        "mean_pcvr": 0.007355645776948128,
+        "opportunities": 601,
+        "past_expected_wins": 28.332692443645232,
+        "pending_expected": 8.881784197001252e-16,
+        "reported_conversions": 14,
+        "target_cpa": 8.0,
+        "time_remaining_fraction": 0.75
+      },
+      "scenario": "pcvr_high",
+      "seed": 719
+    },
+    {
+      "advertiser": 4,
+      "candidates": [
+        {
+          "ad_spend": 373.8031388968121,
+          "feedback_fraction": 0.0,
+          "hard_overrun": 0.0,
+          "impressions": 10007,
+          "mature_conversions": 65,
+          "net_contribution": 276.1968611031879
+        },
+        {
+          "ad_spend": 373.8031388968121,
+          "feedback_fraction": 0.25,
+          "hard_overrun": 0.0,
+          "impressions": 10007,
+          "mature_conversions": 65,
+          "net_contribution": 276.1968611031879
+        },
+        {
+          "ad_spend": 373.8031388968121,
+          "feedback_fraction": 0.5,
+          "hard_overrun": 0.0,
+          "impressions": 10007,
+          "mature_conversions": 65,
+          "net_contribution": 276.1968611031879
+        },
+        {
+          "ad_spend": 373.8031388968121,
+          "feedback_fraction": 1.0,
+          "hard_overrun": 0.0,
+          "impressions": 10007,
+          "mature_conversions": 65,
+          "net_contribution": 276.1968611031879
+        }
+      ],
+      "observation": {
+        "budget": 373.8225817673965,
+        "budget_remaining_fraction": 0.5537508940698759,
+        "mean_pcvr": 0.010165489367817217,
+        "opportunities": 601,
+        "past_expected_wins": 46.7052589740838,
+        "pending_expected": 1.2434497875801753e-14,
+        "reported_conversions": 28,
+        "target_cpa": 8.5,
+        "time_remaining_fraction": 0.75
+      },
+      "scenario": "pcvr_high",
+      "seed": 719
+    },
+    {
+      "advertiser": 1,
+      "candidates": [
+        {
+          "ad_spend": 231.343919624413,
+          "feedback_fraction": 0.0,
+          "hard_overrun": 0.0,
+          "impressions": 5689,
+          "mature_conversions": 58,
+          "net_contribution": 348.656080375587
+        },
+        {
+          "ad_spend": 231.343919624413,
+          "feedback_fraction": 0.25,
+          "hard_overrun": 0.0,
+          "impressions": 5689,
+          "mature_conversions": 58,
+          "net_contribution": 348.656080375587
+        },
+        {
+          "ad_spend": 231.343919624413,
+          "feedback_fraction": 0.5,
+          "hard_overrun": 0.0,
+          "impressions": 5689,
+          "mature_conversions": 58,
+          "net_contribution": 348.656080375587
+        },
+        {
+          "ad_spend": 231.343919624413,
+          "feedback_fraction": 1.0,
+          "hard_overrun": 0.0,
+          "impressions": 5689,
+          "mature_conversions": 58,
+          "net_contribution": 348.656080375587
+        }
+      ],
+      "observation": {
+        "budget": 351.1758846904173,
+        "budget_remaining_fraction": 0.895658354992509,
+        "mean_pcvr": 0.0025856209397757055,
+        "opportunities": 601,
+        "past_expected_wins": 5.2123262843308265,
+        "pending_expected": 6.661338147750939e-16,
+        "reported_conversions": 6,
+        "target_cpa": 8.0,
+        "time_remaining_fraction": 0.75
+      },
+      "scenario": "pcvr_low",
+      "seed": 719
+    },
+    {
+      "advertiser": 4,
+      "candidates": [
+        {
+          "ad_spend": 373.66937854280735,
+          "feedback_fraction": 0.0,
+          "hard_overrun": 0.0,
+          "impressions": 9416,
+          "mature_conversions": 121,
+          "net_contribution": 836.3306214571926
+        },
+        {
+          "ad_spend": 373.66937854280735,
+          "feedback_fraction": 0.25,
+          "hard_overrun": 0.0,
+          "impressions": 9416,
+          "mature_conversions": 121,
+          "net_contribution": 836.3306214571926
+        },
+        {
+          "ad_spend": 373.66937854280735,
+          "feedback_fraction": 0.5,
+          "hard_overrun": 0.0,
+          "impressions": 9416,
+          "mature_conversions": 121,
+          "net_contribution": 836.3306214571926
+        },
+        {
+          "ad_spend": 373.66937854280735,
+          "feedback_fraction": 1.0,
+          "hard_overrun": 0.0,
+          "impressions": 9416,
+          "mature_conversions": 121,
+          "net_contribution": 836.3306214571926
+        }
+      ],
+      "observation": {
+        "budget": 373.8225817673965,
+        "budget_remaining_fraction": 0.767420213602829,
+        "mean_pcvr": 0.0035733235353539315,
+        "opportunities": 601,
+        "past_expected_wins": 12.06418113061999,
+        "pending_expected": 6.661338147750939e-16,
+        "reported_conversions": 23,
+        "target_cpa": 8.5,
+        "time_remaining_fraction": 0.75
+      },
+      "scenario": "pcvr_low",
+      "seed": 719
+    },
+    {
+      "advertiser": 1,
+      "candidates": [
+        {
+          "ad_spend": 35.105620685176476,
+          "feedback_fraction": 0.0,
+          "hard_overrun": 0.0,
+          "impressions": 898,
+          "mature_conversions": 5,
+          "net_contribution": 14.894379314823524
+        },
+        {
+          "ad_spend": 35.105620685176476,
+          "feedback_fraction": 0.25,
+          "hard_overrun": 0.0,
+          "impressions": 898,
+          "mature_conversions": 5,
+          "net_contribution": 14.894379314823524
+        },
+        {
+          "ad_spend": 35.105620685176476,
+          "feedback_fraction": 0.5,
+          "hard_overrun": 0.0,
+          "impressions": 898,
+          "mature_conversions": 5,
+          "net_contribution": 14.894379314823524
+        },
+        {
+          "ad_spend": 35.105620685176476,
+          "feedback_fraction": 1.0,
+          "hard_overrun": 0.0,
+          "impressions": 898,
+          "mature_conversions": 5,
+          "net_contribution": 14.894379314823524
+        }
+      ],
+      "observation": {
+        "budget": 35.117588469041735,
+        "budget_remaining_fraction": 0.0008059790223681789,
+        "mean_pcvr": 0.00445796713754432,
+        "opportunities": 601,
+        "past_expected_wins": 7.427043600535052,
+        "pending_expected": 4.440892098500626e-16,
+        "reported_conversions": 5,
+        "target_cpa": 8.0,
+        "time_remaining_fraction": 0.75
+      },
+      "scenario": "small_budget",
+      "seed": 719
+    },
+    {
+      "advertiser": 4,
+      "candidates": [
+        {
+          "ad_spend": 37.37769408745874,
+          "feedback_fraction": 0.0,
+          "hard_overrun": 0.0,
+          "impressions": 945,
+          "mature_conversions": 11,
+          "net_contribution": 72.62230591254126
+        },
+        {
+          "ad_spend": 37.37769408745874,
+          "feedback_fraction": 0.25,
+          "hard_overrun": 0.0,
+          "impressions": 945,
+          "mature_conversions": 11,
+          "net_contribution": 72.62230591254126
+        },
+        {
+          "ad_spend": 37.37769408745874,
+          "feedback_fraction": 0.5,
+          "hard_overrun": 0.0,
+          "impressions": 945,
+          "mature_conversions": 11,
+          "net_contribution": 72.62230591254126
+        },
+        {
+          "ad_spend": 37.37769408745874,
+          "feedback_fraction": 1.0,
+          "hard_overrun": 0.0,
+          "impressions": 945,
+          "mature_conversions": 11,
+          "net_contribution": 72.62230591254126
+        }
+      ],
+      "observation": {
+        "budget": 37.382258176739654,
+        "budget_remaining_fraction": 0.00012209239097684307,
+        "mean_pcvr": 0.006160902647161951,
+        "opportunities": 601,
+        "past_expected_wins": 9.139271389761639,
+        "pending_expected": 6.661338147750939e-16,
+        "reported_conversions": 11,
+        "target_cpa": 8.5,
+        "time_remaining_fraction": 0.75
+      },
+      "scenario": "small_budget",
+      "seed": 719
+    },
+    {
+      "advertiser": 1,
+      "candidates": [
+        {
+          "ad_spend": 351.09875092066073,
+          "feedback_fraction": 0.0,
+          "hard_overrun": 0.0,
+          "impressions": 6470,
+          "mature_conversions": 66,
+          "net_contribution": 308.90124907933927
+        },
+        {
+          "ad_spend": 351.09875092066073,
+          "feedback_fraction": 0.25,
+          "hard_overrun": 0.0,
+          "impressions": 6470,
+          "mature_conversions": 66,
+          "net_contribution": 308.90124907933927
+        },
+        {
+          "ad_spend": 351.09875092066073,
+          "feedback_fraction": 0.5,
+          "hard_overrun": 0.0,
+          "impressions": 6470,
+          "mature_conversions": 66,
+          "net_contribution": 308.90124907933927
+        },
+        {
+          "ad_spend": 351.09875092066073,
+          "feedback_fraction": 1.0,
+          "hard_overrun": 0.0,
+          "impressions": 6470,
+          "mature_conversions": 66,
+          "net_contribution": 308.90124907933927
+        }
+      ],
+      "observation": {
+        "budget": 351.1758846904173,
+        "budget_remaining_fraction": 0.7821450419038609,
+        "mean_pcvr": 0.00445796713754432,
+        "opportunities": 601,
+        "past_expected_wins": 12.549609499056722,
+        "pending_expected": 2.220446049250313e-16,
+        "reported_conversions": 11,
+        "target_cpa": 8.0,
+        "time_remaining_fraction": 0.75
+      },
+      "scenario": "responsive_opponents",
+      "seed": 719
+    },
+    {
+      "advertiser": 4,
+      "candidates": [
+        {
+          "ad_spend": 373.8220101136838,
+          "feedback_fraction": 0.0,
+          "hard_overrun": 0.0,
+          "impressions": 6475,
+          "mature_conversions": 71,
+          "net_contribution": 336.1779898863162
+        },
+        {
+          "ad_spend": 373.8220101136838,
+          "feedback_fraction": 0.25,
+          "hard_overrun": 0.0,
+          "impressions": 6475,
+          "mature_conversions": 71,
+          "net_contribution": 336.1779898863162
+        },
+        {
+          "ad_spend": 373.8220101136838,
+          "feedback_fraction": 0.5,
+          "hard_overrun": 0.0,
+          "impressions": 6475,
+          "mature_conversions": 71,
+          "net_contribution": 336.1779898863162
+        },
+        {
+          "ad_spend": 373.8220101136838,
+          "feedback_fraction": 1.0,
+          "hard_overrun": 0.0,
+          "impressions": 6475,
+          "mature_conversions": 71,
+          "net_contribution": 336.1779898863162
+        }
+      ],
+      "observation": {
+        "budget": 373.8225817673965,
+        "budget_remaining_fraction": 0.6256822558367027,
+        "mean_pcvr": 0.006160902647161951,
+        "opportunities": 601,
+        "past_expected_wins": 22.67373702899503,
+        "pending_expected": 4.440892098500626e-16,
+        "reported_conversions": 25,
+        "target_cpa": 8.5,
+        "time_remaining_fraction": 0.75
+      },
+      "scenario": "responsive_opponents",
+      "seed": 719
+    },
+    {
+      "advertiser": 1,
+      "candidates": [
+        {
+          "ad_spend": 351.1717761615423,
+          "feedback_fraction": 0.0,
+          "hard_overrun": 0.0,
+          "impressions": 8884,
+          "mature_conversions": 74,
+          "net_contribution": 388.8282238384577
+        },
+        {
+          "ad_spend": 351.1717761615423,
+          "feedback_fraction": 0.25,
+          "hard_overrun": 0.0,
+          "impressions": 8884,
+          "mature_conversions": 74,
+          "net_contribution": 388.8282238384577
+        },
+        {
+          "ad_spend": 351.1717761615423,
+          "feedback_fraction": 0.5,
+          "hard_overrun": 0.0,
+          "impressions": 8884,
+          "mature_conversions": 74,
+          "net_contribution": 388.8282238384577
+        },
+        {
+          "ad_spend": 351.1717761615423,
+          "feedback_fraction": 1.0,
+          "hard_overrun": 0.0,
+          "impressions": 8884,
+          "mature_conversions": 74,
+          "net_contribution": 388.8282238384577
+        }
+      ],
+      "observation": {
+        "budget": 351.1758846904173,
+        "budget_remaining_fraction": 0.7912665194571574,
+        "mean_pcvr": 0.004135609683479317,
+        "opportunities": 582,
+        "past_expected_wins": 13.283150716343183,
+        "pending_expected": 1.5543122344752192e-15,
+        "reported_conversions": 14,
+        "target_cpa": 8.0,
+        "time_remaining_fraction": 0.75
+      },
+      "scenario": "nominal",
+      "seed": 727
+    },
+    {
+      "advertiser": 4,
+      "candidates": [
+        {
+          "ad_spend": 373.80613140964255,
+          "feedback_fraction": 0.0,
+          "hard_overrun": 0.0,
+          "impressions": 9751,
+          "mature_conversions": 84,
+          "net_contribution": 466.19386859035745
+        },
+        {
+          "ad_spend": 373.80613140964255,
+          "feedback_fraction": 0.25,
+          "hard_overrun": 0.0,
+          "impressions": 9751,
+          "mature_conversions": 84,
+          "net_contribution": 466.19386859035745
+        },
+        {
+          "ad_spend": 373.80613140964255,
+          "feedback_fraction": 0.5,
+          "hard_overrun": 0.0,
+          "impressions": 9751,
+          "mature_conversions": 84,
+          "net_contribution": 466.19386859035745
+        },
+        {
+          "ad_spend": 373.80613140964255,
+          "feedback_fraction": 1.0,
+          "hard_overrun": 0.0,
+          "impressions": 9751,
+          "mature_conversions": 84,
+          "net_contribution": 466.19386859035745
+        }
+      ],
+      "observation": {
+        "budget": 373.8225817673965,
+        "budget_remaining_fraction": 0.6519269404501826,
+        "mean_pcvr": 0.0057154052195664065,
+        "opportunities": 582,
+        "past_expected_wins": 24.864980283465016,
+        "pending_expected": 1.3322676295501878e-15,
+        "reported_conversions": 25,
+        "target_cpa": 8.5,
+        "time_remaining_fraction": 0.75
+      },
+      "scenario": "nominal",
+      "seed": 727
+    },
+    {
+      "advertiser": 1,
+      "candidates": [
+        {
+          "ad_spend": 308.8461695647587,
+          "feedback_fraction": 0.0,
+          "hard_overrun": 0.0,
+          "impressions": 7708,
+          "mature_conversions": 68,
+          "net_contribution": 371.1538304352413
+        },
+        {
+          "ad_spend": 343.66373978295525,
+          "feedback_fraction": 0.25,
+          "hard_overrun": 0.0,
+          "impressions": 8610,
+          "mature_conversions": 72,
+          "net_contribution": 376.33626021704475
+        },
+        {
+          "ad_spend": 351.1537631830646,
+          "feedback_fraction": 0.5,
+          "hard_overrun": 0.0,
+          "impressions": 8817,
+          "mature_conversions": 74,
+          "net_contribution": 388.8462368169354
+        },
+        {
+          "ad_spend": 351.15412490938417,
+          "feedback_fraction": 1.0,
+          "hard_overrun": 0.0,
+          "impressions": 8864,
+          "mature_conversions": 77,
+          "net_contribution": 418.84587509061583
+        }
+      ],
+      "observation": {
+        "budget": 351.1758846904173,
+        "budget_remaining_fraction": 0.8943712816970624,
+        "mean_pcvr": 0.004135609683479317,
+        "opportunities": 582,
+        "past_expected_wins": 8.714910596361653,
+        "pending_expected": 7.044115692396372,
+        "reported_conversions": 2,
+        "target_cpa": 8.0,
+        "time_remaining_fraction": 0.75
+      },
+      "scenario": "delayed",
+      "seed": 727
+    },
+    {
+      "advertiser": 4,
+      "candidates": [
+        {
+          "ad_spend": 373.8128724357989,
+          "feedback_fraction": 0.0,
+          "hard_overrun": 0.0,
+          "impressions": 9464,
+          "mature_conversions": 109,
+          "net_contribution": 716.1871275642011
+        },
+        {
+          "ad_spend": 373.81863189416185,
+          "feedback_fraction": 0.25,
+          "hard_overrun": 0.0,
+          "impressions": 9528,
+          "mature_conversions": 101,
+          "net_contribution": 636.1813681058381
+        },
+        {
+          "ad_spend": 373.8079810349284,
+          "feedback_fraction": 0.5,
+          "hard_overrun": 0.0,
+          "impressions": 9580,
+          "mature_conversions": 93,
+          "net_contribution": 556.1920189650716
+        },
+        {
+          "ad_spend": 373.8142315312128,
+          "feedback_fraction": 1.0,
+          "hard_overrun": 0.0,
+          "impressions": 9593,
+          "mature_conversions": 92,
+          "net_contribution": 546.1857684687873
+        }
+      ],
+      "observation": {
+        "budget": 373.8225817673965,
+        "budget_remaining_fraction": 0.8270028877417721,
+        "mean_pcvr": 0.0057154052195664065,
+        "opportunities": 582,
+        "past_expected_wins": 17.178467458554532,
+        "pending_expected": 14.232948228301609,
+        "reported_conversions": 4,
+        "target_cpa": 8.5,
+        "time_remaining_fraction": 0.75
+      },
+      "scenario": "delayed",
+      "seed": 727
+    },
+    {
+      "advertiser": 1,
+      "candidates": [
+        {
+          "ad_spend": 351.1667296241769,
+          "feedback_fraction": 0.0,
+          "hard_overrun": 0.0,
+          "impressions": 9106,
+          "mature_conversions": 62,
+          "net_contribution": 268.8332703758231
+        },
+        {
+          "ad_spend": 351.1667296241769,
+          "feedback_fraction": 0.25,
+          "hard_overrun": 0.0,
+          "impressions": 9106,
+          "mature_conversions": 62,
+          "net_contribution": 268.8332703758231
+        },
+        {
+          "ad_spend": 351.1667296241769,
+          "feedback_fraction": 0.5,
+          "hard_overrun": 0.0,
+          "impressions": 9106,
+          "mature_conversions": 62,
+          "net_contribution": 268.8332703758231
+        },
+        {
+          "ad_spend": 351.1667296241769,
+          "feedback_fraction": 1.0,
+          "hard_overrun": 0.0,
+          "impressions": 9106,
+          "mature_conversions": 62,
+          "net_contribution": 268.8332703758231
+        }
+      ],
+      "observation": {
+        "budget": 351.1758846904173,
+        "budget_remaining_fraction": 0.673893468317101,
+        "mean_pcvr": 0.006823755977740872,
+        "opportunities": 582,
+        "past_expected_wins": 28.114978907881778,
+        "pending_expected": 2.6645352591003757e-15,
+        "reported_conversions": 17,
+        "target_cpa": 8.0,
+        "time_remaining_fraction": 0.75
+      },
+      "scenario": "pcvr_high",
+      "seed": 727
+    },
+    {
+      "advertiser": 4,
+      "candidates": [
+        {
+          "ad_spend": 373.8144396500398,
+          "feedback_fraction": 0.0,
+          "hard_overrun": 0.0,
+          "impressions": 9984,
+          "mature_conversions": 74,
+          "net_contribution": 366.1855603499602
+        },
+        {
+          "ad_spend": 373.8144396500398,
+          "feedback_fraction": 0.25,
+          "hard_overrun": 0.0,
+          "impressions": 9984,
+          "mature_conversions": 74,
+          "net_contribution": 366.1855603499602
+        },
+        {
+          "ad_spend": 373.8144396500398,
+          "feedback_fraction": 0.5,
+          "hard_overrun": 0.0,
+          "impressions": 9984,
+          "mature_conversions": 74,
+          "net_contribution": 366.1855603499602
+        },
+        {
+          "ad_spend": 373.8144396500398,
+          "feedback_fraction": 1.0,
+          "hard_overrun": 0.0,
+          "impressions": 9984,
+          "mature_conversions": 74,
+          "net_contribution": 366.1855603499602
+        }
+      ],
+      "observation": {
+        "budget": 373.8225817673965,
+        "budget_remaining_fraction": 0.5807807354859557,
+        "mean_pcvr": 0.00943041861228457,
+        "opportunities": 582,
+        "past_expected_wins": 44.34996836628894,
+        "pending_expected": 0.0,
+        "reported_conversions": 28,
+        "target_cpa": 8.5,
+        "time_remaining_fraction": 0.75
+      },
+      "scenario": "pcvr_high",
+      "seed": 727
+    },
+    {
+      "advertiser": 1,
+      "candidates": [
+        {
+          "ad_spend": 256.7745946659115,
+          "feedback_fraction": 0.0,
+          "hard_overrun": 0.0,
+          "impressions": 6434,
+          "mature_conversions": 64,
+          "net_contribution": 383.2254053340885
+        },
+        {
+          "ad_spend": 256.7745946659115,
+          "feedback_fraction": 0.25,
+          "hard_overrun": 0.0,
+          "impressions": 6434,
+          "mature_conversions": 64,
+          "net_contribution": 383.2254053340885
+        },
+        {
+          "ad_spend": 256.7745946659115,
+          "feedback_fraction": 0.5,
+          "hard_overrun": 0.0,
+          "impressions": 6434,
+          "mature_conversions": 64,
+          "net_contribution": 383.2254053340885
+        },
+        {
+          "ad_spend": 256.7745946659115,
+          "feedback_fraction": 1.0,
+          "hard_overrun": 0.0,
+          "impressions": 6434,
+          "mature_conversions": 64,
+          "net_contribution": 383.2254053340885
+        }
+      ],
+      "observation": {
+        "budget": 351.1758846904173,
+        "budget_remaining_fraction": 0.8750437740315791,
+        "mean_pcvr": 0.0023986536164180036,
+        "opportunities": 582,
+        "past_expected_wins": 5.643424417978087,
+        "pending_expected": 0.0,
+        "reported_conversions": 12,
+        "target_cpa": 8.0,
+        "time_remaining_fraction": 0.75
+      },
+      "scenario": "pcvr_low",
+      "seed": 727
+    },
+    {
+      "advertiser": 4,
+      "candidates": [
+        {
+          "ad_spend": 373.2903889016645,
+          "feedback_fraction": 0.0,
+          "hard_overrun": 0.0,
+          "impressions": 9421,
+          "mature_conversions": 107,
+          "net_contribution": 696.7096110983355
+        },
+        {
+          "ad_spend": 373.2903889016645,
+          "feedback_fraction": 0.25,
+          "hard_overrun": 0.0,
+          "impressions": 9421,
+          "mature_conversions": 107,
+          "net_contribution": 696.7096110983355
+        },
+        {
+          "ad_spend": 373.2903889016645,
+          "feedback_fraction": 0.5,
+          "hard_overrun": 0.0,
+          "impressions": 9421,
+          "mature_conversions": 107,
+          "net_contribution": 696.7096110983355
+        },
+        {
+          "ad_spend": 373.2903889016645,
+          "feedback_fraction": 1.0,
+          "hard_overrun": 0.0,
+          "impressions": 9421,
+          "mature_conversions": 107,
+          "net_contribution": 696.7096110983355
+        }
+      ],
+      "observation": {
+        "budget": 373.8225817673965,
+        "budget_remaining_fraction": 0.7550097855100784,
+        "mean_pcvr": 0.0033149350273485156,
+        "opportunities": 582,
+        "past_expected_wins": 12.220685500019492,
+        "pending_expected": 2.220446049250313e-15,
+        "reported_conversions": 24,
+        "target_cpa": 8.5,
+        "time_remaining_fraction": 0.75
+      },
+      "scenario": "pcvr_low",
+      "seed": 727
+    },
+    {
+      "advertiser": 1,
+      "candidates": [
+        {
+          "ad_spend": 35.11072911682692,
+          "feedback_fraction": 0.0,
+          "hard_overrun": 0.0,
+          "impressions": 889,
+          "mature_conversions": 7,
+          "net_contribution": 34.88927088317308
+        },
+        {
+          "ad_spend": 35.11072911682692,
+          "feedback_fraction": 0.25,
+          "hard_overrun": 0.0,
+          "impressions": 889,
+          "mature_conversions": 7,
+          "net_contribution": 34.88927088317308
+        },
+        {
+          "ad_spend": 35.11072911682692,
+          "feedback_fraction": 0.5,
+          "hard_overrun": 0.0,
+          "impressions": 889,
+          "mature_conversions": 7,
+          "net_contribution": 34.88927088317308
+        },
+        {
+          "ad_spend": 35.11072911682692,
+          "feedback_fraction": 1.0,
+          "hard_overrun": 0.0,
+          "impressions": 889,
+          "mature_conversions": 7,
+          "net_contribution": 34.88927088317308
+        }
+      ],
+      "observation": {
+        "budget": 35.117588469041735,
+        "budget_remaining_fraction": 0.00019532526331825535,
+        "mean_pcvr": 0.004135609683479317,
+        "opportunities": 582,
+        "past_expected_wins": 7.490748827476782,
+        "pending_expected": 0.0,
+        "reported_conversions": 7,
+        "target_cpa": 8.0,
+        "time_remaining_fraction": 0.75
+      },
+      "scenario": "small_budget",
+      "seed": 727
+    },
+    {
+      "advertiser": 4,
+      "candidates": [
+        {
+          "ad_spend": 37.36461112586431,
+          "feedback_fraction": 0.0,
+          "hard_overrun": 0.0,
+          "impressions": 959,
+          "mature_conversions": 9,
+          "net_contribution": 52.63538887413569
+        },
+        {
+          "ad_spend": 37.36461112586431,
+          "feedback_fraction": 0.25,
+          "hard_overrun": 0.0,
+          "impressions": 959,
+          "mature_conversions": 9,
+          "net_contribution": 52.63538887413569
+        },
+        {
+          "ad_spend": 37.36461112586431,
+          "feedback_fraction": 0.5,
+          "hard_overrun": 0.0,
+          "impressions": 959,
+          "mature_conversions": 9,
+          "net_contribution": 52.63538887413569
+        },
+        {
+          "ad_spend": 37.36461112586431,
+          "feedback_fraction": 1.0,
+          "hard_overrun": 0.0,
+          "impressions": 959,
+          "mature_conversions": 9,
+          "net_contribution": 52.63538887413569
+        }
+      ],
+      "observation": {
+        "budget": 37.382258176739654,
+        "budget_remaining_fraction": 0.0004720702209030087,
+        "mean_pcvr": 0.0057154052195664065,
+        "opportunities": 582,
+        "past_expected_wins": 9.184848453507641,
+        "pending_expected": 3.3306690738754696e-16,
+        "reported_conversions": 9,
+        "target_cpa": 8.5,
+        "time_remaining_fraction": 0.75
+      },
+      "scenario": "small_budget",
+      "seed": 727
+    },
+    {
+      "advertiser": 1,
+      "candidates": [
+        {
+          "ad_spend": 351.15734356404016,
+          "feedback_fraction": 0.0,
+          "hard_overrun": 0.0,
+          "impressions": 6529,
+          "mature_conversions": 66,
+          "net_contribution": 308.84265643595984
+        },
+        {
+          "ad_spend": 351.15734356404016,
+          "feedback_fraction": 0.25,
+          "hard_overrun": 0.0,
+          "impressions": 6529,
+          "mature_conversions": 66,
+          "net_contribution": 308.84265643595984
+        },
+        {
+          "ad_spend": 351.15734356404016,
+          "feedback_fraction": 0.5,
+          "hard_overrun": 0.0,
+          "impressions": 6529,
+          "mature_conversions": 66,
+          "net_contribution": 308.84265643595984
+        },
+        {
+          "ad_spend": 351.15734356404016,
+          "feedback_fraction": 1.0,
+          "hard_overrun": 0.0,
+          "impressions": 6529,
+          "mature_conversions": 66,
+          "net_contribution": 308.84265643595984
+        }
+      ],
+      "observation": {
+        "budget": 351.1758846904173,
+        "budget_remaining_fraction": 0.8062718791211785,
+        "mean_pcvr": 0.004135609683479317,
+        "opportunities": 582,
+        "past_expected_wins": 11.424738628056206,
+        "pending_expected": 1.5543122344752192e-15,
+        "reported_conversions": 12,
+        "target_cpa": 8.0,
+        "time_remaining_fraction": 0.75
+      },
+      "scenario": "responsive_opponents",
+      "seed": 727
+    },
+    {
+      "advertiser": 4,
+      "candidates": [
+        {
+          "ad_spend": 373.8217278867672,
+          "feedback_fraction": 0.0,
+          "hard_overrun": 0.0,
+          "impressions": 6596,
+          "mature_conversions": 71,
+          "net_contribution": 336.1782721132328
+        },
+        {
+          "ad_spend": 373.8217278867672,
+          "feedback_fraction": 0.25,
+          "hard_overrun": 0.0,
+          "impressions": 6596,
+          "mature_conversions": 71,
+          "net_contribution": 336.1782721132328
+        },
+        {
+          "ad_spend": 373.8217278867672,
+          "feedback_fraction": 0.5,
+          "hard_overrun": 0.0,
+          "impressions": 6596,
+          "mature_conversions": 71,
+          "net_contribution": 336.1782721132328
+        },
+        {
+          "ad_spend": 373.8217278867672,
+          "feedback_fraction": 1.0,
+          "hard_overrun": 0.0,
+          "impressions": 6596,
+          "mature_conversions": 71,
+          "net_contribution": 336.1782721132328
+        }
+      ],
+      "observation": {
+        "budget": 373.8225817673965,
+        "budget_remaining_fraction": 0.6467194427390441,
+        "mean_pcvr": 0.0057154052195664065,
+        "opportunities": 582,
+        "past_expected_wins": 21.626300092797408,
+        "pending_expected": 4.440892098500626e-16,
+        "reported_conversions": 24,
+        "target_cpa": 8.5,
+        "time_remaining_fraction": 0.75
+      },
+      "scenario": "responsive_opponents",
+      "seed": 727
+    }
+  ],
+  "fixed_control": 0.0,
+  "held_out": [
+    {
+      "A": {
+        "ad_spend": 351.1722141514881,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 8916,
+        "mature_conversions": 75,
+        "net_contribution": 398.8277858485119
+      },
+      "B_context_rule": {
+        "ad_spend": 351.1722141514881,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 8916,
+        "mature_conversions": 75,
+        "net_contribution": 398.8277858485119
+      },
+      "B_fixed": {
+        "ad_spend": 351.1722141514881,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 8916,
+        "mature_conversions": 75,
+        "net_contribution": 398.8277858485119
+      },
+      "advertiser": 1,
+      "candidates": [
+        {
+          "ad_spend": 351.1722141514881,
+          "feedback_fraction": 0.0,
+          "hard_overrun": 0.0,
+          "impressions": 8916,
+          "mature_conversions": 75,
+          "net_contribution": 398.8277858485119
+        },
+        {
+          "ad_spend": 351.1722141514881,
+          "feedback_fraction": 0.25,
+          "hard_overrun": 0.0,
+          "impressions": 8916,
+          "mature_conversions": 75,
+          "net_contribution": 398.8277858485119
+        },
+        {
+          "ad_spend": 351.1722141514881,
+          "feedback_fraction": 0.5,
+          "hard_overrun": 0.0,
+          "impressions": 8916,
+          "mature_conversions": 75,
+          "net_contribution": 398.8277858485119
+        },
+        {
+          "ad_spend": 351.1722141514881,
+          "feedback_fraction": 1.0,
+          "hard_overrun": 0.0,
+          "impressions": 8916,
+          "mature_conversions": 75,
+          "net_contribution": 398.8277858485119
+        }
+      ],
+      "observation": {
+        "budget": 351.1758846904173,
+        "budget_remaining_fraction": 0.7004987219661674,
+        "mean_pcvr": 0.003969536060533301,
+        "opportunities": 614,
+        "past_expected_wins": 16.745943712447808,
+        "pending_expected": 1.1102230246251565e-15,
+        "reported_conversions": 22,
+        "target_cpa": 8.0,
+        "time_remaining_fraction": 0.75
+      },
+      "oracle": {
+        "ad_spend": 351.1722141514881,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 8916,
+        "mature_conversions": 75,
+        "net_contribution": 398.8277858485119
+      },
+      "scenario": "nominal",
+      "seed": 1009
+    },
+    {
+      "A": {
+        "ad_spend": 373.8088089425706,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 9706,
+        "mature_conversions": 88,
+        "net_contribution": 506.1911910574294
+      },
+      "B_context_rule": {
+        "ad_spend": 373.8088089425706,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 9706,
+        "mature_conversions": 88,
+        "net_contribution": 506.1911910574294
+      },
+      "B_fixed": {
+        "ad_spend": 373.8088089425706,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 9706,
+        "mature_conversions": 88,
+        "net_contribution": 506.1911910574294
+      },
+      "advertiser": 4,
+      "candidates": [
+        {
+          "ad_spend": 373.8088089425706,
+          "feedback_fraction": 0.0,
+          "hard_overrun": 0.0,
+          "impressions": 9706,
+          "mature_conversions": 88,
+          "net_contribution": 506.1911910574294
+        },
+        {
+          "ad_spend": 373.8088089425706,
+          "feedback_fraction": 0.25,
+          "hard_overrun": 0.0,
+          "impressions": 9706,
+          "mature_conversions": 88,
+          "net_contribution": 506.1911910574294
+        },
+        {
+          "ad_spend": 373.8088089425706,
+          "feedback_fraction": 0.5,
+          "hard_overrun": 0.0,
+          "impressions": 9706,
+          "mature_conversions": 88,
+          "net_contribution": 506.1911910574294
+        },
+        {
+          "ad_spend": 373.8088089425706,
+          "feedback_fraction": 1.0,
+          "hard_overrun": 0.0,
+          "impressions": 9706,
+          "mature_conversions": 88,
+          "net_contribution": 506.1911910574294
+        }
+      ],
+      "observation": {
+        "budget": 373.8225817673965,
+        "budget_remaining_fraction": 0.6455526805338795,
+        "mean_pcvr": 0.005485891768330987,
+        "opportunities": 614,
+        "past_expected_wins": 25.74964408514701,
+        "pending_expected": 4.440892098500626e-16,
+        "reported_conversions": 31,
+        "target_cpa": 8.5,
+        "time_remaining_fraction": 0.75
+      },
+      "oracle": {
+        "ad_spend": 373.8088089425706,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 9706,
+        "mature_conversions": 88,
+        "net_contribution": 506.1911910574294
+      },
+      "scenario": "nominal",
+      "seed": 1009
+    },
+    {
+      "A": {
+        "ad_spend": 332.1336204446819,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 8287,
+        "mature_conversions": 79,
+        "net_contribution": 457.8663795553181
+      },
+      "B_context_rule": {
+        "ad_spend": 332.1336204446819,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 8287,
+        "mature_conversions": 79,
+        "net_contribution": 457.8663795553181
+      },
+      "B_fixed": {
+        "ad_spend": 332.1336204446819,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 8287,
+        "mature_conversions": 79,
+        "net_contribution": 457.8663795553181
+      },
+      "advertiser": 1,
+      "candidates": [
+        {
+          "ad_spend": 332.1336204446819,
+          "feedback_fraction": 0.0,
+          "hard_overrun": 0.0,
+          "impressions": 8287,
+          "mature_conversions": 79,
+          "net_contribution": 457.8663795553181
+        },
+        {
+          "ad_spend": 350.75197269212174,
+          "feedback_fraction": 0.25,
+          "hard_overrun": 0.0,
+          "impressions": 8755,
+          "mature_conversions": 80,
+          "net_contribution": 449.24802730787826
+        },
+        {
+          "ad_spend": 351.1649106204126,
+          "feedback_fraction": 0.5,
+          "hard_overrun": 0.0,
+          "impressions": 8792,
+          "mature_conversions": 83,
+          "net_contribution": 478.8350893795874
+        },
+        {
+          "ad_spend": 351.1625778754597,
+          "feedback_fraction": 1.0,
+          "hard_overrun": 0.0,
+          "impressions": 8874,
+          "mature_conversions": 78,
+          "net_contribution": 428.8374221245403
+        }
+      ],
+      "observation": {
+        "budget": 351.1758846904173,
+        "budget_remaining_fraction": 0.8951669372286636,
+        "mean_pcvr": 0.003969536060533301,
+        "opportunities": 614,
+        "past_expected_wins": 8.893083538191952,
+        "pending_expected": 7.362568108274267,
+        "reported_conversions": 2,
+        "target_cpa": 8.0,
+        "time_remaining_fraction": 0.75
+      },
+      "oracle": {
+        "ad_spend": 351.1649106204126,
+        "feedback_fraction": 0.5,
+        "hard_overrun": 0.0,
+        "impressions": 8792,
+        "mature_conversions": 83,
+        "net_contribution": 478.8350893795874
+      },
+      "scenario": "delayed",
+      "seed": 1009
+    },
+    {
+      "A": {
+        "ad_spend": 373.81389620351297,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 9455,
+        "mature_conversions": 117,
+        "net_contribution": 796.186103796487
+      },
+      "B_context_rule": {
+        "ad_spend": 373.81389620351297,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 9455,
+        "mature_conversions": 117,
+        "net_contribution": 796.186103796487
+      },
+      "B_fixed": {
+        "ad_spend": 373.81389620351297,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 9455,
+        "mature_conversions": 117,
+        "net_contribution": 796.186103796487
+      },
+      "advertiser": 4,
+      "candidates": [
+        {
+          "ad_spend": 373.81389620351297,
+          "feedback_fraction": 0.0,
+          "hard_overrun": 0.0,
+          "impressions": 9455,
+          "mature_conversions": 117,
+          "net_contribution": 796.186103796487
+        },
+        {
+          "ad_spend": 373.8164660287156,
+          "feedback_fraction": 0.25,
+          "hard_overrun": 0.0,
+          "impressions": 9505,
+          "mature_conversions": 110,
+          "net_contribution": 726.1835339712844
+        },
+        {
+          "ad_spend": 373.8048594608267,
+          "feedback_fraction": 0.5,
+          "hard_overrun": 0.0,
+          "impressions": 9549,
+          "mature_conversions": 104,
+          "net_contribution": 666.1951405391733
+        },
+        {
+          "ad_spend": 373.81982317230086,
+          "feedback_fraction": 1.0,
+          "hard_overrun": 0.0,
+          "impressions": 9565,
+          "mature_conversions": 104,
+          "net_contribution": 666.1801768276991
+        }
+      ],
+      "observation": {
+        "budget": 373.8225817673965,
+        "budget_remaining_fraction": 0.8534899645695179,
+        "mean_pcvr": 0.005485891768330987,
+        "opportunities": 614,
+        "past_expected_wins": 15.991302298690533,
+        "pending_expected": 13.301780272152481,
+        "reported_conversions": 2,
+        "target_cpa": 8.5,
+        "time_remaining_fraction": 0.75
+      },
+      "oracle": {
+        "ad_spend": 373.81389620351297,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 9455,
+        "mature_conversions": 117,
+        "net_contribution": 796.186103796487
+      },
+      "scenario": "delayed",
+      "seed": 1009
+    },
+    {
+      "A": {
+        "ad_spend": 351.16053382752955,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 9096,
+        "mature_conversions": 60,
+        "net_contribution": 248.83946617247045
+      },
+      "B_context_rule": {
+        "ad_spend": 351.16053382752955,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 9096,
+        "mature_conversions": 60,
+        "net_contribution": 248.83946617247045
+      },
+      "B_fixed": {
+        "ad_spend": 351.16053382752955,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 9096,
+        "mature_conversions": 60,
+        "net_contribution": 248.83946617247045
+      },
+      "advertiser": 1,
+      "candidates": [
+        {
+          "ad_spend": 351.16053382752955,
+          "feedback_fraction": 0.0,
+          "hard_overrun": 0.0,
+          "impressions": 9096,
+          "mature_conversions": 60,
+          "net_contribution": 248.83946617247045
+        },
+        {
+          "ad_spend": 351.16053382752955,
+          "feedback_fraction": 0.25,
+          "hard_overrun": 0.0,
+          "impressions": 9096,
+          "mature_conversions": 60,
+          "net_contribution": 248.83946617247045
+        },
+        {
+          "ad_spend": 351.16053382752955,
+          "feedback_fraction": 0.5,
+          "hard_overrun": 0.0,
+          "impressions": 9096,
+          "mature_conversions": 60,
+          "net_contribution": 248.83946617247045
+        },
+        {
+          "ad_spend": 351.16053382752955,
+          "feedback_fraction": 1.0,
+          "hard_overrun": 0.0,
+          "impressions": 9096,
+          "mature_conversions": 60,
+          "net_contribution": 248.83946617247045
+        }
+      ],
+      "observation": {
+        "budget": 351.1758846904173,
+        "budget_remaining_fraction": 0.6207107165323459,
+        "mean_pcvr": 0.006549734499879947,
+        "opportunities": 614,
+        "past_expected_wins": 30.57859791202391,
+        "pending_expected": 3.9968028886505635e-15,
+        "reported_conversions": 21,
+        "target_cpa": 8.0,
+        "time_remaining_fraction": 0.75
+      },
+      "oracle": {
+        "ad_spend": 351.16053382752955,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 9096,
+        "mature_conversions": 60,
+        "net_contribution": 248.83946617247045
+      },
+      "scenario": "pcvr_high",
+      "seed": 1009
+    },
+    {
+      "A": {
+        "ad_spend": 373.82178138589745,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 9921,
+        "mature_conversions": 73,
+        "net_contribution": 356.17821861410255
+      },
+      "B_context_rule": {
+        "ad_spend": 373.82178138589745,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 9921,
+        "mature_conversions": 73,
+        "net_contribution": 356.17821861410255
+      },
+      "B_fixed": {
+        "ad_spend": 373.82178138589745,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 9921,
+        "mature_conversions": 73,
+        "net_contribution": 356.17821861410255
+      },
+      "advertiser": 4,
+      "candidates": [
+        {
+          "ad_spend": 373.82178138589745,
+          "feedback_fraction": 0.0,
+          "hard_overrun": 0.0,
+          "impressions": 9921,
+          "mature_conversions": 73,
+          "net_contribution": 356.17821861410255
+        },
+        {
+          "ad_spend": 373.82178138589745,
+          "feedback_fraction": 0.25,
+          "hard_overrun": 0.0,
+          "impressions": 9921,
+          "mature_conversions": 73,
+          "net_contribution": 356.17821861410255
+        },
+        {
+          "ad_spend": 373.82178138589745,
+          "feedback_fraction": 0.5,
+          "hard_overrun": 0.0,
+          "impressions": 9921,
+          "mature_conversions": 73,
+          "net_contribution": 356.17821861410255
+        },
+        {
+          "ad_spend": 373.82178138589745,
+          "feedback_fraction": 1.0,
+          "hard_overrun": 0.0,
+          "impressions": 9921,
+          "mature_conversions": 73,
+          "net_contribution": 356.17821861410255
+        }
+      ],
+      "observation": {
+        "budget": 373.8225817673965,
+        "budget_remaining_fraction": 0.5805037180869154,
+        "mean_pcvr": 0.009051721417746128,
+        "opportunities": 614,
+        "past_expected_wins": 45.25652598350755,
+        "pending_expected": 0.0,
+        "reported_conversions": 32,
+        "target_cpa": 8.5,
+        "time_remaining_fraction": 0.75
+      },
+      "oracle": {
+        "ad_spend": 373.82178138589745,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 9921,
+        "mature_conversions": 73,
+        "net_contribution": 356.17821861410255
+      },
+      "scenario": "pcvr_high",
+      "seed": 1009
+    },
+    {
+      "A": {
+        "ad_spend": 259.6203990896097,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 6429,
+        "mature_conversions": 68,
+        "net_contribution": 420.3796009103903
+      },
+      "B_context_rule": {
+        "ad_spend": 259.6203990896097,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 6429,
+        "mature_conversions": 68,
+        "net_contribution": 420.3796009103903
+      },
+      "B_fixed": {
+        "ad_spend": 259.6203990896097,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 6429,
+        "mature_conversions": 68,
+        "net_contribution": 420.3796009103903
+      },
+      "advertiser": 1,
+      "candidates": [
+        {
+          "ad_spend": 259.6203990896097,
+          "feedback_fraction": 0.0,
+          "hard_overrun": 0.0,
+          "impressions": 6429,
+          "mature_conversions": 68,
+          "net_contribution": 420.3796009103903
+        },
+        {
+          "ad_spend": 259.6203990896097,
+          "feedback_fraction": 0.25,
+          "hard_overrun": 0.0,
+          "impressions": 6429,
+          "mature_conversions": 68,
+          "net_contribution": 420.3796009103903
+        },
+        {
+          "ad_spend": 259.6203990896097,
+          "feedback_fraction": 0.5,
+          "hard_overrun": 0.0,
+          "impressions": 6429,
+          "mature_conversions": 68,
+          "net_contribution": 420.3796009103903
+        },
+        {
+          "ad_spend": 259.6203990896097,
+          "feedback_fraction": 1.0,
+          "hard_overrun": 0.0,
+          "impressions": 6429,
+          "mature_conversions": 68,
+          "net_contribution": 420.3796009103903
+        }
+      ],
+      "observation": {
+        "budget": 351.1758846904173,
+        "budget_remaining_fraction": 0.8351847660938312,
+        "mean_pcvr": 0.0023023309151093143,
+        "opportunities": 614,
+        "past_expected_wins": 6.943690691695144,
+        "pending_expected": 0.0,
+        "reported_conversions": 17,
+        "target_cpa": 8.0,
+        "time_remaining_fraction": 0.75
+      },
+      "oracle": {
+        "ad_spend": 259.6203990896097,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 6429,
+        "mature_conversions": 68,
+        "net_contribution": 420.3796009103903
+      },
+      "scenario": "pcvr_low",
+      "seed": 1009
+    },
+    {
+      "A": {
+        "ad_spend": 373.383845960829,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 9382,
+        "mature_conversions": 123,
+        "net_contribution": 856.6161540391711
+      },
+      "B_context_rule": {
+        "ad_spend": 373.383845960829,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 9382,
+        "mature_conversions": 123,
+        "net_contribution": 856.6161540391711
+      },
+      "B_fixed": {
+        "ad_spend": 373.383845960829,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 9382,
+        "mature_conversions": 123,
+        "net_contribution": 856.6161540391711
+      },
+      "advertiser": 4,
+      "candidates": [
+        {
+          "ad_spend": 373.383845960829,
+          "feedback_fraction": 0.0,
+          "hard_overrun": 0.0,
+          "impressions": 9382,
+          "mature_conversions": 123,
+          "net_contribution": 856.6161540391711
+        },
+        {
+          "ad_spend": 373.383845960829,
+          "feedback_fraction": 0.25,
+          "hard_overrun": 0.0,
+          "impressions": 9382,
+          "mature_conversions": 123,
+          "net_contribution": 856.6161540391711
+        },
+        {
+          "ad_spend": 373.383845960829,
+          "feedback_fraction": 0.5,
+          "hard_overrun": 0.0,
+          "impressions": 9382,
+          "mature_conversions": 123,
+          "net_contribution": 856.6161540391711
+        },
+        {
+          "ad_spend": 373.383845960829,
+          "feedback_fraction": 1.0,
+          "hard_overrun": 0.0,
+          "impressions": 9382,
+          "mature_conversions": 123,
+          "net_contribution": 856.6161540391711
+        }
+      ],
+      "observation": {
+        "budget": 373.8225817673965,
+        "budget_remaining_fraction": 0.7630052843414755,
+        "mean_pcvr": 0.0031818172256319714,
+        "opportunities": 614,
+        "past_expected_wins": 12.267040931208921,
+        "pending_expected": 3.1086244689504383e-15,
+        "reported_conversions": 28,
+        "target_cpa": 8.5,
+        "time_remaining_fraction": 0.75
+      },
+      "oracle": {
+        "ad_spend": 373.383845960829,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 9382,
+        "mature_conversions": 123,
+        "net_contribution": 856.6161540391711
+      },
+      "scenario": "pcvr_low",
+      "seed": 1009
+    },
+    {
+      "A": {
+        "ad_spend": 35.10901894656004,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 865,
+        "mature_conversions": 13,
+        "net_contribution": 94.89098105343996
+      },
+      "B_context_rule": {
+        "ad_spend": 35.10901894656004,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 865,
+        "mature_conversions": 13,
+        "net_contribution": 94.89098105343996
+      },
+      "B_fixed": {
+        "ad_spend": 35.10901894656004,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 865,
+        "mature_conversions": 13,
+        "net_contribution": 94.89098105343996
+      },
+      "advertiser": 1,
+      "candidates": [
+        {
+          "ad_spend": 35.10901894656004,
+          "feedback_fraction": 0.0,
+          "hard_overrun": 0.0,
+          "impressions": 865,
+          "mature_conversions": 13,
+          "net_contribution": 94.89098105343996
+        },
+        {
+          "ad_spend": 35.10901894656004,
+          "feedback_fraction": 0.25,
+          "hard_overrun": 0.0,
+          "impressions": 865,
+          "mature_conversions": 13,
+          "net_contribution": 94.89098105343996
+        },
+        {
+          "ad_spend": 35.10901894656004,
+          "feedback_fraction": 0.5,
+          "hard_overrun": 0.0,
+          "impressions": 865,
+          "mature_conversions": 13,
+          "net_contribution": 94.89098105343996
+        },
+        {
+          "ad_spend": 35.10901894656004,
+          "feedback_fraction": 1.0,
+          "hard_overrun": 0.0,
+          "impressions": 865,
+          "mature_conversions": 13,
+          "net_contribution": 94.89098105343996
+        }
+      ],
+      "observation": {
+        "budget": 35.117588469041735,
+        "budget_remaining_fraction": 0.0002440236603731381,
+        "mean_pcvr": 0.003969536060533301,
+        "opportunities": 614,
+        "past_expected_wins": 7.352595464497616,
+        "pending_expected": 0.0,
+        "reported_conversions": 13,
+        "target_cpa": 8.0,
+        "time_remaining_fraction": 0.75
+      },
+      "oracle": {
+        "ad_spend": 35.10901894656004,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 865,
+        "mature_conversions": 13,
+        "net_contribution": 94.89098105343996
+      },
+      "scenario": "small_budget",
+      "seed": 1009
+    },
+    {
+      "A": {
+        "ad_spend": 37.377010802350675,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 945,
+        "mature_conversions": 14,
+        "net_contribution": 102.62298919764933
+      },
+      "B_context_rule": {
+        "ad_spend": 37.377010802350675,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 945,
+        "mature_conversions": 14,
+        "net_contribution": 102.62298919764933
+      },
+      "B_fixed": {
+        "ad_spend": 37.377010802350675,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 945,
+        "mature_conversions": 14,
+        "net_contribution": 102.62298919764933
+      },
+      "advertiser": 4,
+      "candidates": [
+        {
+          "ad_spend": 37.377010802350675,
+          "feedback_fraction": 0.0,
+          "hard_overrun": 0.0,
+          "impressions": 945,
+          "mature_conversions": 14,
+          "net_contribution": 102.62298919764933
+        },
+        {
+          "ad_spend": 37.377010802350675,
+          "feedback_fraction": 0.25,
+          "hard_overrun": 0.0,
+          "impressions": 945,
+          "mature_conversions": 14,
+          "net_contribution": 102.62298919764933
+        },
+        {
+          "ad_spend": 37.377010802350675,
+          "feedback_fraction": 0.5,
+          "hard_overrun": 0.0,
+          "impressions": 945,
+          "mature_conversions": 14,
+          "net_contribution": 102.62298919764933
+        },
+        {
+          "ad_spend": 37.377010802350675,
+          "feedback_fraction": 1.0,
+          "hard_overrun": 0.0,
+          "impressions": 945,
+          "mature_conversions": 14,
+          "net_contribution": 102.62298919764933
+        }
+      ],
+      "observation": {
+        "budget": 37.382258176739654,
+        "budget_remaining_fraction": 0.00014037071715063552,
+        "mean_pcvr": 0.005485891768330987,
+        "opportunities": 614,
+        "past_expected_wins": 9.167595506800158,
+        "pending_expected": 1.1102230246251565e-16,
+        "reported_conversions": 14,
+        "target_cpa": 8.5,
+        "time_remaining_fraction": 0.75
+      },
+      "oracle": {
+        "ad_spend": 37.377010802350675,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 945,
+        "mature_conversions": 14,
+        "net_contribution": 102.62298919764933
+      },
+      "scenario": "small_budget",
+      "seed": 1009
+    },
+    {
+      "A": {
+        "ad_spend": 351.16003453073205,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 5976,
+        "mature_conversions": 68,
+        "net_contribution": 328.83996546926795
+      },
+      "B_context_rule": {
+        "ad_spend": 351.16003453073205,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 5976,
+        "mature_conversions": 68,
+        "net_contribution": 328.83996546926795
+      },
+      "B_fixed": {
+        "ad_spend": 351.16003453073205,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 5976,
+        "mature_conversions": 68,
+        "net_contribution": 328.83996546926795
+      },
+      "advertiser": 1,
+      "candidates": [
+        {
+          "ad_spend": 351.16003453073205,
+          "feedback_fraction": 0.0,
+          "hard_overrun": 0.0,
+          "impressions": 5976,
+          "mature_conversions": 68,
+          "net_contribution": 328.83996546926795
+        },
+        {
+          "ad_spend": 351.16003453073205,
+          "feedback_fraction": 0.25,
+          "hard_overrun": 0.0,
+          "impressions": 5976,
+          "mature_conversions": 68,
+          "net_contribution": 328.83996546926795
+        },
+        {
+          "ad_spend": 351.16003453073205,
+          "feedback_fraction": 0.5,
+          "hard_overrun": 0.0,
+          "impressions": 5976,
+          "mature_conversions": 68,
+          "net_contribution": 328.83996546926795
+        },
+        {
+          "ad_spend": 351.16003453073205,
+          "feedback_fraction": 1.0,
+          "hard_overrun": 0.0,
+          "impressions": 5976,
+          "mature_conversions": 68,
+          "net_contribution": 328.83996546926795
+        }
+      ],
+      "observation": {
+        "budget": 351.1758846904173,
+        "budget_remaining_fraction": 0.7068026108571227,
+        "mean_pcvr": 0.003969536060533301,
+        "opportunities": 614,
+        "past_expected_wins": 14.1858985959437,
+        "pending_expected": 4.440892098500626e-16,
+        "reported_conversions": 18,
+        "target_cpa": 8.0,
+        "time_remaining_fraction": 0.75
+      },
+      "oracle": {
+        "ad_spend": 351.16003453073205,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 5976,
+        "mature_conversions": 68,
+        "net_contribution": 328.83996546926795
+      },
+      "scenario": "responsive_opponents",
+      "seed": 1009
+    },
+    {
+      "A": {
+        "ad_spend": 373.81322900468444,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 5905,
+        "mature_conversions": 75,
+        "net_contribution": 376.18677099531556
+      },
+      "B_context_rule": {
+        "ad_spend": 373.81322900468444,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 5905,
+        "mature_conversions": 75,
+        "net_contribution": 376.18677099531556
+      },
+      "B_fixed": {
+        "ad_spend": 373.81322900468444,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 5905,
+        "mature_conversions": 75,
+        "net_contribution": 376.18677099531556
+      },
+      "advertiser": 4,
+      "candidates": [
+        {
+          "ad_spend": 373.81322900468444,
+          "feedback_fraction": 0.0,
+          "hard_overrun": 0.0,
+          "impressions": 5905,
+          "mature_conversions": 75,
+          "net_contribution": 376.18677099531556
+        },
+        {
+          "ad_spend": 373.81322900468444,
+          "feedback_fraction": 0.25,
+          "hard_overrun": 0.0,
+          "impressions": 5905,
+          "mature_conversions": 75,
+          "net_contribution": 376.18677099531556
+        },
+        {
+          "ad_spend": 373.81322900468444,
+          "feedback_fraction": 0.5,
+          "hard_overrun": 0.0,
+          "impressions": 5905,
+          "mature_conversions": 75,
+          "net_contribution": 376.18677099531556
+        },
+        {
+          "ad_spend": 373.81322900468444,
+          "feedback_fraction": 1.0,
+          "hard_overrun": 0.0,
+          "impressions": 5905,
+          "mature_conversions": 75,
+          "net_contribution": 376.18677099531556
+        }
+      ],
+      "observation": {
+        "budget": 373.8225817673965,
+        "budget_remaining_fraction": 0.6315223588545706,
+        "mean_pcvr": 0.005485891768330987,
+        "opportunities": 614,
+        "past_expected_wins": 22.029238261619962,
+        "pending_expected": 2.220446049250313e-16,
+        "reported_conversions": 28,
+        "target_cpa": 8.5,
+        "time_remaining_fraction": 0.75
+      },
+      "oracle": {
+        "ad_spend": 373.81322900468444,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 5905,
+        "mature_conversions": 75,
+        "net_contribution": 376.18677099531556
+      },
+      "scenario": "responsive_opponents",
+      "seed": 1009
+    },
+    {
+      "A": {
+        "ad_spend": 351.16855912909966,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 8978,
+        "mature_conversions": 86,
+        "net_contribution": 508.83144087090034
+      },
+      "B_context_rule": {
+        "ad_spend": 351.16855912909966,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 8978,
+        "mature_conversions": 86,
+        "net_contribution": 508.83144087090034
+      },
+      "B_fixed": {
+        "ad_spend": 351.16855912909966,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 8978,
+        "mature_conversions": 86,
+        "net_contribution": 508.83144087090034
+      },
+      "advertiser": 1,
+      "candidates": [
+        {
+          "ad_spend": 351.16855912909966,
+          "feedback_fraction": 0.0,
+          "hard_overrun": 0.0,
+          "impressions": 8978,
+          "mature_conversions": 86,
+          "net_contribution": 508.83144087090034
+        },
+        {
+          "ad_spend": 351.16855912909966,
+          "feedback_fraction": 0.25,
+          "hard_overrun": 0.0,
+          "impressions": 8978,
+          "mature_conversions": 86,
+          "net_contribution": 508.83144087090034
+        },
+        {
+          "ad_spend": 351.16855912909966,
+          "feedback_fraction": 0.5,
+          "hard_overrun": 0.0,
+          "impressions": 8978,
+          "mature_conversions": 86,
+          "net_contribution": 508.83144087090034
+        },
+        {
+          "ad_spend": 351.16855912909966,
+          "feedback_fraction": 1.0,
+          "hard_overrun": 0.0,
+          "impressions": 8978,
+          "mature_conversions": 86,
+          "net_contribution": 508.83144087090034
+        }
+      ],
+      "observation": {
+        "budget": 351.1758846904173,
+        "budget_remaining_fraction": 0.7679624790649547,
+        "mean_pcvr": 0.0039325600675892605,
+        "opportunities": 571,
+        "past_expected_wins": 14.4753608519882,
+        "pending_expected": 1.3322676295501878e-15,
+        "reported_conversions": 21,
+        "target_cpa": 8.0,
+        "time_remaining_fraction": 0.75
+      },
+      "oracle": {
+        "ad_spend": 351.16855912909966,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 8978,
+        "mature_conversions": 86,
+        "net_contribution": 508.83144087090034
+      },
+      "scenario": "nominal",
+      "seed": 1013
+    },
+    {
+      "A": {
+        "ad_spend": 373.81042093607357,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 9838,
+        "mature_conversions": 94,
+        "net_contribution": 566.1895790639264
+      },
+      "B_context_rule": {
+        "ad_spend": 373.81042093607357,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 9838,
+        "mature_conversions": 94,
+        "net_contribution": 566.1895790639264
+      },
+      "B_fixed": {
+        "ad_spend": 373.81042093607357,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 9838,
+        "mature_conversions": 94,
+        "net_contribution": 566.1895790639264
+      },
+      "advertiser": 4,
+      "candidates": [
+        {
+          "ad_spend": 373.81042093607357,
+          "feedback_fraction": 0.0,
+          "hard_overrun": 0.0,
+          "impressions": 9838,
+          "mature_conversions": 94,
+          "net_contribution": 566.1895790639264
+        },
+        {
+          "ad_spend": 373.81042093607357,
+          "feedback_fraction": 0.25,
+          "hard_overrun": 0.0,
+          "impressions": 9838,
+          "mature_conversions": 94,
+          "net_contribution": 566.1895790639264
+        },
+        {
+          "ad_spend": 373.81042093607357,
+          "feedback_fraction": 0.5,
+          "hard_overrun": 0.0,
+          "impressions": 9838,
+          "mature_conversions": 94,
+          "net_contribution": 566.1895790639264
+        },
+        {
+          "ad_spend": 373.81042093607357,
+          "feedback_fraction": 1.0,
+          "hard_overrun": 0.0,
+          "impressions": 9838,
+          "mature_conversions": 94,
+          "net_contribution": 566.1895790639264
+        }
+      ],
+      "observation": {
+        "budget": 373.8225817673965,
+        "budget_remaining_fraction": 0.6669143422788151,
+        "mean_pcvr": 0.005434791011914046,
+        "opportunities": 571,
+        "past_expected_wins": 24.791908064783104,
+        "pending_expected": 8.881784197001252e-16,
+        "reported_conversions": 31,
+        "target_cpa": 8.5,
+        "time_remaining_fraction": 0.75
+      },
+      "oracle": {
+        "ad_spend": 373.81042093607357,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 9838,
+        "mature_conversions": 94,
+        "net_contribution": 566.1895790639264
+      },
+      "scenario": "nominal",
+      "seed": 1013
+    },
+    {
+      "A": {
+        "ad_spend": 277.6473475966361,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 6922,
+        "mature_conversions": 71,
+        "net_contribution": 432.3526524033639
+      },
+      "B_context_rule": {
+        "ad_spend": 348.835777328864,
+        "feedback_fraction": 0.5,
+        "hard_overrun": 0.0,
+        "impressions": 8753,
+        "mature_conversions": 84,
+        "net_contribution": 491.164222671136
+      },
+      "B_fixed": {
+        "ad_spend": 277.6473475966361,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 6922,
+        "mature_conversions": 71,
+        "net_contribution": 432.3526524033639
+      },
+      "advertiser": 1,
+      "candidates": [
+        {
+          "ad_spend": 277.6473475966361,
+          "feedback_fraction": 0.0,
+          "hard_overrun": 0.0,
+          "impressions": 6922,
+          "mature_conversions": 71,
+          "net_contribution": 432.3526524033639
+        },
+        {
+          "ad_spend": 329.3544322898989,
+          "feedback_fraction": 0.25,
+          "hard_overrun": 0.0,
+          "impressions": 8250,
+          "mature_conversions": 80,
+          "net_contribution": 470.6455677101011
+        },
+        {
+          "ad_spend": 348.835777328864,
+          "feedback_fraction": 0.5,
+          "hard_overrun": 0.0,
+          "impressions": 8753,
+          "mature_conversions": 84,
+          "net_contribution": 491.164222671136
+        },
+        {
+          "ad_spend": 351.1499026183146,
+          "feedback_fraction": 1.0,
+          "hard_overrun": 0.0,
+          "impressions": 8875,
+          "mature_conversions": 85,
+          "net_contribution": 498.8500973816854
+        }
+      ],
+      "observation": {
+        "budget": 351.1758846904173,
+        "budget_remaining_fraction": 0.9258616238372442,
+        "mean_pcvr": 0.0039325600675892605,
+        "opportunities": 571,
+        "past_expected_wins": 7.11784096997554,
+        "pending_expected": 5.502745081175718,
+        "reported_conversions": 0,
+        "target_cpa": 8.0,
+        "time_remaining_fraction": 0.75
+      },
+      "oracle": {
+        "ad_spend": 351.1499026183146,
+        "feedback_fraction": 1.0,
+        "hard_overrun": 0.0,
+        "impressions": 8875,
+        "mature_conversions": 85,
+        "net_contribution": 498.8500973816854
+      },
+      "scenario": "delayed",
+      "seed": 1013
+    },
+    {
+      "A": {
+        "ad_spend": 373.8212203419179,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 9430,
+        "mature_conversions": 111,
+        "net_contribution": 736.178779658082
+      },
+      "B_context_rule": {
+        "ad_spend": 373.8212203419179,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 9430,
+        "mature_conversions": 111,
+        "net_contribution": 736.178779658082
+      },
+      "B_fixed": {
+        "ad_spend": 373.8212203419179,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 9430,
+        "mature_conversions": 111,
+        "net_contribution": 736.178779658082
+      },
+      "advertiser": 4,
+      "candidates": [
+        {
+          "ad_spend": 373.8212203419179,
+          "feedback_fraction": 0.0,
+          "hard_overrun": 0.0,
+          "impressions": 9430,
+          "mature_conversions": 111,
+          "net_contribution": 736.178779658082
+        },
+        {
+          "ad_spend": 373.81143356744246,
+          "feedback_fraction": 0.25,
+          "hard_overrun": 0.0,
+          "impressions": 9534,
+          "mature_conversions": 107,
+          "net_contribution": 696.1885664325575
+        },
+        {
+          "ad_spend": 373.80753125701773,
+          "feedback_fraction": 0.5,
+          "hard_overrun": 0.0,
+          "impressions": 9620,
+          "mature_conversions": 101,
+          "net_contribution": 636.1924687429823
+        },
+        {
+          "ad_spend": 373.8058504015041,
+          "feedback_fraction": 1.0,
+          "hard_overrun": 0.0,
+          "impressions": 9618,
+          "mature_conversions": 103,
+          "net_contribution": 656.1941495984959
+        }
+      ],
+      "observation": {
+        "budget": 373.8225817673965,
+        "budget_remaining_fraction": 0.872584783312574,
+        "mean_pcvr": 0.005434791011914046,
+        "opportunities": 571,
+        "past_expected_wins": 14.763522584853709,
+        "pending_expected": 11.833522641134556,
+        "reported_conversions": 2,
+        "target_cpa": 8.5,
+        "time_remaining_fraction": 0.75
+      },
+      "oracle": {
+        "ad_spend": 373.8212203419179,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 9430,
+        "mature_conversions": 111,
+        "net_contribution": 736.178779658082
+      },
+      "scenario": "delayed",
+      "seed": 1013
+    },
+    {
+      "A": {
+        "ad_spend": 351.17574567166673,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 9275,
+        "mature_conversions": 71,
+        "net_contribution": 358.82425432833327
+      },
+      "B_context_rule": {
+        "ad_spend": 351.17574567166673,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 9275,
+        "mature_conversions": 71,
+        "net_contribution": 358.82425432833327
+      },
+      "B_fixed": {
+        "ad_spend": 351.17574567166673,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 9275,
+        "mature_conversions": 71,
+        "net_contribution": 358.82425432833327
+      },
+      "advertiser": 1,
+      "candidates": [
+        {
+          "ad_spend": 351.17574567166673,
+          "feedback_fraction": 0.0,
+          "hard_overrun": 0.0,
+          "impressions": 9275,
+          "mature_conversions": 71,
+          "net_contribution": 358.82425432833327
+        },
+        {
+          "ad_spend": 351.17574567166673,
+          "feedback_fraction": 0.25,
+          "hard_overrun": 0.0,
+          "impressions": 9275,
+          "mature_conversions": 71,
+          "net_contribution": 358.82425432833327
+        },
+        {
+          "ad_spend": 351.17574567166673,
+          "feedback_fraction": 0.5,
+          "hard_overrun": 0.0,
+          "impressions": 9275,
+          "mature_conversions": 71,
+          "net_contribution": 358.82425432833327
+        },
+        {
+          "ad_spend": 351.17574567166673,
+          "feedback_fraction": 1.0,
+          "hard_overrun": 0.0,
+          "impressions": 9275,
+          "mature_conversions": 71,
+          "net_contribution": 358.82425432833327
+        }
+      ],
+      "observation": {
+        "budget": 351.1758846904173,
+        "budget_remaining_fraction": 0.6418328340677466,
+        "mean_pcvr": 0.006488724111522279,
+        "opportunities": 571,
+        "past_expected_wins": 29.767441991419812,
+        "pending_expected": 1.3322676295501878e-15,
+        "reported_conversions": 26,
+        "target_cpa": 8.0,
+        "time_remaining_fraction": 0.75
+      },
+      "oracle": {
+        "ad_spend": 351.17574567166673,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 9275,
+        "mature_conversions": 71,
+        "net_contribution": 358.82425432833327
+      },
+      "scenario": "pcvr_high",
+      "seed": 1013
+    },
+    {
+      "A": {
+        "ad_spend": 373.8162613012322,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 10040,
+        "mature_conversions": 79,
+        "net_contribution": 416.1837386987678
+      },
+      "B_context_rule": {
+        "ad_spend": 373.8162613012322,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 10040,
+        "mature_conversions": 79,
+        "net_contribution": 416.1837386987678
+      },
+      "B_fixed": {
+        "ad_spend": 373.8162613012322,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 10040,
+        "mature_conversions": 79,
+        "net_contribution": 416.1837386987678
+      },
+      "advertiser": 4,
+      "candidates": [
+        {
+          "ad_spend": 373.8162613012322,
+          "feedback_fraction": 0.0,
+          "hard_overrun": 0.0,
+          "impressions": 10040,
+          "mature_conversions": 79,
+          "net_contribution": 416.1837386987678
+        },
+        {
+          "ad_spend": 373.8162613012322,
+          "feedback_fraction": 0.25,
+          "hard_overrun": 0.0,
+          "impressions": 10040,
+          "mature_conversions": 79,
+          "net_contribution": 416.1837386987678
+        },
+        {
+          "ad_spend": 373.8162613012322,
+          "feedback_fraction": 0.5,
+          "hard_overrun": 0.0,
+          "impressions": 10040,
+          "mature_conversions": 79,
+          "net_contribution": 416.1837386987678
+        },
+        {
+          "ad_spend": 373.8162613012322,
+          "feedback_fraction": 1.0,
+          "hard_overrun": 0.0,
+          "impressions": 10040,
+          "mature_conversions": 79,
+          "net_contribution": 416.1837386987678
+        }
+      ],
+      "observation": {
+        "budget": 373.8225817673965,
+        "budget_remaining_fraction": 0.5736263760613197,
+        "mean_pcvr": 0.008967405169658174,
+        "opportunities": 571,
+        "past_expected_wins": 45.1732922297558,
+        "pending_expected": 1.4210854715202004e-14,
+        "reported_conversions": 37,
+        "target_cpa": 8.5,
+        "time_remaining_fraction": 0.75
+      },
+      "oracle": {
+        "ad_spend": 373.8162613012322,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 10040,
+        "mature_conversions": 79,
+        "net_contribution": 416.1837386987678
+      },
+      "scenario": "pcvr_high",
+      "seed": 1013
+    },
+    {
+      "A": {
+        "ad_spend": 129.0044214185795,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 3229,
+        "mature_conversions": 44,
+        "net_contribution": 310.9955785814205
+      },
+      "B_context_rule": {
+        "ad_spend": 129.0044214185795,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 3229,
+        "mature_conversions": 44,
+        "net_contribution": 310.9955785814205
+      },
+      "B_fixed": {
+        "ad_spend": 129.0044214185795,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 3229,
+        "mature_conversions": 44,
+        "net_contribution": 310.9955785814205
+      },
+      "advertiser": 1,
+      "candidates": [
+        {
+          "ad_spend": 129.0044214185795,
+          "feedback_fraction": 0.0,
+          "hard_overrun": 0.0,
+          "impressions": 3229,
+          "mature_conversions": 44,
+          "net_contribution": 310.9955785814205
+        },
+        {
+          "ad_spend": 129.0044214185795,
+          "feedback_fraction": 0.25,
+          "hard_overrun": 0.0,
+          "impressions": 3229,
+          "mature_conversions": 44,
+          "net_contribution": 310.9955785814205
+        },
+        {
+          "ad_spend": 129.0044214185795,
+          "feedback_fraction": 0.5,
+          "hard_overrun": 0.0,
+          "impressions": 3229,
+          "mature_conversions": 44,
+          "net_contribution": 310.9955785814205
+        },
+        {
+          "ad_spend": 129.0044214185795,
+          "feedback_fraction": 1.0,
+          "hard_overrun": 0.0,
+          "impressions": 3229,
+          "mature_conversions": 44,
+          "net_contribution": 310.9955785814205
+        }
+      ],
+      "observation": {
+        "budget": 351.1758846904173,
+        "budget_remaining_fraction": 0.9706259932920781,
+        "mean_pcvr": 0.002280884839201771,
+        "opportunities": 571,
+        "past_expected_wins": 2.0795887393553736,
+        "pending_expected": 8.326672684688674e-17,
+        "reported_conversions": 0,
+        "target_cpa": 8.0,
+        "time_remaining_fraction": 0.75
+      },
+      "oracle": {
+        "ad_spend": 129.0044214185795,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 3229,
+        "mature_conversions": 44,
+        "net_contribution": 310.9955785814205
+      },
+      "scenario": "pcvr_low",
+      "seed": 1013
+    },
+    {
+      "A": {
+        "ad_spend": 373.814229928069,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 9427,
+        "mature_conversions": 119,
+        "net_contribution": 816.1857700719311
+      },
+      "B_context_rule": {
+        "ad_spend": 373.814229928069,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 9427,
+        "mature_conversions": 119,
+        "net_contribution": 816.1857700719311
+      },
+      "B_fixed": {
+        "ad_spend": 373.814229928069,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 9427,
+        "mature_conversions": 119,
+        "net_contribution": 816.1857700719311
+      },
+      "advertiser": 4,
+      "candidates": [
+        {
+          "ad_spend": 373.814229928069,
+          "feedback_fraction": 0.0,
+          "hard_overrun": 0.0,
+          "impressions": 9427,
+          "mature_conversions": 119,
+          "net_contribution": 816.1857700719311
+        },
+        {
+          "ad_spend": 373.814229928069,
+          "feedback_fraction": 0.25,
+          "hard_overrun": 0.0,
+          "impressions": 9427,
+          "mature_conversions": 119,
+          "net_contribution": 816.1857700719311
+        },
+        {
+          "ad_spend": 373.814229928069,
+          "feedback_fraction": 0.5,
+          "hard_overrun": 0.0,
+          "impressions": 9427,
+          "mature_conversions": 119,
+          "net_contribution": 816.1857700719311
+        },
+        {
+          "ad_spend": 373.814229928069,
+          "feedback_fraction": 1.0,
+          "hard_overrun": 0.0,
+          "impressions": 9427,
+          "mature_conversions": 119,
+          "net_contribution": 816.1857700719311
+        }
+      ],
+      "observation": {
+        "budget": 373.8225817673965,
+        "budget_remaining_fraction": 0.8033600370017161,
+        "mean_pcvr": 0.0031521787869101463,
+        "opportunities": 571,
+        "past_expected_wins": 10.901608023133383,
+        "pending_expected": 6.661338147750939e-16,
+        "reported_conversions": 22,
+        "target_cpa": 8.5,
+        "time_remaining_fraction": 0.75
+      },
+      "oracle": {
+        "ad_spend": 373.814229928069,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 9427,
+        "mature_conversions": 119,
+        "net_contribution": 816.1857700719311
+      },
+      "scenario": "pcvr_low",
+      "seed": 1013
+    },
+    {
+      "A": {
+        "ad_spend": 35.10342929742976,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 882,
+        "mature_conversions": 11,
+        "net_contribution": 74.89657070257024
+      },
+      "B_context_rule": {
+        "ad_spend": 35.10342929742976,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 882,
+        "mature_conversions": 11,
+        "net_contribution": 74.89657070257024
+      },
+      "B_fixed": {
+        "ad_spend": 35.10342929742976,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 882,
+        "mature_conversions": 11,
+        "net_contribution": 74.89657070257024
+      },
+      "advertiser": 1,
+      "candidates": [
+        {
+          "ad_spend": 35.10342929742976,
+          "feedback_fraction": 0.0,
+          "hard_overrun": 0.0,
+          "impressions": 882,
+          "mature_conversions": 11,
+          "net_contribution": 74.89657070257024
+        },
+        {
+          "ad_spend": 35.10342929742976,
+          "feedback_fraction": 0.25,
+          "hard_overrun": 0.0,
+          "impressions": 882,
+          "mature_conversions": 11,
+          "net_contribution": 74.89657070257024
+        },
+        {
+          "ad_spend": 35.10342929742976,
+          "feedback_fraction": 0.5,
+          "hard_overrun": 0.0,
+          "impressions": 882,
+          "mature_conversions": 11,
+          "net_contribution": 74.89657070257024
+        },
+        {
+          "ad_spend": 35.10342929742976,
+          "feedback_fraction": 1.0,
+          "hard_overrun": 0.0,
+          "impressions": 882,
+          "mature_conversions": 11,
+          "net_contribution": 74.89657070257024
+        }
+      ],
+      "observation": {
+        "budget": 35.117588469041735,
+        "budget_remaining_fraction": 0.0004031931641449173,
+        "mean_pcvr": 0.0039325600675892605,
+        "opportunities": 571,
+        "past_expected_wins": 8.002473660711694,
+        "pending_expected": 3.3306690738754696e-16,
+        "reported_conversions": 11,
+        "target_cpa": 8.0,
+        "time_remaining_fraction": 0.75
+      },
+      "oracle": {
+        "ad_spend": 35.10342929742976,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 882,
+        "mature_conversions": 11,
+        "net_contribution": 74.89657070257024
+      },
+      "scenario": "small_budget",
+      "seed": 1013
+    },
+    {
+      "A": {
+        "ad_spend": 37.36972543316462,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 939,
+        "mature_conversions": 8,
+        "net_contribution": 42.63027456683538
+      },
+      "B_context_rule": {
+        "ad_spend": 37.36972543316462,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 939,
+        "mature_conversions": 8,
+        "net_contribution": 42.63027456683538
+      },
+      "B_fixed": {
+        "ad_spend": 37.36972543316462,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 939,
+        "mature_conversions": 8,
+        "net_contribution": 42.63027456683538
+      },
+      "advertiser": 4,
+      "candidates": [
+        {
+          "ad_spend": 37.36972543316462,
+          "feedback_fraction": 0.0,
+          "hard_overrun": 0.0,
+          "impressions": 939,
+          "mature_conversions": 8,
+          "net_contribution": 42.63027456683538
+        },
+        {
+          "ad_spend": 37.36972543316462,
+          "feedback_fraction": 0.25,
+          "hard_overrun": 0.0,
+          "impressions": 939,
+          "mature_conversions": 8,
+          "net_contribution": 42.63027456683538
+        },
+        {
+          "ad_spend": 37.36972543316462,
+          "feedback_fraction": 0.5,
+          "hard_overrun": 0.0,
+          "impressions": 939,
+          "mature_conversions": 8,
+          "net_contribution": 42.63027456683538
+        },
+        {
+          "ad_spend": 37.36972543316462,
+          "feedback_fraction": 1.0,
+          "hard_overrun": 0.0,
+          "impressions": 939,
+          "mature_conversions": 8,
+          "net_contribution": 42.63027456683538
+        }
+      ],
+      "observation": {
+        "budget": 37.382258176739654,
+        "budget_remaining_fraction": 0.0003352591359190458,
+        "mean_pcvr": 0.005434791011914046,
+        "opportunities": 571,
+        "past_expected_wins": 10.093441989258965,
+        "pending_expected": 2.220446049250313e-15,
+        "reported_conversions": 8,
+        "target_cpa": 8.5,
+        "time_remaining_fraction": 0.75
+      },
+      "oracle": {
+        "ad_spend": 37.36972543316462,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 939,
+        "mature_conversions": 8,
+        "net_contribution": 42.63027456683538
+      },
+      "scenario": "small_budget",
+      "seed": 1013
+    },
+    {
+      "A": {
+        "ad_spend": 351.1283277268872,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 5898,
+        "mature_conversions": 74,
+        "net_contribution": 388.8716722731128
+      },
+      "B_context_rule": {
+        "ad_spend": 351.1283277268872,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 5898,
+        "mature_conversions": 74,
+        "net_contribution": 388.8716722731128
+      },
+      "B_fixed": {
+        "ad_spend": 351.1283277268872,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 5898,
+        "mature_conversions": 74,
+        "net_contribution": 388.8716722731128
+      },
+      "advertiser": 1,
+      "candidates": [
+        {
+          "ad_spend": 351.1283277268872,
+          "feedback_fraction": 0.0,
+          "hard_overrun": 0.0,
+          "impressions": 5898,
+          "mature_conversions": 74,
+          "net_contribution": 388.8716722731128
+        },
+        {
+          "ad_spend": 351.1283277268872,
+          "feedback_fraction": 0.25,
+          "hard_overrun": 0.0,
+          "impressions": 5898,
+          "mature_conversions": 74,
+          "net_contribution": 388.8716722731128
+        },
+        {
+          "ad_spend": 351.1283277268872,
+          "feedback_fraction": 0.5,
+          "hard_overrun": 0.0,
+          "impressions": 5898,
+          "mature_conversions": 74,
+          "net_contribution": 388.8716722731128
+        },
+        {
+          "ad_spend": 351.1283277268872,
+          "feedback_fraction": 1.0,
+          "hard_overrun": 0.0,
+          "impressions": 5898,
+          "mature_conversions": 74,
+          "net_contribution": 388.8716722731128
+        }
+      ],
+      "observation": {
+        "budget": 351.1758846904173,
+        "budget_remaining_fraction": 0.7811253227983528,
+        "mean_pcvr": 0.0039325600675892605,
+        "opportunities": 571,
+        "past_expected_wins": 12.396884578549507,
+        "pending_expected": 4.440892098500626e-16,
+        "reported_conversions": 15,
+        "target_cpa": 8.0,
+        "time_remaining_fraction": 0.75
+      },
+      "oracle": {
+        "ad_spend": 351.1283277268872,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 5898,
+        "mature_conversions": 74,
+        "net_contribution": 388.8716722731128
+      },
+      "scenario": "responsive_opponents",
+      "seed": 1013
+    },
+    {
+      "A": {
+        "ad_spend": 373.82048126361383,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 5928,
+        "mature_conversions": 87,
+        "net_contribution": 496.17951873638617
+      },
+      "B_context_rule": {
+        "ad_spend": 373.82048126361383,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 5928,
+        "mature_conversions": 87,
+        "net_contribution": 496.17951873638617
+      },
+      "B_fixed": {
+        "ad_spend": 373.82048126361383,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 5928,
+        "mature_conversions": 87,
+        "net_contribution": 496.17951873638617
+      },
+      "advertiser": 4,
+      "candidates": [
+        {
+          "ad_spend": 373.82048126361383,
+          "feedback_fraction": 0.0,
+          "hard_overrun": 0.0,
+          "impressions": 5928,
+          "mature_conversions": 87,
+          "net_contribution": 496.17951873638617
+        },
+        {
+          "ad_spend": 373.82048126361383,
+          "feedback_fraction": 0.25,
+          "hard_overrun": 0.0,
+          "impressions": 5928,
+          "mature_conversions": 87,
+          "net_contribution": 496.17951873638617
+        },
+        {
+          "ad_spend": 373.82048126361383,
+          "feedback_fraction": 0.5,
+          "hard_overrun": 0.0,
+          "impressions": 5928,
+          "mature_conversions": 87,
+          "net_contribution": 496.17951873638617
+        },
+        {
+          "ad_spend": 373.82048126361383,
+          "feedback_fraction": 1.0,
+          "hard_overrun": 0.0,
+          "impressions": 5928,
+          "mature_conversions": 87,
+          "net_contribution": 496.17951873638617
+        }
+      ],
+      "observation": {
+        "budget": 373.8225817673965,
+        "budget_remaining_fraction": 0.6743863161778604,
+        "mean_pcvr": 0.005434791011914046,
+        "opportunities": 571,
+        "past_expected_wins": 20.965755470616248,
+        "pending_expected": 0.0,
+        "reported_conversions": 26,
+        "target_cpa": 8.5,
+        "time_remaining_fraction": 0.75
+      },
+      "oracle": {
+        "ad_spend": 373.82048126361383,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 5928,
+        "mature_conversions": 87,
+        "net_contribution": 496.17951873638617
+      },
+      "scenario": "responsive_opponents",
+      "seed": 1013
+    },
+    {
+      "A": {
+        "ad_spend": 351.1600467532094,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 8945,
+        "mature_conversions": 83,
+        "net_contribution": 478.8399532467906
+      },
+      "B_context_rule": {
+        "ad_spend": 351.1600467532094,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 8945,
+        "mature_conversions": 83,
+        "net_contribution": 478.8399532467906
+      },
+      "B_fixed": {
+        "ad_spend": 351.1600467532094,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 8945,
+        "mature_conversions": 83,
+        "net_contribution": 478.8399532467906
+      },
+      "advertiser": 1,
+      "candidates": [
+        {
+          "ad_spend": 351.1600467532094,
+          "feedback_fraction": 0.0,
+          "hard_overrun": 0.0,
+          "impressions": 8945,
+          "mature_conversions": 83,
+          "net_contribution": 478.8399532467906
+        },
+        {
+          "ad_spend": 351.1600467532094,
+          "feedback_fraction": 0.25,
+          "hard_overrun": 0.0,
+          "impressions": 8945,
+          "mature_conversions": 83,
+          "net_contribution": 478.8399532467906
+        },
+        {
+          "ad_spend": 351.1600467532094,
+          "feedback_fraction": 0.5,
+          "hard_overrun": 0.0,
+          "impressions": 8945,
+          "mature_conversions": 83,
+          "net_contribution": 478.8399532467906
+        },
+        {
+          "ad_spend": 351.1600467532094,
+          "feedback_fraction": 1.0,
+          "hard_overrun": 0.0,
+          "impressions": 8945,
+          "mature_conversions": 83,
+          "net_contribution": 478.8399532467906
+        }
+      ],
+      "observation": {
+        "budget": 351.1758846904173,
+        "budget_remaining_fraction": 0.7423407422979168,
+        "mean_pcvr": 0.0039085013405107455,
+        "opportunities": 605,
+        "past_expected_wins": 15.683112902387348,
+        "pending_expected": 8.881784197001252e-16,
+        "reported_conversions": 17,
+        "target_cpa": 8.0,
+        "time_remaining_fraction": 0.75
+      },
+      "oracle": {
+        "ad_spend": 351.1600467532094,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 8945,
+        "mature_conversions": 83,
+        "net_contribution": 478.8399532467906
+      },
+      "scenario": "nominal",
+      "seed": 1019
+    },
+    {
+      "A": {
+        "ad_spend": 373.80665186406054,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 9717,
+        "mature_conversions": 99,
+        "net_contribution": 616.1933481359395
+      },
+      "B_context_rule": {
+        "ad_spend": 373.80665186406054,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 9717,
+        "mature_conversions": 99,
+        "net_contribution": 616.1933481359395
+      },
+      "B_fixed": {
+        "ad_spend": 373.80665186406054,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 9717,
+        "mature_conversions": 99,
+        "net_contribution": 616.1933481359395
+      },
+      "advertiser": 4,
+      "candidates": [
+        {
+          "ad_spend": 373.80665186406054,
+          "feedback_fraction": 0.0,
+          "hard_overrun": 0.0,
+          "impressions": 9717,
+          "mature_conversions": 99,
+          "net_contribution": 616.1933481359395
+        },
+        {
+          "ad_spend": 373.80665186406054,
+          "feedback_fraction": 0.25,
+          "hard_overrun": 0.0,
+          "impressions": 9717,
+          "mature_conversions": 99,
+          "net_contribution": 616.1933481359395
+        },
+        {
+          "ad_spend": 373.80665186406054,
+          "feedback_fraction": 0.5,
+          "hard_overrun": 0.0,
+          "impressions": 9717,
+          "mature_conversions": 99,
+          "net_contribution": 616.1933481359395
+        },
+        {
+          "ad_spend": 373.80665186406054,
+          "feedback_fraction": 1.0,
+          "hard_overrun": 0.0,
+          "impressions": 9717,
+          "mature_conversions": 99,
+          "net_contribution": 616.1933481359395
+        }
+      ],
+      "observation": {
+        "budget": 373.8225817673965,
+        "budget_remaining_fraction": 0.6559880241558931,
+        "mean_pcvr": 0.005401541893925477,
+        "opportunities": 605,
+        "past_expected_wins": 25.92170153862811,
+        "pending_expected": 8.881784197001252e-16,
+        "reported_conversions": 24,
+        "target_cpa": 8.5,
+        "time_remaining_fraction": 0.75
+      },
+      "oracle": {
+        "ad_spend": 373.80665186406054,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 9717,
+        "mature_conversions": 99,
+        "net_contribution": 616.1933481359395
+      },
+      "scenario": "nominal",
+      "seed": 1019
+    },
+    {
+      "A": {
+        "ad_spend": 299.1548235690025,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 7449,
+        "mature_conversions": 78,
+        "net_contribution": 480.8451764309975
+      },
+      "B_context_rule": {
+        "ad_spend": 350.36935264282243,
+        "feedback_fraction": 0.5,
+        "hard_overrun": 0.0,
+        "impressions": 8795,
+        "mature_conversions": 87,
+        "net_contribution": 519.6306473571776
+      },
+      "B_fixed": {
+        "ad_spend": 299.1548235690025,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 7449,
+        "mature_conversions": 78,
+        "net_contribution": 480.8451764309975
+      },
+      "advertiser": 1,
+      "candidates": [
+        {
+          "ad_spend": 299.1548235690025,
+          "feedback_fraction": 0.0,
+          "hard_overrun": 0.0,
+          "impressions": 7449,
+          "mature_conversions": 78,
+          "net_contribution": 480.8451764309975
+        },
+        {
+          "ad_spend": 321.73975262938126,
+          "feedback_fraction": 0.25,
+          "hard_overrun": 0.0,
+          "impressions": 8038,
+          "mature_conversions": 80,
+          "net_contribution": 478.26024737061874
+        },
+        {
+          "ad_spend": 350.36935264282243,
+          "feedback_fraction": 0.5,
+          "hard_overrun": 0.0,
+          "impressions": 8795,
+          "mature_conversions": 87,
+          "net_contribution": 519.6306473571776
+        },
+        {
+          "ad_spend": 351.16487229452525,
+          "feedback_fraction": 1.0,
+          "hard_overrun": 0.0,
+          "impressions": 8869,
+          "mature_conversions": 85,
+          "net_contribution": 498.83512770547475
+        }
+      ],
+      "observation": {
+        "budget": 351.1758846904173,
+        "budget_remaining_fraction": 0.9273866658239561,
+        "mean_pcvr": 0.0039085013405107455,
+        "opportunities": 605,
+        "past_expected_wins": 6.953583319373085,
+        "pending_expected": 5.504529668608019,
+        "reported_conversions": 0,
+        "target_cpa": 8.0,
+        "time_remaining_fraction": 0.75
+      },
+      "oracle": {
+        "ad_spend": 350.36935264282243,
+        "feedback_fraction": 0.5,
+        "hard_overrun": 0.0,
+        "impressions": 8795,
+        "mature_conversions": 87,
+        "net_contribution": 519.6306473571776
+      },
+      "scenario": "delayed",
+      "seed": 1019
+    },
+    {
+      "A": {
+        "ad_spend": 373.8012482200568,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 9474,
+        "mature_conversions": 122,
+        "net_contribution": 846.1987517799432
+      },
+      "B_context_rule": {
+        "ad_spend": 373.8012482200568,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 9474,
+        "mature_conversions": 122,
+        "net_contribution": 846.1987517799432
+      },
+      "B_fixed": {
+        "ad_spend": 373.8012482200568,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 9474,
+        "mature_conversions": 122,
+        "net_contribution": 846.1987517799432
+      },
+      "advertiser": 4,
+      "candidates": [
+        {
+          "ad_spend": 373.8012482200568,
+          "feedback_fraction": 0.0,
+          "hard_overrun": 0.0,
+          "impressions": 9474,
+          "mature_conversions": 122,
+          "net_contribution": 846.1987517799432
+        },
+        {
+          "ad_spend": 373.81682485236786,
+          "feedback_fraction": 0.25,
+          "hard_overrun": 0.0,
+          "impressions": 9583,
+          "mature_conversions": 114,
+          "net_contribution": 766.1831751476321
+        },
+        {
+          "ad_spend": 373.81140494529643,
+          "feedback_fraction": 0.5,
+          "hard_overrun": 0.0,
+          "impressions": 9642,
+          "mature_conversions": 106,
+          "net_contribution": 686.1885950547036
+        },
+        {
+          "ad_spend": 373.8223547419992,
+          "feedback_fraction": 1.0,
+          "hard_overrun": 0.0,
+          "impressions": 9610,
+          "mature_conversions": 111,
+          "net_contribution": 736.1776452580008
+        }
+      ],
+      "observation": {
+        "budget": 373.8225817673965,
+        "budget_remaining_fraction": 0.872326120246519,
+        "mean_pcvr": 0.005401541893925477,
+        "opportunities": 605,
+        "past_expected_wins": 14.941769784362721,
+        "pending_expected": 11.924926410825856,
+        "reported_conversions": 0,
+        "target_cpa": 8.5,
+        "time_remaining_fraction": 0.75
+      },
+      "oracle": {
+        "ad_spend": 373.8012482200568,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 9474,
+        "mature_conversions": 122,
+        "net_contribution": 846.1987517799432
+      },
+      "scenario": "delayed",
+      "seed": 1019
+    },
+    {
+      "A": {
+        "ad_spend": 351.1544476527898,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 9088,
+        "mature_conversions": 69,
+        "net_contribution": 338.8455523472102
+      },
+      "B_context_rule": {
+        "ad_spend": 351.1544476527898,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 9088,
+        "mature_conversions": 69,
+        "net_contribution": 338.8455523472102
+      },
+      "B_fixed": {
+        "ad_spend": 351.1544476527898,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 9088,
+        "mature_conversions": 69,
+        "net_contribution": 338.8455523472102
+      },
+      "advertiser": 1,
+      "candidates": [
+        {
+          "ad_spend": 351.1544476527898,
+          "feedback_fraction": 0.0,
+          "hard_overrun": 0.0,
+          "impressions": 9088,
+          "mature_conversions": 69,
+          "net_contribution": 338.8455523472102
+        },
+        {
+          "ad_spend": 351.1544476527898,
+          "feedback_fraction": 0.25,
+          "hard_overrun": 0.0,
+          "impressions": 9088,
+          "mature_conversions": 69,
+          "net_contribution": 338.8455523472102
+        },
+        {
+          "ad_spend": 351.1544476527898,
+          "feedback_fraction": 0.5,
+          "hard_overrun": 0.0,
+          "impressions": 9088,
+          "mature_conversions": 69,
+          "net_contribution": 338.8455523472102
+        },
+        {
+          "ad_spend": 351.1544476527898,
+          "feedback_fraction": 1.0,
+          "hard_overrun": 0.0,
+          "impressions": 9088,
+          "mature_conversions": 69,
+          "net_contribution": 338.8455523472102
+        }
+      ],
+      "observation": {
+        "budget": 351.1758846904173,
+        "budget_remaining_fraction": 0.6782313482864265,
+        "mean_pcvr": 0.00644902721184273,
+        "opportunities": 605,
+        "past_expected_wins": 29.078349600811325,
+        "pending_expected": 4.440892098500626e-16,
+        "reported_conversions": 17,
+        "target_cpa": 8.0,
+        "time_remaining_fraction": 0.75
+      },
+      "oracle": {
+        "ad_spend": 351.1544476527898,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 9088,
+        "mature_conversions": 69,
+        "net_contribution": 338.8455523472102
+      },
+      "scenario": "pcvr_high",
+      "seed": 1019
+    },
+    {
+      "A": {
+        "ad_spend": 373.8073361098504,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 9928,
+        "mature_conversions": 81,
+        "net_contribution": 436.1926638901496
+      },
+      "B_context_rule": {
+        "ad_spend": 373.8073361098504,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 9928,
+        "mature_conversions": 81,
+        "net_contribution": 436.1926638901496
+      },
+      "B_fixed": {
+        "ad_spend": 373.8073361098504,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 9928,
+        "mature_conversions": 81,
+        "net_contribution": 436.1926638901496
+      },
+      "advertiser": 4,
+      "candidates": [
+        {
+          "ad_spend": 373.8073361098504,
+          "feedback_fraction": 0.0,
+          "hard_overrun": 0.0,
+          "impressions": 9928,
+          "mature_conversions": 81,
+          "net_contribution": 436.1926638901496
+        },
+        {
+          "ad_spend": 373.8073361098504,
+          "feedback_fraction": 0.25,
+          "hard_overrun": 0.0,
+          "impressions": 9928,
+          "mature_conversions": 81,
+          "net_contribution": 436.1926638901496
+        },
+        {
+          "ad_spend": 373.8073361098504,
+          "feedback_fraction": 0.5,
+          "hard_overrun": 0.0,
+          "impressions": 9928,
+          "mature_conversions": 81,
+          "net_contribution": 436.1926638901496
+        },
+        {
+          "ad_spend": 373.8073361098504,
+          "feedback_fraction": 1.0,
+          "hard_overrun": 0.0,
+          "impressions": 9928,
+          "mature_conversions": 81,
+          "net_contribution": 436.1926638901496
+        }
+      ],
+      "observation": {
+        "budget": 373.8225817673965,
+        "budget_remaining_fraction": 0.5594314488273213,
+        "mean_pcvr": 0.008912544124977037,
+        "opportunities": 605,
+        "past_expected_wins": 47.181177025392785,
+        "pending_expected": 0.0,
+        "reported_conversions": 27,
+        "target_cpa": 8.5,
+        "time_remaining_fraction": 0.75
+      },
+      "oracle": {
+        "ad_spend": 373.8073361098504,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 9928,
+        "mature_conversions": 81,
+        "net_contribution": 436.1926638901496
+      },
+      "scenario": "pcvr_high",
+      "seed": 1019
+    },
+    {
+      "A": {
+        "ad_spend": 254.23338202643302,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 6271,
+        "mature_conversions": 78,
+        "net_contribution": 525.766617973567
+      },
+      "B_context_rule": {
+        "ad_spend": 254.23338202643302,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 6271,
+        "mature_conversions": 78,
+        "net_contribution": 525.766617973567
+      },
+      "B_fixed": {
+        "ad_spend": 254.23338202643302,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 6271,
+        "mature_conversions": 78,
+        "net_contribution": 525.766617973567
+      },
+      "advertiser": 1,
+      "candidates": [
+        {
+          "ad_spend": 254.23338202643302,
+          "feedback_fraction": 0.0,
+          "hard_overrun": 0.0,
+          "impressions": 6271,
+          "mature_conversions": 78,
+          "net_contribution": 525.766617973567
+        },
+        {
+          "ad_spend": 254.23338202643302,
+          "feedback_fraction": 0.25,
+          "hard_overrun": 0.0,
+          "impressions": 6271,
+          "mature_conversions": 78,
+          "net_contribution": 525.766617973567
+        },
+        {
+          "ad_spend": 254.23338202643302,
+          "feedback_fraction": 0.5,
+          "hard_overrun": 0.0,
+          "impressions": 6271,
+          "mature_conversions": 78,
+          "net_contribution": 525.766617973567
+        },
+        {
+          "ad_spend": 254.23338202643302,
+          "feedback_fraction": 1.0,
+          "hard_overrun": 0.0,
+          "impressions": 6271,
+          "mature_conversions": 78,
+          "net_contribution": 525.766617973567
+        }
+      ],
+      "observation": {
+        "budget": 351.1758846904173,
+        "budget_remaining_fraction": 0.8444094868551245,
+        "mean_pcvr": 0.0022669307774962322,
+        "opportunities": 605,
+        "past_expected_wins": 6.823428471568392,
+        "pending_expected": 2.220446049250313e-16,
+        "reported_conversions": 11,
+        "target_cpa": 8.0,
+        "time_remaining_fraction": 0.75
+      },
+      "oracle": {
+        "ad_spend": 254.23338202643302,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 6271,
+        "mature_conversions": 78,
+        "net_contribution": 525.766617973567
+      },
+      "scenario": "pcvr_low",
+      "seed": 1019
+    },
+    {
+      "A": {
+        "ad_spend": 373.81607247987483,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 9404,
+        "mature_conversions": 132,
+        "net_contribution": 946.1839275201252
+      },
+      "B_context_rule": {
+        "ad_spend": 373.81607247987483,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 9404,
+        "mature_conversions": 132,
+        "net_contribution": 946.1839275201252
+      },
+      "B_fixed": {
+        "ad_spend": 373.81607247987483,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 9404,
+        "mature_conversions": 132,
+        "net_contribution": 946.1839275201252
+      },
+      "advertiser": 4,
+      "candidates": [
+        {
+          "ad_spend": 373.81607247987483,
+          "feedback_fraction": 0.0,
+          "hard_overrun": 0.0,
+          "impressions": 9404,
+          "mature_conversions": 132,
+          "net_contribution": 946.1839275201252
+        },
+        {
+          "ad_spend": 373.81607247987483,
+          "feedback_fraction": 0.25,
+          "hard_overrun": 0.0,
+          "impressions": 9404,
+          "mature_conversions": 132,
+          "net_contribution": 946.1839275201252
+        },
+        {
+          "ad_spend": 373.81607247987483,
+          "feedback_fraction": 0.5,
+          "hard_overrun": 0.0,
+          "impressions": 9404,
+          "mature_conversions": 132,
+          "net_contribution": 946.1839275201252
+        },
+        {
+          "ad_spend": 373.81607247987483,
+          "feedback_fraction": 1.0,
+          "hard_overrun": 0.0,
+          "impressions": 9404,
+          "mature_conversions": 132,
+          "net_contribution": 946.1839275201252
+        }
+      ],
+      "observation": {
+        "budget": 373.8225817673965,
+        "budget_remaining_fraction": 0.758659116772946,
+        "mean_pcvr": 0.0031328942984767765,
+        "opportunities": 605,
+        "past_expected_wins": 12.68242137143585,
+        "pending_expected": 6.661338147750939e-16,
+        "reported_conversions": 22,
+        "target_cpa": 8.5,
+        "time_remaining_fraction": 0.75
+      },
+      "oracle": {
+        "ad_spend": 373.81607247987483,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 9404,
+        "mature_conversions": 132,
+        "net_contribution": 946.1839275201252
+      },
+      "scenario": "pcvr_low",
+      "seed": 1019
+    },
+    {
+      "A": {
+        "ad_spend": 35.1108572608171,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 859,
+        "mature_conversions": 7,
+        "net_contribution": 34.8891427391829
+      },
+      "B_context_rule": {
+        "ad_spend": 35.1108572608171,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 859,
+        "mature_conversions": 7,
+        "net_contribution": 34.8891427391829
+      },
+      "B_fixed": {
+        "ad_spend": 35.1108572608171,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 859,
+        "mature_conversions": 7,
+        "net_contribution": 34.8891427391829
+      },
+      "advertiser": 1,
+      "candidates": [
+        {
+          "ad_spend": 35.1108572608171,
+          "feedback_fraction": 0.0,
+          "hard_overrun": 0.0,
+          "impressions": 859,
+          "mature_conversions": 7,
+          "net_contribution": 34.8891427391829
+        },
+        {
+          "ad_spend": 35.1108572608171,
+          "feedback_fraction": 0.25,
+          "hard_overrun": 0.0,
+          "impressions": 859,
+          "mature_conversions": 7,
+          "net_contribution": 34.8891427391829
+        },
+        {
+          "ad_spend": 35.1108572608171,
+          "feedback_fraction": 0.5,
+          "hard_overrun": 0.0,
+          "impressions": 859,
+          "mature_conversions": 7,
+          "net_contribution": 34.8891427391829
+        },
+        {
+          "ad_spend": 35.1108572608171,
+          "feedback_fraction": 1.0,
+          "hard_overrun": 0.0,
+          "impressions": 859,
+          "mature_conversions": 7,
+          "net_contribution": 34.8891427391829
+        }
+      ],
+      "observation": {
+        "budget": 35.117588469041735,
+        "budget_remaining_fraction": 0.0007175538498369595,
+        "mean_pcvr": 0.0039085013405107455,
+        "opportunities": 605,
+        "past_expected_wins": 7.46971464052614,
+        "pending_expected": 0.0,
+        "reported_conversions": 7,
+        "target_cpa": 8.0,
+        "time_remaining_fraction": 0.75
+      },
+      "oracle": {
+        "ad_spend": 35.1108572608171,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 859,
+        "mature_conversions": 7,
+        "net_contribution": 34.8891427391829
+      },
+      "scenario": "small_budget",
+      "seed": 1019
+    },
+    {
+      "A": {
+        "ad_spend": 37.379637047538075,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 935,
+        "mature_conversions": 8,
+        "net_contribution": 42.620362952461925
+      },
+      "B_context_rule": {
+        "ad_spend": 37.379637047538075,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 935,
+        "mature_conversions": 8,
+        "net_contribution": 42.620362952461925
+      },
+      "B_fixed": {
+        "ad_spend": 37.379637047538075,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 935,
+        "mature_conversions": 8,
+        "net_contribution": 42.620362952461925
+      },
+      "advertiser": 4,
+      "candidates": [
+        {
+          "ad_spend": 37.379637047538075,
+          "feedback_fraction": 0.0,
+          "hard_overrun": 0.0,
+          "impressions": 935,
+          "mature_conversions": 8,
+          "net_contribution": 42.620362952461925
+        },
+        {
+          "ad_spend": 37.379637047538075,
+          "feedback_fraction": 0.25,
+          "hard_overrun": 0.0,
+          "impressions": 935,
+          "mature_conversions": 8,
+          "net_contribution": 42.620362952461925
+        },
+        {
+          "ad_spend": 37.379637047538075,
+          "feedback_fraction": 0.5,
+          "hard_overrun": 0.0,
+          "impressions": 935,
+          "mature_conversions": 8,
+          "net_contribution": 42.620362952461925
+        },
+        {
+          "ad_spend": 37.379637047538075,
+          "feedback_fraction": 1.0,
+          "hard_overrun": 0.0,
+          "impressions": 935,
+          "mature_conversions": 8,
+          "net_contribution": 42.620362952461925
+        }
+      ],
+      "observation": {
+        "budget": 37.382258176739654,
+        "budget_remaining_fraction": 0.0007970070903148,
+        "mean_pcvr": 0.005401541893925477,
+        "opportunities": 605,
+        "past_expected_wins": 9.65594386043463,
+        "pending_expected": 3.3306690738754696e-16,
+        "reported_conversions": 8,
+        "target_cpa": 8.5,
+        "time_remaining_fraction": 0.75
+      },
+      "oracle": {
+        "ad_spend": 37.379637047538075,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 935,
+        "mature_conversions": 8,
+        "net_contribution": 42.620362952461925
+      },
+      "scenario": "small_budget",
+      "seed": 1019
+    },
+    {
+      "A": {
+        "ad_spend": 330.1425510154086,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 5740,
+        "mature_conversions": 72,
+        "net_contribution": 389.8574489845914
+      },
+      "B_context_rule": {
+        "ad_spend": 330.1425510154086,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 5740,
+        "mature_conversions": 72,
+        "net_contribution": 389.8574489845914
+      },
+      "B_fixed": {
+        "ad_spend": 330.1425510154086,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 5740,
+        "mature_conversions": 72,
+        "net_contribution": 389.8574489845914
+      },
+      "advertiser": 1,
+      "candidates": [
+        {
+          "ad_spend": 330.1425510154086,
+          "feedback_fraction": 0.0,
+          "hard_overrun": 0.0,
+          "impressions": 5740,
+          "mature_conversions": 72,
+          "net_contribution": 389.8574489845914
+        },
+        {
+          "ad_spend": 330.1425510154086,
+          "feedback_fraction": 0.25,
+          "hard_overrun": 0.0,
+          "impressions": 5740,
+          "mature_conversions": 72,
+          "net_contribution": 389.8574489845914
+        },
+        {
+          "ad_spend": 330.1425510154086,
+          "feedback_fraction": 0.5,
+          "hard_overrun": 0.0,
+          "impressions": 5740,
+          "mature_conversions": 72,
+          "net_contribution": 389.8574489845914
+        },
+        {
+          "ad_spend": 330.1425510154086,
+          "feedback_fraction": 1.0,
+          "hard_overrun": 0.0,
+          "impressions": 5740,
+          "mature_conversions": 72,
+          "net_contribution": 389.8574489845914
+        }
+      ],
+      "observation": {
+        "budget": 351.1758846904173,
+        "budget_remaining_fraction": 0.8130630109433226,
+        "mean_pcvr": 0.0039085013405107455,
+        "opportunities": 605,
+        "past_expected_wins": 11.723748651781483,
+        "pending_expected": 0.0,
+        "reported_conversions": 8,
+        "target_cpa": 8.0,
+        "time_remaining_fraction": 0.75
+      },
+      "oracle": {
+        "ad_spend": 330.1425510154086,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 5740,
+        "mature_conversions": 72,
+        "net_contribution": 389.8574489845914
+      },
+      "scenario": "responsive_opponents",
+      "seed": 1019
+    },
+    {
+      "A": {
+        "ad_spend": 373.8188387479759,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 5904,
+        "mature_conversions": 83,
+        "net_contribution": 456.1811612520241
+      },
+      "B_context_rule": {
+        "ad_spend": 373.8188387479759,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 5904,
+        "mature_conversions": 83,
+        "net_contribution": 456.1811612520241
+      },
+      "B_fixed": {
+        "ad_spend": 373.8188387479759,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 5904,
+        "mature_conversions": 83,
+        "net_contribution": 456.1811612520241
+      },
+      "advertiser": 4,
+      "candidates": [
+        {
+          "ad_spend": 373.8188387479759,
+          "feedback_fraction": 0.0,
+          "hard_overrun": 0.0,
+          "impressions": 5904,
+          "mature_conversions": 83,
+          "net_contribution": 456.1811612520241
+        },
+        {
+          "ad_spend": 373.8188387479759,
+          "feedback_fraction": 0.25,
+          "hard_overrun": 0.0,
+          "impressions": 5904,
+          "mature_conversions": 83,
+          "net_contribution": 456.1811612520241
+        },
+        {
+          "ad_spend": 373.8188387479759,
+          "feedback_fraction": 0.5,
+          "hard_overrun": 0.0,
+          "impressions": 5904,
+          "mature_conversions": 83,
+          "net_contribution": 456.1811612520241
+        },
+        {
+          "ad_spend": 373.8188387479759,
+          "feedback_fraction": 1.0,
+          "hard_overrun": 0.0,
+          "impressions": 5904,
+          "mature_conversions": 83,
+          "net_contribution": 456.1811612520241
+        }
+      ],
+      "observation": {
+        "budget": 373.8225817673965,
+        "budget_remaining_fraction": 0.6592420013763817,
+        "mean_pcvr": 0.005401541893925477,
+        "opportunities": 605,
+        "past_expected_wins": 21.86059191564255,
+        "pending_expected": 2.6645352591003757e-15,
+        "reported_conversions": 20,
+        "target_cpa": 8.5,
+        "time_remaining_fraction": 0.75
+      },
+      "oracle": {
+        "ad_spend": 373.8188387479759,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 5904,
+        "mature_conversions": 83,
+        "net_contribution": 456.1811612520241
+      },
+      "scenario": "responsive_opponents",
+      "seed": 1019
+    },
+    {
+      "A": {
+        "ad_spend": 351.1749718638499,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 8944,
+        "mature_conversions": 82,
+        "net_contribution": 468.8250281361501
+      },
+      "B_context_rule": {
+        "ad_spend": 351.1749718638499,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 8944,
+        "mature_conversions": 82,
+        "net_contribution": 468.8250281361501
+      },
+      "B_fixed": {
+        "ad_spend": 351.1749718638499,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 8944,
+        "mature_conversions": 82,
+        "net_contribution": 468.8250281361501
+      },
+      "advertiser": 1,
+      "candidates": [
+        {
+          "ad_spend": 351.1749718638499,
+          "feedback_fraction": 0.0,
+          "hard_overrun": 0.0,
+          "impressions": 8944,
+          "mature_conversions": 82,
+          "net_contribution": 468.8250281361501
+        },
+        {
+          "ad_spend": 351.1749718638499,
+          "feedback_fraction": 0.25,
+          "hard_overrun": 0.0,
+          "impressions": 8944,
+          "mature_conversions": 82,
+          "net_contribution": 468.8250281361501
+        },
+        {
+          "ad_spend": 351.1749718638499,
+          "feedback_fraction": 0.5,
+          "hard_overrun": 0.0,
+          "impressions": 8944,
+          "mature_conversions": 82,
+          "net_contribution": 468.8250281361501
+        },
+        {
+          "ad_spend": 351.1749718638499,
+          "feedback_fraction": 1.0,
+          "hard_overrun": 0.0,
+          "impressions": 8944,
+          "mature_conversions": 82,
+          "net_contribution": 468.8250281361501
+        }
+      ],
+      "observation": {
+        "budget": 351.1758846904173,
+        "budget_remaining_fraction": 0.795925820913194,
+        "mean_pcvr": 0.003875823123213459,
+        "opportunities": 599,
+        "past_expected_wins": 13.585475084784086,
+        "pending_expected": 0.0,
+        "reported_conversions": 13,
+        "target_cpa": 8.0,
+        "time_remaining_fraction": 0.75
+      },
+      "oracle": {
+        "ad_spend": 351.1749718638499,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 8944,
+        "mature_conversions": 82,
+        "net_contribution": 468.8250281361501
+      },
+      "scenario": "nominal",
+      "seed": 1021
+    },
+    {
+      "A": {
+        "ad_spend": 373.8222401918668,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 9791,
+        "mature_conversions": 106,
+        "net_contribution": 686.1777598081333
+      },
+      "B_context_rule": {
+        "ad_spend": 373.8222401918668,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 9791,
+        "mature_conversions": 106,
+        "net_contribution": 686.1777598081333
+      },
+      "B_fixed": {
+        "ad_spend": 373.8222401918668,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 9791,
+        "mature_conversions": 106,
+        "net_contribution": 686.1777598081333
+      },
+      "advertiser": 4,
+      "candidates": [
+        {
+          "ad_spend": 373.8222401918668,
+          "feedback_fraction": 0.0,
+          "hard_overrun": 0.0,
+          "impressions": 9791,
+          "mature_conversions": 106,
+          "net_contribution": 686.1777598081333
+        },
+        {
+          "ad_spend": 373.8222401918668,
+          "feedback_fraction": 0.25,
+          "hard_overrun": 0.0,
+          "impressions": 9791,
+          "mature_conversions": 106,
+          "net_contribution": 686.1777598081333
+        },
+        {
+          "ad_spend": 373.8222401918668,
+          "feedback_fraction": 0.5,
+          "hard_overrun": 0.0,
+          "impressions": 9791,
+          "mature_conversions": 106,
+          "net_contribution": 686.1777598081333
+        },
+        {
+          "ad_spend": 373.8222401918668,
+          "feedback_fraction": 1.0,
+          "hard_overrun": 0.0,
+          "impressions": 9791,
+          "mature_conversions": 106,
+          "net_contribution": 686.1777598081333
+        }
+      ],
+      "observation": {
+        "budget": 373.8225817673965,
+        "budget_remaining_fraction": 0.6573623361596787,
+        "mean_pcvr": 0.005356380655800629,
+        "opportunities": 599,
+        "past_expected_wins": 24.883566741436738,
+        "pending_expected": 4.440892098500626e-16,
+        "reported_conversions": 29,
+        "target_cpa": 8.5,
+        "time_remaining_fraction": 0.75
+      },
+      "oracle": {
+        "ad_spend": 373.8222401918668,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 9791,
+        "mature_conversions": 106,
+        "net_contribution": 686.1777598081333
+      },
+      "scenario": "nominal",
+      "seed": 1021
+    },
+    {
+      "A": {
+        "ad_spend": 278.80033920015006,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 6965,
+        "mature_conversions": 66,
+        "net_contribution": 381.19966079984994
+      },
+      "B_context_rule": {
+        "ad_spend": 351.1544386179619,
+        "feedback_fraction": 0.5,
+        "hard_overrun": 0.0,
+        "impressions": 8826,
+        "mature_conversions": 82,
+        "net_contribution": 468.8455613820381
+      },
+      "B_fixed": {
+        "ad_spend": 278.80033920015006,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 6965,
+        "mature_conversions": 66,
+        "net_contribution": 381.19966079984994
+      },
+      "advertiser": 1,
+      "candidates": [
+        {
+          "ad_spend": 278.80033920015006,
+          "feedback_fraction": 0.0,
+          "hard_overrun": 0.0,
+          "impressions": 6965,
+          "mature_conversions": 66,
+          "net_contribution": 381.19966079984994
+        },
+        {
+          "ad_spend": 331.23954974114145,
+          "feedback_fraction": 0.25,
+          "hard_overrun": 0.0,
+          "impressions": 8293,
+          "mature_conversions": 78,
+          "net_contribution": 448.76045025885855
+        },
+        {
+          "ad_spend": 351.1544386179619,
+          "feedback_fraction": 0.5,
+          "hard_overrun": 0.0,
+          "impressions": 8826,
+          "mature_conversions": 82,
+          "net_contribution": 468.8455613820381
+        },
+        {
+          "ad_spend": 351.1548908135476,
+          "feedback_fraction": 1.0,
+          "hard_overrun": 0.0,
+          "impressions": 8926,
+          "mature_conversions": 83,
+          "net_contribution": 478.8451091864524
+        }
+      ],
+      "observation": {
+        "budget": 351.1758846904173,
+        "budget_remaining_fraction": 0.92126683432098,
+        "mean_pcvr": 0.003875823123213459,
+        "opportunities": 599,
+        "past_expected_wins": 7.336229701247367,
+        "pending_expected": 5.7715424423844315,
+        "reported_conversions": 1,
+        "target_cpa": 8.0,
+        "time_remaining_fraction": 0.75
+      },
+      "oracle": {
+        "ad_spend": 351.1548908135476,
+        "feedback_fraction": 1.0,
+        "hard_overrun": 0.0,
+        "impressions": 8926,
+        "mature_conversions": 83,
+        "net_contribution": 478.8451091864524
+      },
+      "scenario": "delayed",
+      "seed": 1021
+    },
+    {
+      "A": {
+        "ad_spend": 373.8194080818007,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 9508,
+        "mature_conversions": 135,
+        "net_contribution": 976.1805919181993
+      },
+      "B_context_rule": {
+        "ad_spend": 373.8194080818007,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 9508,
+        "mature_conversions": 135,
+        "net_contribution": 976.1805919181993
+      },
+      "B_fixed": {
+        "ad_spend": 373.8194080818007,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 9508,
+        "mature_conversions": 135,
+        "net_contribution": 976.1805919181993
+      },
+      "advertiser": 4,
+      "candidates": [
+        {
+          "ad_spend": 373.8194080818007,
+          "feedback_fraction": 0.0,
+          "hard_overrun": 0.0,
+          "impressions": 9508,
+          "mature_conversions": 135,
+          "net_contribution": 976.1805919181993
+        },
+        {
+          "ad_spend": 373.8113898642015,
+          "feedback_fraction": 0.25,
+          "hard_overrun": 0.0,
+          "impressions": 9561,
+          "mature_conversions": 133,
+          "net_contribution": 956.1886101357985
+        },
+        {
+          "ad_spend": 373.81949965987803,
+          "feedback_fraction": 0.5,
+          "hard_overrun": 0.0,
+          "impressions": 9624,
+          "mature_conversions": 128,
+          "net_contribution": 906.180500340122
+        },
+        {
+          "ad_spend": 373.81949965987803,
+          "feedback_fraction": 1.0,
+          "hard_overrun": 0.0,
+          "impressions": 9624,
+          "mature_conversions": 128,
+          "net_contribution": 906.180500340122
+        }
+      ],
+      "observation": {
+        "budget": 373.8225817673965,
+        "budget_remaining_fraction": 0.8632462265968045,
+        "mean_pcvr": 0.005356380655800629,
+        "opportunities": 599,
+        "past_expected_wins": 15.207385158986943,
+        "pending_expected": 12.287622536245024,
+        "reported_conversions": 4,
+        "target_cpa": 8.5,
+        "time_remaining_fraction": 0.75
+      },
+      "oracle": {
+        "ad_spend": 373.8194080818007,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 9508,
+        "mature_conversions": 135,
+        "net_contribution": 976.1805919181993
+      },
+      "scenario": "delayed",
+      "seed": 1021
+    },
+    {
+      "A": {
+        "ad_spend": 351.1550918211282,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 9157,
+        "mature_conversions": 70,
+        "net_contribution": 348.8449081788718
+      },
+      "B_context_rule": {
+        "ad_spend": 351.1550918211282,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 9157,
+        "mature_conversions": 70,
+        "net_contribution": 348.8449081788718
+      },
+      "B_fixed": {
+        "ad_spend": 351.1550918211282,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 9157,
+        "mature_conversions": 70,
+        "net_contribution": 348.8449081788718
+      },
+      "advertiser": 1,
+      "candidates": [
+        {
+          "ad_spend": 351.1550918211282,
+          "feedback_fraction": 0.0,
+          "hard_overrun": 0.0,
+          "impressions": 9157,
+          "mature_conversions": 70,
+          "net_contribution": 348.8449081788718
+        },
+        {
+          "ad_spend": 351.1550918211282,
+          "feedback_fraction": 0.25,
+          "hard_overrun": 0.0,
+          "impressions": 9157,
+          "mature_conversions": 70,
+          "net_contribution": 348.8449081788718
+        },
+        {
+          "ad_spend": 351.1550918211282,
+          "feedback_fraction": 0.5,
+          "hard_overrun": 0.0,
+          "impressions": 9157,
+          "mature_conversions": 70,
+          "net_contribution": 348.8449081788718
+        },
+        {
+          "ad_spend": 351.1550918211282,
+          "feedback_fraction": 1.0,
+          "hard_overrun": 0.0,
+          "impressions": 9157,
+          "mature_conversions": 70,
+          "net_contribution": 348.8449081788718
+        }
+      ],
+      "observation": {
+        "budget": 351.1758846904173,
+        "budget_remaining_fraction": 0.7218823678732992,
+        "mean_pcvr": 0.006395108153302208,
+        "opportunities": 599,
+        "past_expected_wins": 26.403715230367826,
+        "pending_expected": 1.199040866595169e-14,
+        "reported_conversions": 15,
+        "target_cpa": 8.0,
+        "time_remaining_fraction": 0.75
+      },
+      "oracle": {
+        "ad_spend": 351.1550918211282,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 9157,
+        "mature_conversions": 70,
+        "net_contribution": 348.8449081788718
+      },
+      "scenario": "pcvr_high",
+      "seed": 1021
+    },
+    {
+      "A": {
+        "ad_spend": 373.81979591948675,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 9967,
+        "mature_conversions": 91,
+        "net_contribution": 536.1802040805132
+      },
+      "B_context_rule": {
+        "ad_spend": 373.81979591948675,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 9967,
+        "mature_conversions": 91,
+        "net_contribution": 536.1802040805132
+      },
+      "B_fixed": {
+        "ad_spend": 373.81979591948675,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 9967,
+        "mature_conversions": 91,
+        "net_contribution": 536.1802040805132
+      },
+      "advertiser": 4,
+      "candidates": [
+        {
+          "ad_spend": 373.81979591948675,
+          "feedback_fraction": 0.0,
+          "hard_overrun": 0.0,
+          "impressions": 9967,
+          "mature_conversions": 91,
+          "net_contribution": 536.1802040805132
+        },
+        {
+          "ad_spend": 373.81979591948675,
+          "feedback_fraction": 0.25,
+          "hard_overrun": 0.0,
+          "impressions": 9967,
+          "mature_conversions": 91,
+          "net_contribution": 536.1802040805132
+        },
+        {
+          "ad_spend": 373.81979591948675,
+          "feedback_fraction": 0.5,
+          "hard_overrun": 0.0,
+          "impressions": 9967,
+          "mature_conversions": 91,
+          "net_contribution": 536.1802040805132
+        },
+        {
+          "ad_spend": 373.81979591948675,
+          "feedback_fraction": 1.0,
+          "hard_overrun": 0.0,
+          "impressions": 9967,
+          "mature_conversions": 91,
+          "net_contribution": 536.1802040805132
+        }
+      ],
+      "observation": {
+        "budget": 373.8225817673965,
+        "budget_remaining_fraction": 0.5802497581884014,
+        "mean_pcvr": 0.008838028082071037,
+        "opportunities": 599,
+        "past_expected_wins": 44.553807443531184,
+        "pending_expected": 0.0,
+        "reported_conversions": 33,
+        "target_cpa": 8.5,
+        "time_remaining_fraction": 0.75
+      },
+      "oracle": {
+        "ad_spend": 373.81979591948675,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 9967,
+        "mature_conversions": 91,
+        "net_contribution": 536.1802040805132
+      },
+      "scenario": "pcvr_high",
+      "seed": 1021
+    },
+    {
+      "A": {
+        "ad_spend": 232.61609339161876,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 5774,
+        "mature_conversions": 65,
+        "net_contribution": 417.38390660838127
+      },
+      "B_context_rule": {
+        "ad_spend": 232.61609339161876,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 5774,
+        "mature_conversions": 65,
+        "net_contribution": 417.38390660838127
+      },
+      "B_fixed": {
+        "ad_spend": 232.61609339161876,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 5774,
+        "mature_conversions": 65,
+        "net_contribution": 417.38390660838127
+      },
+      "advertiser": 1,
+      "candidates": [
+        {
+          "ad_spend": 232.61609339161876,
+          "feedback_fraction": 0.0,
+          "hard_overrun": 0.0,
+          "impressions": 5774,
+          "mature_conversions": 65,
+          "net_contribution": 417.38390660838127
+        },
+        {
+          "ad_spend": 232.61609339161876,
+          "feedback_fraction": 0.25,
+          "hard_overrun": 0.0,
+          "impressions": 5774,
+          "mature_conversions": 65,
+          "net_contribution": 417.38390660838127
+        },
+        {
+          "ad_spend": 232.61609339161876,
+          "feedback_fraction": 0.5,
+          "hard_overrun": 0.0,
+          "impressions": 5774,
+          "mature_conversions": 65,
+          "net_contribution": 417.38390660838127
+        },
+        {
+          "ad_spend": 232.61609339161876,
+          "feedback_fraction": 1.0,
+          "hard_overrun": 0.0,
+          "impressions": 5774,
+          "mature_conversions": 65,
+          "net_contribution": 417.38390660838127
+        }
+      ],
+      "observation": {
+        "budget": 351.1758846904173,
+        "budget_remaining_fraction": 0.9304585231245144,
+        "mean_pcvr": 0.002247977411463806,
+        "opportunities": 599,
+        "past_expected_wins": 3.7558396679855877,
+        "pending_expected": 3.3306690738754696e-16,
+        "reported_conversions": 7,
+        "target_cpa": 8.0,
+        "time_remaining_fraction": 0.75
+      },
+      "oracle": {
+        "ad_spend": 232.61609339161876,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 5774,
+        "mature_conversions": 65,
+        "net_contribution": 417.38390660838127
+      },
+      "scenario": "pcvr_low",
+      "seed": 1021
+    },
+    {
+      "A": {
+        "ad_spend": 373.7918465416198,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 9454,
+        "mature_conversions": 133,
+        "net_contribution": 956.2081534583801
+      },
+      "B_context_rule": {
+        "ad_spend": 373.7918465416198,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 9454,
+        "mature_conversions": 133,
+        "net_contribution": 956.2081534583801
+      },
+      "B_fixed": {
+        "ad_spend": 373.7918465416198,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 9454,
+        "mature_conversions": 133,
+        "net_contribution": 956.2081534583801
+      },
+      "advertiser": 4,
+      "candidates": [
+        {
+          "ad_spend": 373.7918465416198,
+          "feedback_fraction": 0.0,
+          "hard_overrun": 0.0,
+          "impressions": 9454,
+          "mature_conversions": 133,
+          "net_contribution": 956.2081534583801
+        },
+        {
+          "ad_spend": 373.7918465416198,
+          "feedback_fraction": 0.25,
+          "hard_overrun": 0.0,
+          "impressions": 9454,
+          "mature_conversions": 133,
+          "net_contribution": 956.2081534583801
+        },
+        {
+          "ad_spend": 373.7918465416198,
+          "feedback_fraction": 0.5,
+          "hard_overrun": 0.0,
+          "impressions": 9454,
+          "mature_conversions": 133,
+          "net_contribution": 956.2081534583801
+        },
+        {
+          "ad_spend": 373.7918465416198,
+          "feedback_fraction": 1.0,
+          "hard_overrun": 0.0,
+          "impressions": 9454,
+          "mature_conversions": 133,
+          "net_contribution": 956.2081534583801
+        }
+      ],
+      "observation": {
+        "budget": 373.8225817673965,
+        "budget_remaining_fraction": 0.764632267532003,
+        "mean_pcvr": 0.0031067007803643643,
+        "opportunities": 599,
+        "past_expected_wins": 12.134466185267407,
+        "pending_expected": 1.7763568394002505e-15,
+        "reported_conversions": 24,
+        "target_cpa": 8.5,
+        "time_remaining_fraction": 0.75
+      },
+      "oracle": {
+        "ad_spend": 373.7918465416198,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 9454,
+        "mature_conversions": 133,
+        "net_contribution": 956.2081534583801
+      },
+      "scenario": "pcvr_low",
+      "seed": 1021
+    },
+    {
+      "A": {
+        "ad_spend": 35.11258477687221,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 874,
+        "mature_conversions": 6,
+        "net_contribution": 24.88741522312779
+      },
+      "B_context_rule": {
+        "ad_spend": 35.11258477687221,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 874,
+        "mature_conversions": 6,
+        "net_contribution": 24.88741522312779
+      },
+      "B_fixed": {
+        "ad_spend": 35.11258477687221,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 874,
+        "mature_conversions": 6,
+        "net_contribution": 24.88741522312779
+      },
+      "advertiser": 1,
+      "candidates": [
+        {
+          "ad_spend": 35.11258477687221,
+          "feedback_fraction": 0.0,
+          "hard_overrun": 0.0,
+          "impressions": 874,
+          "mature_conversions": 6,
+          "net_contribution": 24.88741522312779
+        },
+        {
+          "ad_spend": 35.11258477687221,
+          "feedback_fraction": 0.25,
+          "hard_overrun": 0.0,
+          "impressions": 874,
+          "mature_conversions": 6,
+          "net_contribution": 24.88741522312779
+        },
+        {
+          "ad_spend": 35.11258477687221,
+          "feedback_fraction": 0.5,
+          "hard_overrun": 0.0,
+          "impressions": 874,
+          "mature_conversions": 6,
+          "net_contribution": 24.88741522312779
+        },
+        {
+          "ad_spend": 35.11258477687221,
+          "feedback_fraction": 1.0,
+          "hard_overrun": 0.0,
+          "impressions": 874,
+          "mature_conversions": 6,
+          "net_contribution": 24.88741522312779
+        }
+      ],
+      "observation": {
+        "budget": 35.117588469041735,
+        "budget_remaining_fraction": 0.00014248393433777048,
+        "mean_pcvr": 0.003875823123213459,
+        "opportunities": 599,
+        "past_expected_wins": 7.336849267182317,
+        "pending_expected": 9.992007221626409e-16,
+        "reported_conversions": 6,
+        "target_cpa": 8.0,
+        "time_remaining_fraction": 0.75
+      },
+      "oracle": {
+        "ad_spend": 35.11258477687221,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 874,
+        "mature_conversions": 6,
+        "net_contribution": 24.88741522312779
+      },
+      "scenario": "small_budget",
+      "seed": 1021
+    },
+    {
+      "A": {
+        "ad_spend": 37.365038750438295,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 954,
+        "mature_conversions": 10,
+        "net_contribution": 62.634961249561705
+      },
+      "B_context_rule": {
+        "ad_spend": 37.365038750438295,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 954,
+        "mature_conversions": 10,
+        "net_contribution": 62.634961249561705
+      },
+      "B_fixed": {
+        "ad_spend": 37.365038750438295,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 954,
+        "mature_conversions": 10,
+        "net_contribution": 62.634961249561705
+      },
+      "advertiser": 4,
+      "candidates": [
+        {
+          "ad_spend": 37.365038750438295,
+          "feedback_fraction": 0.0,
+          "hard_overrun": 0.0,
+          "impressions": 954,
+          "mature_conversions": 10,
+          "net_contribution": 62.634961249561705
+        },
+        {
+          "ad_spend": 37.365038750438295,
+          "feedback_fraction": 0.25,
+          "hard_overrun": 0.0,
+          "impressions": 954,
+          "mature_conversions": 10,
+          "net_contribution": 62.634961249561705
+        },
+        {
+          "ad_spend": 37.365038750438295,
+          "feedback_fraction": 0.5,
+          "hard_overrun": 0.0,
+          "impressions": 954,
+          "mature_conversions": 10,
+          "net_contribution": 62.634961249561705
+        },
+        {
+          "ad_spend": 37.365038750438295,
+          "feedback_fraction": 1.0,
+          "hard_overrun": 0.0,
+          "impressions": 954,
+          "mature_conversions": 10,
+          "net_contribution": 62.634961249561705
+        }
+      ],
+      "observation": {
+        "budget": 37.382258176739654,
+        "budget_remaining_fraction": 0.0010146135795074227,
+        "mean_pcvr": 0.005356380655800629,
+        "opportunities": 599,
+        "past_expected_wins": 9.174887598289715,
+        "pending_expected": 1.5543122344752192e-15,
+        "reported_conversions": 10,
+        "target_cpa": 8.5,
+        "time_remaining_fraction": 0.75
+      },
+      "oracle": {
+        "ad_spend": 37.365038750438295,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 954,
+        "mature_conversions": 10,
+        "net_contribution": 62.634961249561705
+      },
+      "scenario": "small_budget",
+      "seed": 1021
+    },
+    {
+      "A": {
+        "ad_spend": 351.141843898996,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 6016,
+        "mature_conversions": 65,
+        "net_contribution": 298.858156101004
+      },
+      "B_context_rule": {
+        "ad_spend": 351.141843898996,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 6016,
+        "mature_conversions": 65,
+        "net_contribution": 298.858156101004
+      },
+      "B_fixed": {
+        "ad_spend": 351.141843898996,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 6016,
+        "mature_conversions": 65,
+        "net_contribution": 298.858156101004
+      },
+      "advertiser": 1,
+      "candidates": [
+        {
+          "ad_spend": 351.141843898996,
+          "feedback_fraction": 0.0,
+          "hard_overrun": 0.0,
+          "impressions": 6016,
+          "mature_conversions": 65,
+          "net_contribution": 298.858156101004
+        },
+        {
+          "ad_spend": 351.141843898996,
+          "feedback_fraction": 0.25,
+          "hard_overrun": 0.0,
+          "impressions": 6016,
+          "mature_conversions": 65,
+          "net_contribution": 298.858156101004
+        },
+        {
+          "ad_spend": 351.141843898996,
+          "feedback_fraction": 0.5,
+          "hard_overrun": 0.0,
+          "impressions": 6016,
+          "mature_conversions": 65,
+          "net_contribution": 298.858156101004
+        },
+        {
+          "ad_spend": 351.141843898996,
+          "feedback_fraction": 1.0,
+          "hard_overrun": 0.0,
+          "impressions": 6016,
+          "mature_conversions": 65,
+          "net_contribution": 298.858156101004
+        }
+      ],
+      "observation": {
+        "budget": 351.1758846904173,
+        "budget_remaining_fraction": 0.806936279714285,
+        "mean_pcvr": 0.003875823123213459,
+        "opportunities": 599,
+        "past_expected_wins": 11.54018939801595,
+        "pending_expected": 1.1102230246251565e-15,
+        "reported_conversions": 12,
+        "target_cpa": 8.0,
+        "time_remaining_fraction": 0.75
+      },
+      "oracle": {
+        "ad_spend": 351.141843898996,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 6016,
+        "mature_conversions": 65,
+        "net_contribution": 298.858156101004
+      },
+      "scenario": "responsive_opponents",
+      "seed": 1021
+    },
+    {
+      "A": {
+        "ad_spend": 373.81170551823266,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 5999,
+        "mature_conversions": 90,
+        "net_contribution": 526.1882944817673
+      },
+      "B_context_rule": {
+        "ad_spend": 373.81170551823266,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 5999,
+        "mature_conversions": 90,
+        "net_contribution": 526.1882944817673
+      },
+      "B_fixed": {
+        "ad_spend": 373.81170551823266,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 5999,
+        "mature_conversions": 90,
+        "net_contribution": 526.1882944817673
+      },
+      "advertiser": 4,
+      "candidates": [
+        {
+          "ad_spend": 373.81170551823266,
+          "feedback_fraction": 0.0,
+          "hard_overrun": 0.0,
+          "impressions": 5999,
+          "mature_conversions": 90,
+          "net_contribution": 526.1882944817673
+        },
+        {
+          "ad_spend": 373.81170551823266,
+          "feedback_fraction": 0.25,
+          "hard_overrun": 0.0,
+          "impressions": 5999,
+          "mature_conversions": 90,
+          "net_contribution": 526.1882944817673
+        },
+        {
+          "ad_spend": 373.81170551823266,
+          "feedback_fraction": 0.5,
+          "hard_overrun": 0.0,
+          "impressions": 5999,
+          "mature_conversions": 90,
+          "net_contribution": 526.1882944817673
+        },
+        {
+          "ad_spend": 373.81170551823266,
+          "feedback_fraction": 1.0,
+          "hard_overrun": 0.0,
+          "impressions": 5999,
+          "mature_conversions": 90,
+          "net_contribution": 526.1882944817673
+        }
+      ],
+      "observation": {
+        "budget": 373.8225817673965,
+        "budget_remaining_fraction": 0.6628929894920879,
+        "mean_pcvr": 0.005356380655800629,
+        "opportunities": 599,
+        "past_expected_wins": 21.00306896177252,
+        "pending_expected": 6.661338147750939e-16,
+        "reported_conversions": 24,
+        "target_cpa": 8.5,
+        "time_remaining_fraction": 0.75
+      },
+      "oracle": {
+        "ad_spend": 373.81170551823266,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 5999,
+        "mature_conversions": 90,
+        "net_contribution": 526.1882944817673
+      },
+      "scenario": "responsive_opponents",
+      "seed": 1021
+    }
+  ],
+  "identity": {
+    "candidate_artifact_sha256": "0f0428d8c0de91a8f76f6a4a7e5e2f43ab6f36ee46951120afbe5c4c984c38eb",
+    "feedback_fraction": 0.0,
+    "policy": "PolicyBank.make(generator_feedback, seed)",
+    "revision": "d6fed527d974fde71cbc26441dcdee94c8aaa079",
+    "weights": {
+      "epoch_limit": 16,
+      "file": "candidates-generator.pt",
+      "seed": 31,
+      "sha256": "8a4ba32b3396b4e8d824364c945af89bd75edb5e65f366fc0a0fe467a640bd60"
+    }
+  },
+  "minimum_delivery_percent_per_market": 98,
+  "net_margin_before_spend_per_mature_conversion": 10,
+  "oracle_headroom_over_strongest_control": 38.65413233923391,
+  "oracle_headroom_per_campaign_decision": 0.8052944237340398,
+  "oracle_total": 21592.02565807748,
+  "oracle_uses_outcomes": true,
+  "protocol": "feedback-fraction-panel-v1",
+  "scenarios": [
+    "nominal",
+    "delayed",
+    "pcvr_high",
+    "pcvr_low",
+    "small_budget",
+    "responsive_opponents"
+  ],
+  "seeds": {
+    "development": [
+      701,
+      709,
+      719,
+      727
+    ],
+    "test": [
+      1009,
+      1013,
+      1019,
+      1021
+    ]
+  },
+  "source": "synthetic",
+  "switch_step": 12,
+  "totals": {
+    "A": 21368.128583962105,
+    "B_context_rule": 21553.371525738246,
+    "B_fixed": 21368.128583962105
+  }
+}

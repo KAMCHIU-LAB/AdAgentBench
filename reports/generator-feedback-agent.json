@@ -1,0 +1,1134 @@
+{
+  "admitted": false,
+  "advantage_before_model_cost": 0.0,
+  "agent_net_before_model_cost": 21553.371525738246,
+  "break_even_cost_per_call": null,
+  "cases": [
+    {
+      "C": {
+        "ad_spend": 351.1722141514881,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 8916,
+        "mature_conversions": 75,
+        "net_contribution": 398.8277858485119
+      },
+      "case": [
+        1009,
+        "nominal",
+        1
+      ],
+      "model_called": false,
+      "paired_contribution_deltas": {
+        "A": 0.0,
+        "B_context_rule": 0.0,
+        "B_fixed": 0.0
+      },
+      "passes_delivery_and_budget": true
+    },
+    {
+      "C": {
+        "ad_spend": 373.8088089425706,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 9706,
+        "mature_conversions": 88,
+        "net_contribution": 506.1911910574294
+      },
+      "case": [
+        1009,
+        "nominal",
+        4
+      ],
+      "model_called": false,
+      "paired_contribution_deltas": {
+        "A": 0.0,
+        "B_context_rule": 0.0,
+        "B_fixed": 0.0
+      },
+      "passes_delivery_and_budget": true
+    },
+    {
+      "C": {
+        "ad_spend": 332.1336204446819,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 8287,
+        "mature_conversions": 79,
+        "net_contribution": 457.8663795553181
+      },
+      "case": [
+        1009,
+        "delayed",
+        1
+      ],
+      "model_called": false,
+      "paired_contribution_deltas": {
+        "A": 0.0,
+        "B_context_rule": 0.0,
+        "B_fixed": 0.0
+      },
+      "passes_delivery_and_budget": true
+    },
+    {
+      "C": {
+        "ad_spend": 373.81389620351297,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 9455,
+        "mature_conversions": 117,
+        "net_contribution": 796.186103796487
+      },
+      "case": [
+        1009,
+        "delayed",
+        4
+      ],
+      "model_called": false,
+      "paired_contribution_deltas": {
+        "A": 0.0,
+        "B_context_rule": 0.0,
+        "B_fixed": 0.0
+      },
+      "passes_delivery_and_budget": true
+    },
+    {
+      "C": {
+        "ad_spend": 351.16053382752955,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 9096,
+        "mature_conversions": 60,
+        "net_contribution": 248.83946617247045
+      },
+      "case": [
+        1009,
+        "pcvr_high",
+        1
+      ],
+      "model_called": false,
+      "paired_contribution_deltas": {
+        "A": 0.0,
+        "B_context_rule": 0.0,
+        "B_fixed": 0.0
+      },
+      "passes_delivery_and_budget": true
+    },
+    {
+      "C": {
+        "ad_spend": 373.82178138589745,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 9921,
+        "mature_conversions": 73,
+        "net_contribution": 356.17821861410255
+      },
+      "case": [
+        1009,
+        "pcvr_high",
+        4
+      ],
+      "model_called": false,
+      "paired_contribution_deltas": {
+        "A": 0.0,
+        "B_context_rule": 0.0,
+        "B_fixed": 0.0
+      },
+      "passes_delivery_and_budget": true
+    },
+    {
+      "C": {
+        "ad_spend": 259.6203990896097,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 6429,
+        "mature_conversions": 68,
+        "net_contribution": 420.3796009103903
+      },
+      "case": [
+        1009,
+        "pcvr_low",
+        1
+      ],
+      "model_called": false,
+      "paired_contribution_deltas": {
+        "A": 0.0,
+        "B_context_rule": 0.0,
+        "B_fixed": 0.0
+      },
+      "passes_delivery_and_budget": true
+    },
+    {
+      "C": {
+        "ad_spend": 373.383845960829,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 9382,
+        "mature_conversions": 123,
+        "net_contribution": 856.6161540391711
+      },
+      "case": [
+        1009,
+        "pcvr_low",
+        4
+      ],
+      "model_called": false,
+      "paired_contribution_deltas": {
+        "A": 0.0,
+        "B_context_rule": 0.0,
+        "B_fixed": 0.0
+      },
+      "passes_delivery_and_budget": true
+    },
+    {
+      "C": {
+        "ad_spend": 35.10901894656004,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 865,
+        "mature_conversions": 13,
+        "net_contribution": 94.89098105343996
+      },
+      "case": [
+        1009,
+        "small_budget",
+        1
+      ],
+      "model_called": false,
+      "paired_contribution_deltas": {
+        "A": 0.0,
+        "B_context_rule": 0.0,
+        "B_fixed": 0.0
+      },
+      "passes_delivery_and_budget": true
+    },
+    {
+      "C": {
+        "ad_spend": 37.377010802350675,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 945,
+        "mature_conversions": 14,
+        "net_contribution": 102.62298919764933
+      },
+      "case": [
+        1009,
+        "small_budget",
+        4
+      ],
+      "model_called": false,
+      "paired_contribution_deltas": {
+        "A": 0.0,
+        "B_context_rule": 0.0,
+        "B_fixed": 0.0
+      },
+      "passes_delivery_and_budget": true
+    },
+    {
+      "C": {
+        "ad_spend": 351.16003453073205,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 5976,
+        "mature_conversions": 68,
+        "net_contribution": 328.83996546926795
+      },
+      "case": [
+        1009,
+        "responsive_opponents",
+        1
+      ],
+      "model_called": false,
+      "paired_contribution_deltas": {
+        "A": 0.0,
+        "B_context_rule": 0.0,
+        "B_fixed": 0.0
+      },
+      "passes_delivery_and_budget": true
+    },
+    {
+      "C": {
+        "ad_spend": 373.81322900468444,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 5905,
+        "mature_conversions": 75,
+        "net_contribution": 376.18677099531556
+      },
+      "case": [
+        1009,
+        "responsive_opponents",
+        4
+      ],
+      "model_called": false,
+      "paired_contribution_deltas": {
+        "A": 0.0,
+        "B_context_rule": 0.0,
+        "B_fixed": 0.0
+      },
+      "passes_delivery_and_budget": true
+    },
+    {
+      "C": {
+        "ad_spend": 351.16855912909966,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 8978,
+        "mature_conversions": 86,
+        "net_contribution": 508.83144087090034
+      },
+      "case": [
+        1013,
+        "nominal",
+        1
+      ],
+      "model_called": false,
+      "paired_contribution_deltas": {
+        "A": 0.0,
+        "B_context_rule": 0.0,
+        "B_fixed": 0.0
+      },
+      "passes_delivery_and_budget": true
+    },
+    {
+      "C": {
+        "ad_spend": 373.81042093607357,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 9838,
+        "mature_conversions": 94,
+        "net_contribution": 566.1895790639264
+      },
+      "case": [
+        1013,
+        "nominal",
+        4
+      ],
+      "model_called": false,
+      "paired_contribution_deltas": {
+        "A": 0.0,
+        "B_context_rule": 0.0,
+        "B_fixed": 0.0
+      },
+      "passes_delivery_and_budget": true
+    },
+    {
+      "C": {
+        "ad_spend": 348.835777328864,
+        "feedback_fraction": 0.5,
+        "hard_overrun": 0.0,
+        "impressions": 8753,
+        "mature_conversions": 84,
+        "net_contribution": 491.164222671136
+      },
+      "case": [
+        1013,
+        "delayed",
+        1
+      ],
+      "model_called": true,
+      "paired_contribution_deltas": {
+        "A": 58.81157026777208,
+        "B_context_rule": 0.0,
+        "B_fixed": 58.81157026777208
+      },
+      "passes_delivery_and_budget": true
+    },
+    {
+      "C": {
+        "ad_spend": 373.8212203419179,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 9430,
+        "mature_conversions": 111,
+        "net_contribution": 736.178779658082
+      },
+      "case": [
+        1013,
+        "delayed",
+        4
+      ],
+      "model_called": false,
+      "paired_contribution_deltas": {
+        "A": 0.0,
+        "B_context_rule": 0.0,
+        "B_fixed": 0.0
+      },
+      "passes_delivery_and_budget": true
+    },
+    {
+      "C": {
+        "ad_spend": 351.17574567166673,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 9275,
+        "mature_conversions": 71,
+        "net_contribution": 358.82425432833327
+      },
+      "case": [
+        1013,
+        "pcvr_high",
+        1
+      ],
+      "model_called": false,
+      "paired_contribution_deltas": {
+        "A": 0.0,
+        "B_context_rule": 0.0,
+        "B_fixed": 0.0
+      },
+      "passes_delivery_and_budget": true
+    },
+    {
+      "C": {
+        "ad_spend": 373.8162613012322,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 10040,
+        "mature_conversions": 79,
+        "net_contribution": 416.1837386987678
+      },
+      "case": [
+        1013,
+        "pcvr_high",
+        4
+      ],
+      "model_called": false,
+      "paired_contribution_deltas": {
+        "A": 0.0,
+        "B_context_rule": 0.0,
+        "B_fixed": 0.0
+      },
+      "passes_delivery_and_budget": true
+    },
+    {
+      "C": {
+        "ad_spend": 129.0044214185795,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 3229,
+        "mature_conversions": 44,
+        "net_contribution": 310.9955785814205
+      },
+      "case": [
+        1013,
+        "pcvr_low",
+        1
+      ],
+      "model_called": false,
+      "paired_contribution_deltas": {
+        "A": 0.0,
+        "B_context_rule": 0.0,
+        "B_fixed": 0.0
+      },
+      "passes_delivery_and_budget": true
+    },
+    {
+      "C": {
+        "ad_spend": 373.814229928069,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 9427,
+        "mature_conversions": 119,
+        "net_contribution": 816.1857700719311
+      },
+      "case": [
+        1013,
+        "pcvr_low",
+        4
+      ],
+      "model_called": false,
+      "paired_contribution_deltas": {
+        "A": 0.0,
+        "B_context_rule": 0.0,
+        "B_fixed": 0.0
+      },
+      "passes_delivery_and_budget": true
+    },
+    {
+      "C": {
+        "ad_spend": 35.10342929742976,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 882,
+        "mature_conversions": 11,
+        "net_contribution": 74.89657070257024
+      },
+      "case": [
+        1013,
+        "small_budget",
+        1
+      ],
+      "model_called": false,
+      "paired_contribution_deltas": {
+        "A": 0.0,
+        "B_context_rule": 0.0,
+        "B_fixed": 0.0
+      },
+      "passes_delivery_and_budget": true
+    },
+    {
+      "C": {
+        "ad_spend": 37.36972543316462,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 939,
+        "mature_conversions": 8,
+        "net_contribution": 42.63027456683538
+      },
+      "case": [
+        1013,
+        "small_budget",
+        4
+      ],
+      "model_called": false,
+      "paired_contribution_deltas": {
+        "A": 0.0,
+        "B_context_rule": 0.0,
+        "B_fixed": 0.0
+      },
+      "passes_delivery_and_budget": true
+    },
+    {
+      "C": {
+        "ad_spend": 351.1283277268872,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 5898,
+        "mature_conversions": 74,
+        "net_contribution": 388.8716722731128
+      },
+      "case": [
+        1013,
+        "responsive_opponents",
+        1
+      ],
+      "model_called": false,
+      "paired_contribution_deltas": {
+        "A": 0.0,
+        "B_context_rule": 0.0,
+        "B_fixed": 0.0
+      },
+      "passes_delivery_and_budget": true
+    },
+    {
+      "C": {
+        "ad_spend": 373.82048126361383,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 5928,
+        "mature_conversions": 87,
+        "net_contribution": 496.17951873638617
+      },
+      "case": [
+        1013,
+        "responsive_opponents",
+        4
+      ],
+      "model_called": false,
+      "paired_contribution_deltas": {
+        "A": 0.0,
+        "B_context_rule": 0.0,
+        "B_fixed": 0.0
+      },
+      "passes_delivery_and_budget": true
+    },
+    {
+      "C": {
+        "ad_spend": 351.1600467532094,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 8945,
+        "mature_conversions": 83,
+        "net_contribution": 478.8399532467906
+      },
+      "case": [
+        1019,
+        "nominal",
+        1
+      ],
+      "model_called": false,
+      "paired_contribution_deltas": {
+        "A": 0.0,
+        "B_context_rule": 0.0,
+        "B_fixed": 0.0
+      },
+      "passes_delivery_and_budget": true
+    },
+    {
+      "C": {
+        "ad_spend": 373.80665186406054,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 9717,
+        "mature_conversions": 99,
+        "net_contribution": 616.1933481359395
+      },
+      "case": [
+        1019,
+        "nominal",
+        4
+      ],
+      "model_called": false,
+      "paired_contribution_deltas": {
+        "A": 0.0,
+        "B_context_rule": 0.0,
+        "B_fixed": 0.0
+      },
+      "passes_delivery_and_budget": true
+    },
+    {
+      "C": {
+        "ad_spend": 350.36935264282243,
+        "feedback_fraction": 0.5,
+        "hard_overrun": 0.0,
+        "impressions": 8795,
+        "mature_conversions": 87,
+        "net_contribution": 519.6306473571776
+      },
+      "case": [
+        1019,
+        "delayed",
+        1
+      ],
+      "model_called": true,
+      "paired_contribution_deltas": {
+        "A": 38.785470926180096,
+        "B_context_rule": 0.0,
+        "B_fixed": 38.785470926180096
+      },
+      "passes_delivery_and_budget": true
+    },
+    {
+      "C": {
+        "ad_spend": 373.8012482200568,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 9474,
+        "mature_conversions": 122,
+        "net_contribution": 846.1987517799432
+      },
+      "case": [
+        1019,
+        "delayed",
+        4
+      ],
+      "model_called": false,
+      "paired_contribution_deltas": {
+        "A": 0.0,
+        "B_context_rule": 0.0,
+        "B_fixed": 0.0
+      },
+      "passes_delivery_and_budget": true
+    },
+    {
+      "C": {
+        "ad_spend": 351.1544476527898,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 9088,
+        "mature_conversions": 69,
+        "net_contribution": 338.8455523472102
+      },
+      "case": [
+        1019,
+        "pcvr_high",
+        1
+      ],
+      "model_called": false,
+      "paired_contribution_deltas": {
+        "A": 0.0,
+        "B_context_rule": 0.0,
+        "B_fixed": 0.0
+      },
+      "passes_delivery_and_budget": true
+    },
+    {
+      "C": {
+        "ad_spend": 373.8073361098504,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 9928,
+        "mature_conversions": 81,
+        "net_contribution": 436.1926638901496
+      },
+      "case": [
+        1019,
+        "pcvr_high",
+        4
+      ],
+      "model_called": false,
+      "paired_contribution_deltas": {
+        "A": 0.0,
+        "B_context_rule": 0.0,
+        "B_fixed": 0.0
+      },
+      "passes_delivery_and_budget": true
+    },
+    {
+      "C": {
+        "ad_spend": 254.23338202643302,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 6271,
+        "mature_conversions": 78,
+        "net_contribution": 525.766617973567
+      },
+      "case": [
+        1019,
+        "pcvr_low",
+        1
+      ],
+      "model_called": false,
+      "paired_contribution_deltas": {
+        "A": 0.0,
+        "B_context_rule": 0.0,
+        "B_fixed": 0.0
+      },
+      "passes_delivery_and_budget": true
+    },
+    {
+      "C": {
+        "ad_spend": 373.81607247987483,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 9404,
+        "mature_conversions": 132,
+        "net_contribution": 946.1839275201252
+      },
+      "case": [
+        1019,
+        "pcvr_low",
+        4
+      ],
+      "model_called": false,
+      "paired_contribution_deltas": {
+        "A": 0.0,
+        "B_context_rule": 0.0,
+        "B_fixed": 0.0
+      },
+      "passes_delivery_and_budget": true
+    },
+    {
+      "C": {
+        "ad_spend": 35.1108572608171,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 859,
+        "mature_conversions": 7,
+        "net_contribution": 34.8891427391829
+      },
+      "case": [
+        1019,
+        "small_budget",
+        1
+      ],
+      "model_called": false,
+      "paired_contribution_deltas": {
+        "A": 0.0,
+        "B_context_rule": 0.0,
+        "B_fixed": 0.0
+      },
+      "passes_delivery_and_budget": true
+    },
+    {
+      "C": {
+        "ad_spend": 37.379637047538075,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 935,
+        "mature_conversions": 8,
+        "net_contribution": 42.620362952461925
+      },
+      "case": [
+        1019,
+        "small_budget",
+        4
+      ],
+      "model_called": false,
+      "paired_contribution_deltas": {
+        "A": 0.0,
+        "B_context_rule": 0.0,
+        "B_fixed": 0.0
+      },
+      "passes_delivery_and_budget": true
+    },
+    {
+      "C": {
+        "ad_spend": 330.1425510154086,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 5740,
+        "mature_conversions": 72,
+        "net_contribution": 389.8574489845914
+      },
+      "case": [
+        1019,
+        "responsive_opponents",
+        1
+      ],
+      "model_called": false,
+      "paired_contribution_deltas": {
+        "A": 0.0,
+        "B_context_rule": 0.0,
+        "B_fixed": 0.0
+      },
+      "passes_delivery_and_budget": true
+    },
+    {
+      "C": {
+        "ad_spend": 373.8188387479759,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 5904,
+        "mature_conversions": 83,
+        "net_contribution": 456.1811612520241
+      },
+      "case": [
+        1019,
+        "responsive_opponents",
+        4
+      ],
+      "model_called": false,
+      "paired_contribution_deltas": {
+        "A": 0.0,
+        "B_context_rule": 0.0,
+        "B_fixed": 0.0
+      },
+      "passes_delivery_and_budget": true
+    },
+    {
+      "C": {
+        "ad_spend": 351.1749718638499,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 8944,
+        "mature_conversions": 82,
+        "net_contribution": 468.8250281361501
+      },
+      "case": [
+        1021,
+        "nominal",
+        1
+      ],
+      "model_called": false,
+      "paired_contribution_deltas": {
+        "A": 0.0,
+        "B_context_rule": 0.0,
+        "B_fixed": 0.0
+      },
+      "passes_delivery_and_budget": true
+    },
+    {
+      "C": {
+        "ad_spend": 373.8222401918668,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 9791,
+        "mature_conversions": 106,
+        "net_contribution": 686.1777598081333
+      },
+      "case": [
+        1021,
+        "nominal",
+        4
+      ],
+      "model_called": false,
+      "paired_contribution_deltas": {
+        "A": 0.0,
+        "B_context_rule": 0.0,
+        "B_fixed": 0.0
+      },
+      "passes_delivery_and_budget": true
+    },
+    {
+      "C": {
+        "ad_spend": 351.1544386179619,
+        "feedback_fraction": 0.5,
+        "hard_overrun": 0.0,
+        "impressions": 8826,
+        "mature_conversions": 82,
+        "net_contribution": 468.8455613820381
+      },
+      "case": [
+        1021,
+        "delayed",
+        1
+      ],
+      "model_called": true,
+      "paired_contribution_deltas": {
+        "A": 87.64590058218818,
+        "B_context_rule": 0.0,
+        "B_fixed": 87.64590058218818
+      },
+      "passes_delivery_and_budget": true
+    },
+    {
+      "C": {
+        "ad_spend": 373.8194080818007,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 9508,
+        "mature_conversions": 135,
+        "net_contribution": 976.1805919181993
+      },
+      "case": [
+        1021,
+        "delayed",
+        4
+      ],
+      "model_called": false,
+      "paired_contribution_deltas": {
+        "A": 0.0,
+        "B_context_rule": 0.0,
+        "B_fixed": 0.0
+      },
+      "passes_delivery_and_budget": true
+    },
+    {
+      "C": {
+        "ad_spend": 351.1550918211282,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 9157,
+        "mature_conversions": 70,
+        "net_contribution": 348.8449081788718
+      },
+      "case": [
+        1021,
+        "pcvr_high",
+        1
+      ],
+      "model_called": false,
+      "paired_contribution_deltas": {
+        "A": 0.0,
+        "B_context_rule": 0.0,
+        "B_fixed": 0.0
+      },
+      "passes_delivery_and_budget": true
+    },
+    {
+      "C": {
+        "ad_spend": 373.81979591948675,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 9967,
+        "mature_conversions": 91,
+        "net_contribution": 536.1802040805132
+      },
+      "case": [
+        1021,
+        "pcvr_high",
+        4
+      ],
+      "model_called": false,
+      "paired_contribution_deltas": {
+        "A": 0.0,
+        "B_context_rule": 0.0,
+        "B_fixed": 0.0
+      },
+      "passes_delivery_and_budget": true
+    },
+    {
+      "C": {
+        "ad_spend": 232.61609339161876,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 5774,
+        "mature_conversions": 65,
+        "net_contribution": 417.38390660838127
+      },
+      "case": [
+        1021,
+        "pcvr_low",
+        1
+      ],
+      "model_called": false,
+      "paired_contribution_deltas": {
+        "A": 0.0,
+        "B_context_rule": 0.0,
+        "B_fixed": 0.0
+      },
+      "passes_delivery_and_budget": true
+    },
+    {
+      "C": {
+        "ad_spend": 373.7918465416198,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 9454,
+        "mature_conversions": 133,
+        "net_contribution": 956.2081534583801
+      },
+      "case": [
+        1021,
+        "pcvr_low",
+        4
+      ],
+      "model_called": false,
+      "paired_contribution_deltas": {
+        "A": 0.0,
+        "B_context_rule": 0.0,
+        "B_fixed": 0.0
+      },
+      "passes_delivery_and_budget": true
+    },
+    {
+      "C": {
+        "ad_spend": 35.11258477687221,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 874,
+        "mature_conversions": 6,
+        "net_contribution": 24.88741522312779
+      },
+      "case": [
+        1021,
+        "small_budget",
+        1
+      ],
+      "model_called": false,
+      "paired_contribution_deltas": {
+        "A": 0.0,
+        "B_context_rule": 0.0,
+        "B_fixed": 0.0
+      },
+      "passes_delivery_and_budget": true
+    },
+    {
+      "C": {
+        "ad_spend": 37.365038750438295,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 954,
+        "mature_conversions": 10,
+        "net_contribution": 62.634961249561705
+      },
+      "case": [
+        1021,
+        "small_budget",
+        4
+      ],
+      "model_called": false,
+      "paired_contribution_deltas": {
+        "A": 0.0,
+        "B_context_rule": 0.0,
+        "B_fixed": 0.0
+      },
+      "passes_delivery_and_budget": true
+    },
+    {
+      "C": {
+        "ad_spend": 351.141843898996,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 6016,
+        "mature_conversions": 65,
+        "net_contribution": 298.858156101004
+      },
+      "case": [
+        1021,
+        "responsive_opponents",
+        1
+      ],
+      "model_called": false,
+      "paired_contribution_deltas": {
+        "A": 0.0,
+        "B_context_rule": 0.0,
+        "B_fixed": 0.0
+      },
+      "passes_delivery_and_budget": true
+    },
+    {
+      "C": {
+        "ad_spend": 373.81170551823266,
+        "feedback_fraction": 0.0,
+        "hard_overrun": 0.0,
+        "impressions": 5999,
+        "mature_conversions": 90,
+        "net_contribution": 526.1882944817673
+      },
+      "case": [
+        1021,
+        "responsive_opponents",
+        4
+      ],
+      "model_called": false,
+      "paired_contribution_deltas": {
+        "A": 0.0,
+        "B_context_rule": 0.0,
+        "B_fixed": 0.0
+      },
+      "passes_delivery_and_budget": true
+    }
+  ],
+  "checked_cases": 48,
+  "control_totals": {
+    "A": 21368.128583962105,
+    "B_context_rule": 21553.371525738246,
+    "B_fixed": 21368.128583962105
+  },
+  "cost_per_call": null,
+  "decisions": [
+    {
+      "action": "0.5",
+      "case": [
+        1013,
+        "delayed",
+        1
+      ],
+      "feedback_fraction": 0.5,
+      "latency_ns": 5531188334,
+      "observation_sha256": "a059da30c48a61c6abd8ee898152561b1cece14a37262da23d47b6c493bdf221",
+      "token_usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 0,
+        "inputTokens": 20424,
+        "outputTokens": 51,
+        "reasoningOutputTokens": 32,
+        "totalTokens": 20475
+      }
+    },
+    {
+      "action": "0.5",
+      "case": [
+        1019,
+        "delayed",
+        1
+      ],
+      "feedback_fraction": 0.5,
+      "latency_ns": 5868674250,
+      "observation_sha256": "49b8ff3f792be4f1b8024b2db5df6d0141da6908fe6f3e6293c21ed25fa9d95e",
+      "token_usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 0,
+        "inputTokens": 20424,
+        "outputTokens": 76,
+        "reasoningOutputTokens": 57,
+        "totalTokens": 20500
+      }
+    },
+    {
+      "action": "0.5",
+      "case": [
+        1021,
+        "delayed",
+        1
+      ],
+      "feedback_fraction": 0.5,
+      "latency_ns": 7492474542,
+      "observation_sha256": "e40610926990273b9eaf5250ad0519f7a60df886f337eeedcc49fd45aba83c07",
+      "token_usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 0,
+        "inputTokens": 20423,
+        "outputTokens": 62,
+        "reasoningOutputTokens": 43,
+        "totalTokens": 20485
+      }
+    }
+  ],
+  "delivery_and_budget_pass": true,
+  "model_calls": 3,
+  "model_identity": "openai/gpt-6.2-sol:medium:generator-feedback-agent-v1",
+  "protocol": "feedback-fraction-panel-v1"
+}
