@@ -242,6 +242,13 @@ python3.12 -B -m examples.generator_model_evidence --study feedback
   --verify-report reports/iteration-51-generator.json
 ```
 
+阶段 52 调整前 16 拍的报价倍率，沿用健康监督与 3 倍恢复节奏。已知欠量场中，1.25 倍加速获得 8,675 次展示，超过 8,260 底线，成熟转化 60 次，广告费 325.78、故障窗消耗 12.27，成熟净贡献 274.22。20 个新公开开发案例中，加速规则 20/20 达到展示底线，净贡献较最强冻结规则少 1,662.86 合成单位。0.8 倍预留规则 18/20 达标，少 958.14。两者均无硬超支，16 场故障均于恢复后一拍首次成交，健康和仅报表延迟场次均无暂停或试投。真实 C 缺失，模型调用为零，推理延时与费用无实测。[阶段 52 配对轨迹与单场上界](reports/iteration-52-generator.json)
+
+```sh
+"$ADAGENTBENCH_GENERATOR_ROOT/.venv/bin/python" -B -m examples.generator_early_pacing \
+  --verify-report reports/iteration-52-generator.json
+```
+
 ## 模拟环境与策略接入
 
 | 情景 | 模拟事件 |

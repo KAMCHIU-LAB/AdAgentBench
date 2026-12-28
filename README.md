@@ -242,6 +242,13 @@ Stage 51 revisited the Stage 50 delivery miss on public seed 27847. The fixed 3�
   --verify-report reports/iteration-51-generator.json
 ```
 
+Stage 52 varied the bid multiplier over the first 16 ticks, holding the health rule and 3× recovery schedule fixed. On the known miss, 1.25× acceleration reached 8,675 impressions against the 8,260 floor, with 60 mature conversions, 325.78 in ad spend, 12.27 in outage spend and 274.22 in mature net contribution. On 20 new public development cases, acceleration met the floor in 20/20 cases but trailed the strongest frozen rule by 1,662.86 synthetic units. The 0.8× reserve met it in 18/20 and trailed by 958.14. Both rules had zero hard overruns and first won one tick after recovery in all 16 outages. Neither paused or probed on healthy and report-delay cases. C is missing, with zero model calls and no measured inference latency or cost. [Stage 52 paired traces and anchor bounds](reports/iteration-52-generator.json)
+
+```sh
+"$ADAGENTBENCH_GENERATOR_ROOT/.venv/bin/python" -B -m examples.generator_early_pacing \
+  --verify-report reports/iteration-52-generator.json
+```
+
 ## Simulation and policy interface
 
 | Scenario | Simulated event |

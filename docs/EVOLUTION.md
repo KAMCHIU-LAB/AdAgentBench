@@ -2,6 +2,10 @@
 
 [简体中文](演进记录.md) · [Project overview](../README.md)
 
+## Stage 52 · Early pacing before recovery · 2026-12-29
+
+The frozen trial and suffix left a long-outage case below the delivery floor, so the replay held the recovery schedule fixed and varied the first 16 bid multipliers. Early acceleration closed the known miss and passed delivery on 20 of 20 new development cases, with mature net contribution 1,662.86 synthetic units below the strongest frozen rule. [Paired replay](../reports/iteration-52-generator.json)
+
 ## Stage 51 · Delivery reach at the frozen bid cap · 2026-12-29
 
 The Stage 50 fixed suffix fell 139 impressions short in a long outage with thin recovery traffic. Single-tick reductions failed to close the gap, and the frozen-cap relaxation gave an at-floor contribution ceiling 20.77 synthetic units below the same-case score of the strongest pooled control. [Replay and bounds](../reports/iteration-51-generator.json)

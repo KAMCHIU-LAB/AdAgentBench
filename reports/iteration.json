@@ -1,43 +1,36 @@
 {
-  "iteration": 51,
+  "iteration": 52,
   "outcome": "experiment",
-  "summary": "Audited the fixed 3x delivery miss with the frozen generator cap and single-tick feedback replays.",
+  "summary": "Replayed early budget reserve and acceleration before identical health and recovery rules.",
   "sources": [
     "https://arxiv.org/abs/2605.27811v1"
   ],
-  "contract": "generator-recovery-reach-v1",
-  "report": "reports/iteration-51-generator.json",
+  "contract": "generator-early-pacing-v1",
   "missing_arms": {
-    "C": "no model run under the recovery reach diagnostic contract"
+    "C": "no model run under the early pacing contract"
   },
   "model_calls": 0,
   "model_latency_ns": null,
   "model_cost": null,
-  "case": {
-    "seed": 27847,
-    "scenario": "landing_outage",
-    "window": [
-      16,
-      32
-    ],
-    "traffic_stride": 2,
-    "budget_fraction": 1.0
-  },
-  "minimum_impressions": 8260,
+  "report": "reports/iteration-52-generator.json",
+  "development_cases": 20,
   "strongest_frozen_control": "combined",
-  "diagnostic_summary": {
-    "trials": 28,
-    "delivery_passes": 0,
-    "hard_overruns": 0,
-    "case_joint_passes": 0,
-    "best_volume": {
-      "changed_tick": 45,
-      "multiplier": 2.0
-    },
-    "best_eligible": null,
-    "maximum_replayed_impressions": 8101,
-    "weight_cap_case_net_ceiling_at_floor": 272.9712275180011,
-    "weight_cap_net_headroom_vs_strongest_control": -20.768154641808053,
-    "optimistic_break_even_for_this_event": null
+  "net_delta_vs_strongest_control": {
+    "early_reserve": -958.1392572709765,
+    "early_acceleration": -1662.8590166205076
+  },
+  "joint_gate_pass": {
+    "early_reserve": false,
+    "early_acceleration": false
+  },
+  "delivery_passes": {
+    "fixed_3x_suffix": 20,
+    "early_reserve": 18,
+    "early_acceleration": 20
+  },
+  "hard_overruns": {
+    "fixed_3x_suffix": 0,
+    "early_reserve": 0,
+    "early_acceleration": 0
   }
 }
