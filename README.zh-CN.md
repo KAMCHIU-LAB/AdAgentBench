@@ -55,7 +55,7 @@ python3.12 -B -m examples.daypart_pacing | cmp - reports/economics-daypart-pacin
 
 ### 冻结出价器与监督对照
 
-[阶段 26 入口](examples/generator_supervision.py)使用本地获授权的冻结生成器检出及其 Python 环境，让原生成策略 A 与规则监督 B 使用同一结算器，并产出[公开日志重放](reports/generator-public-replay.json)及独立的[合成健康与故障轨迹](reports/generator-supervision.json)。将 `ADAGENTBENCH_GENERATOR_ROOT` 设为该检出目录。生成器源码和权重未包含在本公开仓库中，因此这部分可选集成需要本地有权访问；该入口要求显式设置此变量，缺少配置或检出目录无效时会报告配置错误。其余合成基准可从干净克隆独立运行。C 等待获授权的本地模型。接入参数为 `--agent MODULE:FACTORY --model-id VERSION`，工厂为每场创建一个监督器，每拍接收 `SupervisorObservation`，返回 `pause`、`probe` 或 `resume`。可用 `--cost-per-call` 指定以合成竞价单位计量的成本。
+[阶段 26 入口](examples/generator_supervision.py)使用本地获授权的冻结生成器检出及其 Python 环境，让原生成策略 A 与规则监督 B 使用同一结算器，并产出[公开日志重放](reports/generator-public-replay.json)及独立的[合成健康与故障轨迹](reports/generator-supervision.json)。将 `ADAGENTBENCH_GENERATOR_ROOT` 设为该检出目录。生成器源码和权重未包含在本公开仓库中，因此这部分可选集成需要本地有权访问；该入口要求显式设置此变量，缺少配置或检出目录无效时会报告配置错误。其余合成基准可从干净克隆独立运行。接入参数为 `--agent MODULE:FACTORY --model-id VERSION`，工厂为每场创建一个监督器，每拍接收 `SupervisorObservation`，返回 `pause`、`probe` 或 `resume`。可用 `--cost-per-call` 指定以合成竞价单位计量的成本。
 
 ```sh
 export ADAGENTBENCH_GENERATOR_ROOT="/path/to/authorized-generator-checkout"
@@ -87,7 +87,13 @@ Python 工厂初始化某场时抛出异常，运行器在 `supervisor_setup_err
 
 阶段 36 进一步核对保存的 JSON 进程报告是否声明受支持的协议、暂停回退、有限正数时限和正整数字节上限。配置不符时报告场景、组别和字段。离线复算检查声明的配置，并从保存的动作重算结算。[阶段 36 验收](reports/iteration-36-generator.json)
 
-阶段 38 复跑了公开竞赛回放与两场冻结合成 A/B。健康和落地页故障两场的 C 仍待获授权的离线模型监督器，同场 Agent 对照延期。[阶段 38 验收](reports/iteration.json)
+[完整 A/B/C 同场报告](reports/generator-live-agent.json)使用 GPT‑6 Luna 作出全部 96 次监督决策，六个实验臂与场景的组合均能在不调用模型的情况下复算。故障场景中模型比规则 B 多贡献 25.03 合成单位，健康场景少贡献 50.00。两场合计，推理成本前模型为 935.72，规则 B 为 960.69。故障场景中模型获得 7,842 次展示，为 A 组 8,327 次的 94.18%，低于 98% 门槛。模型按零推理成本计算仍未通过准入。调用延时中位数为 4.74 秒，p95 为 6.68 秒。[模型决策证据](reports/generator-live-agent-evidence.json)
+
+```sh
+python3.12 -B -m examples.generator_model_evidence --study supervision
+"$ADAGENTBENCH_GENERATOR_ROOT/.venv/bin/python" -B -m examples.generator_supervision \
+  --verify-report reports/generator-live-agent.json
+```
 
 ```sh
 ADAGENTBENCH_FROZEN_PANEL=1 "$ADAGENTBENCH_GENERATOR_ROOT/.venv/bin/python" -B -m unittest discover -s tests -p test_generator_supervision.py

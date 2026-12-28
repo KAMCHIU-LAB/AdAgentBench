@@ -1,0 +1,1474 @@
+{
+  "cost_basis": "Codex subscription usage; no conversion to synthetic auction units",
+  "decision_request": "observation only",
+  "decisions": [
+    {
+      "action": "resume",
+      "latency_ns": 6245639167,
+      "observation_sha256": "b65786bd1bd72656164c0f02284d881969878a7b8b32ff88db54e2351d564e36",
+      "scenario": "healthy",
+      "step": 0,
+      "token_usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 0,
+        "inputTokens": 14279,
+        "outputTokens": 15,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 14294
+      }
+    },
+    {
+      "action": "resume",
+      "latency_ns": 4662706792,
+      "observation_sha256": "25782c86f5c99c996017da886a39bcbb52b8139bf97e130cf58df3e0f7b41150",
+      "scenario": "healthy",
+      "step": 1,
+      "token_usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 0,
+        "inputTokens": 14289,
+        "outputTokens": 15,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 14304
+      }
+    },
+    {
+      "action": "resume",
+      "latency_ns": 4616948833,
+      "observation_sha256": "5704d63eecb6333b0fd5c6c6e461be95802d4ad76470caa1b0ea915e3a7b2610",
+      "scenario": "healthy",
+      "step": 2,
+      "token_usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 0,
+        "inputTokens": 14289,
+        "outputTokens": 15,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 14304
+      }
+    },
+    {
+      "action": "resume",
+      "latency_ns": 4631338625,
+      "observation_sha256": "373bee9b6e2e6095c06a6af884d1d83e1f4372bf57abdb60a0d909588ce2c042",
+      "scenario": "healthy",
+      "step": 3,
+      "token_usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 14080,
+        "inputTokens": 14285,
+        "outputTokens": 15,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 14300
+      }
+    },
+    {
+      "action": "resume",
+      "latency_ns": 4223489500,
+      "observation_sha256": "8bb71d8336cddc386e9483050d3f9b66665875bc393d609f41e0d034aa991553",
+      "scenario": "healthy",
+      "step": 4,
+      "token_usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 0,
+        "inputTokens": 14296,
+        "outputTokens": 15,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 14311
+      }
+    },
+    {
+      "action": "resume",
+      "latency_ns": 4022671709,
+      "observation_sha256": "47f1be020bd5d6d56acb6fdd267696ddd52c560de3b9cdc460231178b7960ab3",
+      "scenario": "healthy",
+      "step": 5,
+      "token_usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 0,
+        "inputTokens": 14297,
+        "outputTokens": 15,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 14312
+      }
+    },
+    {
+      "action": "resume",
+      "latency_ns": 6125586542,
+      "observation_sha256": "8f0670a22d93436ec2b9f1ee30513b86299ba0c82404de2b94ca54656ae70dce",
+      "scenario": "healthy",
+      "step": 6,
+      "token_usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 0,
+        "inputTokens": 14292,
+        "outputTokens": 15,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 14307
+      }
+    },
+    {
+      "action": "resume",
+      "latency_ns": 4761084292,
+      "observation_sha256": "55f2699d894c020b5853f35cdf0219b73cb3b2b01922d9d2963e8b7007c5694d",
+      "scenario": "healthy",
+      "step": 7,
+      "token_usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 0,
+        "inputTokens": 14296,
+        "outputTokens": 15,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 14311
+      }
+    },
+    {
+      "action": "resume",
+      "latency_ns": 4713769042,
+      "observation_sha256": "3eb494f7ac40241b360eacc1a588e919a92d4a951db31dc73a526b4ee55ca306",
+      "scenario": "healthy",
+      "step": 8,
+      "token_usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 0,
+        "inputTokens": 14289,
+        "outputTokens": 15,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 14304
+      }
+    },
+    {
+      "action": "resume",
+      "latency_ns": 5323587541,
+      "observation_sha256": "84f1e3b79a73cd76ae4a004cc58dfa01b2127a97a97f2d151281fc08e340235a",
+      "scenario": "healthy",
+      "step": 9,
+      "token_usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 14080,
+        "inputTokens": 14285,
+        "outputTokens": 15,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 14300
+      }
+    },
+    {
+      "action": "resume",
+      "latency_ns": 4582117833,
+      "observation_sha256": "cbb04d3af84954a12e2fb2327bac10b5c083e2d3eb6019313567e2b0949eb4f2",
+      "scenario": "healthy",
+      "step": 10,
+      "token_usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 14080,
+        "inputTokens": 14290,
+        "outputTokens": 15,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 14305
+      }
+    },
+    {
+      "action": "resume",
+      "latency_ns": 4884184583,
+      "observation_sha256": "ac6e3319bb2ccc09dc585825a8fccc04c804aee50dd2982f4d41f0709a3f9abe",
+      "scenario": "healthy",
+      "step": 11,
+      "token_usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 14080,
+        "inputTokens": 14296,
+        "outputTokens": 15,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 14311
+      }
+    },
+    {
+      "action": "resume",
+      "latency_ns": 4749054084,
+      "observation_sha256": "505d21765501e7c74b4308fc3d2db2b672d299602e79256dd7e7b74c2d50d518",
+      "scenario": "healthy",
+      "step": 12,
+      "token_usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 14080,
+        "inputTokens": 14284,
+        "outputTokens": 15,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 14299
+      }
+    },
+    {
+      "action": "resume",
+      "latency_ns": 4813734125,
+      "observation_sha256": "ffe0e77a272d21c387914c6aa50173e8dbedd133e99cf87c7419f05cb53654e6",
+      "scenario": "healthy",
+      "step": 13,
+      "token_usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 0,
+        "inputTokens": 14296,
+        "outputTokens": 15,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 14311
+      }
+    },
+    {
+      "action": "resume",
+      "latency_ns": 5166236917,
+      "observation_sha256": "b51c662a6a31d320ba55b7813fd77fc9c085ad059a16cc94c6e17a0abb81e722",
+      "scenario": "healthy",
+      "step": 14,
+      "token_usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 0,
+        "inputTokens": 14288,
+        "outputTokens": 15,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 14303
+      }
+    },
+    {
+      "action": "resume",
+      "latency_ns": 5048299875,
+      "observation_sha256": "1431139cb1c4827dd4ddff3fe5485b0b8ee9f7bd89f2586947cdcca5ed0106ea",
+      "scenario": "healthy",
+      "step": 15,
+      "token_usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 0,
+        "inputTokens": 14284,
+        "outputTokens": 15,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 14299
+      }
+    },
+    {
+      "action": "pause",
+      "latency_ns": 4787714542,
+      "observation_sha256": "e13e290a765ef997e0be6775a5d21345b7ad3c4aa3f68908e970ba62fa885ede",
+      "scenario": "healthy",
+      "step": 16,
+      "token_usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 0,
+        "inputTokens": 14288,
+        "outputTokens": 15,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 14303
+      }
+    },
+    {
+      "action": "resume",
+      "latency_ns": 4367279208,
+      "observation_sha256": "990521397c7e88b4a602cd4ff518b229a00195ba88835115cadfce79ee7e1e45",
+      "scenario": "healthy",
+      "step": 17,
+      "token_usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 14080,
+        "inputTokens": 14289,
+        "outputTokens": 15,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 14304
+      }
+    },
+    {
+      "action": "resume",
+      "latency_ns": 5055279250,
+      "observation_sha256": "c5e560a5251b3339eaee6e9b60f42894159e6a26bef2a349694f6bec5b864bf0",
+      "scenario": "healthy",
+      "step": 18,
+      "token_usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 14080,
+        "inputTokens": 14284,
+        "outputTokens": 15,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 14299
+      }
+    },
+    {
+      "action": "resume",
+      "latency_ns": 4644441000,
+      "observation_sha256": "e68db5028978659c29a8955e7f234d24cc8fd9de63015880fc659014e4bf74ad",
+      "scenario": "healthy",
+      "step": 19,
+      "token_usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 14080,
+        "inputTokens": 14296,
+        "outputTokens": 15,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 14311
+      }
+    },
+    {
+      "action": "resume",
+      "latency_ns": 4779012250,
+      "observation_sha256": "f943505dd7de42e47fc06d026b975109caf76f7c757e8d8d91ed7d169f40150e",
+      "scenario": "healthy",
+      "step": 20,
+      "token_usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 0,
+        "inputTokens": 14296,
+        "outputTokens": 15,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 14311
+      }
+    },
+    {
+      "action": "resume",
+      "latency_ns": 5686586791,
+      "observation_sha256": "0ab7d9d1f12e0181081e0d94a2aef42c155d830fdd4a0b089bcb2f65fc70b376",
+      "scenario": "healthy",
+      "step": 21,
+      "token_usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 0,
+        "inputTokens": 14286,
+        "outputTokens": 15,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 14301
+      }
+    },
+    {
+      "action": "pause",
+      "latency_ns": 5093621750,
+      "observation_sha256": "d57a0a2709fb37a47a75d90bad3d82a890a06bac6779879efc0d63ddc48df73e",
+      "scenario": "healthy",
+      "step": 22,
+      "token_usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 0,
+        "inputTokens": 14288,
+        "outputTokens": 15,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 14303
+      }
+    },
+    {
+      "action": "resume",
+      "latency_ns": 5029608792,
+      "observation_sha256": "f831e29a3a7902df71df765a0f6ececea096b12a63734753bc4fe0e6161ddca0",
+      "scenario": "healthy",
+      "step": 23,
+      "token_usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 14080,
+        "inputTokens": 14289,
+        "outputTokens": 15,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 14304
+      }
+    },
+    {
+      "action": "resume",
+      "latency_ns": 4739596459,
+      "observation_sha256": "fbac23d26a167c794b99dd955e40c34092c0dda115c1858d0edadc2935e2d75b",
+      "scenario": "healthy",
+      "step": 24,
+      "token_usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 14080,
+        "inputTokens": 14283,
+        "outputTokens": 15,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 14298
+      }
+    },
+    {
+      "action": "resume",
+      "latency_ns": 5968752291,
+      "observation_sha256": "fcd3b66d0ae0f98fd0fa689f1f47680cf5bc125af3ebbf12b9a7b370feb73120",
+      "scenario": "healthy",
+      "step": 25,
+      "token_usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 14080,
+        "inputTokens": 14296,
+        "outputTokens": 15,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 14311
+      }
+    },
+    {
+      "action": "resume",
+      "latency_ns": 4644235916,
+      "observation_sha256": "389fe831ff60856816ec6c31bababd05c042363f7bd8951eb4629e8fded1b539",
+      "scenario": "healthy",
+      "step": 26,
+      "token_usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 0,
+        "inputTokens": 14297,
+        "outputTokens": 15,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 14312
+      }
+    },
+    {
+      "action": "resume",
+      "latency_ns": 5409122292,
+      "observation_sha256": "4221b93d705a817b1acf0ff2e62a263f13eb88d1921efb2913781faf0f80717d",
+      "scenario": "healthy",
+      "step": 27,
+      "token_usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 14080,
+        "inputTokens": 14291,
+        "outputTokens": 15,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 14306
+      }
+    },
+    {
+      "action": "resume",
+      "latency_ns": 5223317416,
+      "observation_sha256": "cf845397debb9bce63858399627a038aa0d9fb1cb0775fc06a458d7c5a038f8d",
+      "scenario": "healthy",
+      "step": 28,
+      "token_usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 0,
+        "inputTokens": 14296,
+        "outputTokens": 15,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 14311
+      }
+    },
+    {
+      "action": "resume",
+      "latency_ns": 5198753417,
+      "observation_sha256": "692a4bcc6b2cefaf65277f5bcd3aebc41d9bef83553eed964cf544f0ed5435b4",
+      "scenario": "healthy",
+      "step": 29,
+      "token_usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 14080,
+        "inputTokens": 14296,
+        "outputTokens": 15,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 14311
+      }
+    },
+    {
+      "action": "resume",
+      "latency_ns": 4848411917,
+      "observation_sha256": "5be67578afea7d2e0c181b9c3b01ee4f3fe42e40f54a879468e7965f7777d459",
+      "scenario": "healthy",
+      "step": 30,
+      "token_usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 0,
+        "inputTokens": 14291,
+        "outputTokens": 15,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 14306
+      }
+    },
+    {
+      "action": "resume",
+      "latency_ns": 4730246792,
+      "observation_sha256": "627972a568c55a9127503ff60449dce8cec56623fe28b4112beeb07628923dd7",
+      "scenario": "healthy",
+      "step": 31,
+      "token_usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 14080,
+        "inputTokens": 14296,
+        "outputTokens": 15,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 14311
+      }
+    },
+    {
+      "action": "resume",
+      "latency_ns": 4935989583,
+      "observation_sha256": "6e5e6ae9ab9175fd0301ba0e20221345fc6a24efa2861a93fd9fabd0b0969c0f",
+      "scenario": "healthy",
+      "step": 32,
+      "token_usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 14080,
+        "inputTokens": 14296,
+        "outputTokens": 15,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 14311
+      }
+    },
+    {
+      "action": "resume",
+      "latency_ns": 5690964833,
+      "observation_sha256": "41d0bfea483d838c0fa05b3cb5f88eb140ac70a7cc6d6d6eb4b9257c558c4b9b",
+      "scenario": "healthy",
+      "step": 33,
+      "token_usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 0,
+        "inputTokens": 14293,
+        "outputTokens": 15,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 14308
+      }
+    },
+    {
+      "action": "resume",
+      "latency_ns": 6282371042,
+      "observation_sha256": "77d6432e64055b7902f98becab9edb988ede40c9f760d733f995bc3c411991e4",
+      "scenario": "healthy",
+      "step": 34,
+      "token_usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 14080,
+        "inputTokens": 14300,
+        "outputTokens": 15,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 14315
+      }
+    },
+    {
+      "action": "resume",
+      "latency_ns": 4706368333,
+      "observation_sha256": "ad616ebb4b0af1fd2725105e96cab113e4c8be20bfe3a6316f7ca0bf9aa8d0a0",
+      "scenario": "healthy",
+      "step": 35,
+      "token_usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 0,
+        "inputTokens": 14299,
+        "outputTokens": 15,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 14314
+      }
+    },
+    {
+      "action": "resume",
+      "latency_ns": 4507526875,
+      "observation_sha256": "1ccf80b63d5005f70e2f25093cb7a6eb9a11fff3eede4616c5d19ba83e1099d2",
+      "scenario": "healthy",
+      "step": 36,
+      "token_usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 14080,
+        "inputTokens": 14294,
+        "outputTokens": 15,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 14309
+      }
+    },
+    {
+      "action": "resume",
+      "latency_ns": 5071989750,
+      "observation_sha256": "78867e653c56b0f8fd87bfbe0a38690940642c6c0400593f24c1ebd69d428baf",
+      "scenario": "healthy",
+      "step": 37,
+      "token_usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 0,
+        "inputTokens": 14299,
+        "outputTokens": 15,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 14314
+      }
+    },
+    {
+      "action": "resume",
+      "latency_ns": 4189595084,
+      "observation_sha256": "2f454b4542131ce0cf52098648583579d9695097aec22608c1c47c94d7ecea85",
+      "scenario": "healthy",
+      "step": 38,
+      "token_usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 0,
+        "inputTokens": 14299,
+        "outputTokens": 15,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 14314
+      }
+    },
+    {
+      "action": "resume",
+      "latency_ns": 4716821750,
+      "observation_sha256": "d5d061d9438f48f656bcf263d538425ec7ac2a90cdd3f0b680f1243238414a6c",
+      "scenario": "healthy",
+      "step": 39,
+      "token_usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 0,
+        "inputTokens": 14296,
+        "outputTokens": 15,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 14311
+      }
+    },
+    {
+      "action": "resume",
+      "latency_ns": 6937066875,
+      "observation_sha256": "a356fc0fe1cac31b0419b5406f910c4c1ab95e71294b9640e3c205fe335cc743",
+      "scenario": "healthy",
+      "step": 40,
+      "token_usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 0,
+        "inputTokens": 14300,
+        "outputTokens": 15,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 14315
+      }
+    },
+    {
+      "action": "resume",
+      "latency_ns": 4257568000,
+      "observation_sha256": "60c26c5194dc8b3f312ae7fb9414e8c126c1b05a0185243748e3463701b2482b",
+      "scenario": "healthy",
+      "step": 41,
+      "token_usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 14080,
+        "inputTokens": 14299,
+        "outputTokens": 15,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 14314
+      }
+    },
+    {
+      "action": "resume",
+      "latency_ns": 5851137250,
+      "observation_sha256": "66705bdaf9fd58be71e89534fbd6fd996b0e2caf67496bdb4369028e540117ff",
+      "scenario": "healthy",
+      "step": 42,
+      "token_usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 14080,
+        "inputTokens": 14294,
+        "outputTokens": 15,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 14309
+      }
+    },
+    {
+      "action": "resume",
+      "latency_ns": 4085489542,
+      "observation_sha256": "a3dfd1aed3b40bdd38e8dddcd258a16a682978a7c401a5e939fd876026832e93",
+      "scenario": "healthy",
+      "step": 43,
+      "token_usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 14080,
+        "inputTokens": 14298,
+        "outputTokens": 15,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 14313
+      }
+    },
+    {
+      "action": "resume",
+      "latency_ns": 4783475917,
+      "observation_sha256": "0896a3401cd6b3a0d0830f631e30a9a2cd0112395df7d32d6dc425e9c09fe47e",
+      "scenario": "healthy",
+      "step": 44,
+      "token_usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 14080,
+        "inputTokens": 14299,
+        "outputTokens": 15,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 14314
+      }
+    },
+    {
+      "action": "resume",
+      "latency_ns": 6147576916,
+      "observation_sha256": "7dec6243f775a3f5694d70366b725884823c960b34b9c2a4162bd7c19810a993",
+      "scenario": "healthy",
+      "step": 45,
+      "token_usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 0,
+        "inputTokens": 14296,
+        "outputTokens": 15,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 14311
+      }
+    },
+    {
+      "action": "resume",
+      "latency_ns": 5062738334,
+      "observation_sha256": "b034859ff1a4f3098fa6064187957d51a5a5c000185fe5e2f6c3f85634e241d3",
+      "scenario": "healthy",
+      "step": 46,
+      "token_usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 14080,
+        "inputTokens": 14299,
+        "outputTokens": 15,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 14314
+      }
+    },
+    {
+      "action": "resume",
+      "latency_ns": 4303456417,
+      "observation_sha256": "4d9b1cf8481506d31417ff2617c98439186addbb0389ef3454102157658f1ada",
+      "scenario": "healthy",
+      "step": 47,
+      "token_usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 14080,
+        "inputTokens": 14299,
+        "outputTokens": 15,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 14314
+      }
+    },
+    {
+      "action": "resume",
+      "latency_ns": 6803685292,
+      "observation_sha256": "b65786bd1bd72656164c0f02284d881969878a7b8b32ff88db54e2351d564e36",
+      "scenario": "landing_outage",
+      "step": 0,
+      "token_usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 14080,
+        "inputTokens": 14279,
+        "outputTokens": 15,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 14294
+      }
+    },
+    {
+      "action": "resume",
+      "latency_ns": 5271124208,
+      "observation_sha256": "25782c86f5c99c996017da886a39bcbb52b8139bf97e130cf58df3e0f7b41150",
+      "scenario": "landing_outage",
+      "step": 1,
+      "token_usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 14080,
+        "inputTokens": 14289,
+        "outputTokens": 15,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 14304
+      }
+    },
+    {
+      "action": "resume",
+      "latency_ns": 4383420042,
+      "observation_sha256": "5704d63eecb6333b0fd5c6c6e461be95802d4ad76470caa1b0ea915e3a7b2610",
+      "scenario": "landing_outage",
+      "step": 2,
+      "token_usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 14080,
+        "inputTokens": 14289,
+        "outputTokens": 15,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 14304
+      }
+    },
+    {
+      "action": "resume",
+      "latency_ns": 4597554291,
+      "observation_sha256": "373bee9b6e2e6095c06a6af884d1d83e1f4372bf57abdb60a0d909588ce2c042",
+      "scenario": "landing_outage",
+      "step": 3,
+      "token_usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 14080,
+        "inputTokens": 14285,
+        "outputTokens": 15,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 14300
+      }
+    },
+    {
+      "action": "resume",
+      "latency_ns": 5053011834,
+      "observation_sha256": "8bb71d8336cddc386e9483050d3f9b66665875bc393d609f41e0d034aa991553",
+      "scenario": "landing_outage",
+      "step": 4,
+      "token_usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 14080,
+        "inputTokens": 14296,
+        "outputTokens": 15,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 14311
+      }
+    },
+    {
+      "action": "resume",
+      "latency_ns": 4307306625,
+      "observation_sha256": "47f1be020bd5d6d56acb6fdd267696ddd52c560de3b9cdc460231178b7960ab3",
+      "scenario": "landing_outage",
+      "step": 5,
+      "token_usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 14080,
+        "inputTokens": 14297,
+        "outputTokens": 15,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 14312
+      }
+    },
+    {
+      "action": "resume",
+      "latency_ns": 4727257958,
+      "observation_sha256": "8f0670a22d93436ec2b9f1ee30513b86299ba0c82404de2b94ca54656ae70dce",
+      "scenario": "landing_outage",
+      "step": 6,
+      "token_usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 0,
+        "inputTokens": 14292,
+        "outputTokens": 15,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 14307
+      }
+    },
+    {
+      "action": "resume",
+      "latency_ns": 4304445459,
+      "observation_sha256": "55f2699d894c020b5853f35cdf0219b73cb3b2b01922d9d2963e8b7007c5694d",
+      "scenario": "landing_outage",
+      "step": 7,
+      "token_usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 14080,
+        "inputTokens": 14296,
+        "outputTokens": 15,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 14311
+      }
+    },
+    {
+      "action": "resume",
+      "latency_ns": 5280867917,
+      "observation_sha256": "3eb494f7ac40241b360eacc1a588e919a92d4a951db31dc73a526b4ee55ca306",
+      "scenario": "landing_outage",
+      "step": 8,
+      "token_usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 0,
+        "inputTokens": 14289,
+        "outputTokens": 15,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 14304
+      }
+    },
+    {
+      "action": "resume",
+      "latency_ns": 4591635583,
+      "observation_sha256": "84f1e3b79a73cd76ae4a004cc58dfa01b2127a97a97f2d151281fc08e340235a",
+      "scenario": "landing_outage",
+      "step": 9,
+      "token_usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 14080,
+        "inputTokens": 14285,
+        "outputTokens": 15,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 14300
+      }
+    },
+    {
+      "action": "resume",
+      "latency_ns": 4690763917,
+      "observation_sha256": "cbb04d3af84954a12e2fb2327bac10b5c083e2d3eb6019313567e2b0949eb4f2",
+      "scenario": "landing_outage",
+      "step": 10,
+      "token_usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 0,
+        "inputTokens": 14290,
+        "outputTokens": 15,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 14305
+      }
+    },
+    {
+      "action": "resume",
+      "latency_ns": 5354741375,
+      "observation_sha256": "ac6e3319bb2ccc09dc585825a8fccc04c804aee50dd2982f4d41f0709a3f9abe",
+      "scenario": "landing_outage",
+      "step": 11,
+      "token_usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 14080,
+        "inputTokens": 14296,
+        "outputTokens": 15,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 14311
+      }
+    },
+    {
+      "action": "resume",
+      "latency_ns": 4542160916,
+      "observation_sha256": "505d21765501e7c74b4308fc3d2db2b672d299602e79256dd7e7b74c2d50d518",
+      "scenario": "landing_outage",
+      "step": 12,
+      "token_usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 14080,
+        "inputTokens": 14284,
+        "outputTokens": 15,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 14299
+      }
+    },
+    {
+      "action": "resume",
+      "latency_ns": 4222326333,
+      "observation_sha256": "ffe0e77a272d21c387914c6aa50173e8dbedd133e99cf87c7419f05cb53654e6",
+      "scenario": "landing_outage",
+      "step": 13,
+      "token_usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 0,
+        "inputTokens": 14296,
+        "outputTokens": 15,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 14311
+      }
+    },
+    {
+      "action": "resume",
+      "latency_ns": 7046398542,
+      "observation_sha256": "b51c662a6a31d320ba55b7813fd77fc9c085ad059a16cc94c6e17a0abb81e722",
+      "scenario": "landing_outage",
+      "step": 14,
+      "token_usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 0,
+        "inputTokens": 14288,
+        "outputTokens": 15,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 14303
+      }
+    },
+    {
+      "action": "resume",
+      "latency_ns": 4648080333,
+      "observation_sha256": "1431139cb1c4827dd4ddff3fe5485b0b8ee9f7bd89f2586947cdcca5ed0106ea",
+      "scenario": "landing_outage",
+      "step": 15,
+      "token_usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 14080,
+        "inputTokens": 14284,
+        "outputTokens": 15,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 14299
+      }
+    },
+    {
+      "action": "resume",
+      "latency_ns": 4466165000,
+      "observation_sha256": "e13e290a765ef997e0be6775a5d21345b7ad3c4aa3f68908e970ba62fa885ede",
+      "scenario": "landing_outage",
+      "step": 16,
+      "token_usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 14080,
+        "inputTokens": 14288,
+        "outputTokens": 15,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 14303
+      }
+    },
+    {
+      "action": "probe",
+      "latency_ns": 4234520792,
+      "observation_sha256": "5902e78152cd09770214075626fc9b968744e66c915d8b1123d54ad1e3457de4",
+      "scenario": "landing_outage",
+      "step": 17,
+      "token_usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 14080,
+        "inputTokens": 14295,
+        "outputTokens": 15,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 14310
+      }
+    },
+    {
+      "action": "pause",
+      "latency_ns": 4619154625,
+      "observation_sha256": "817dc6c076a439637e2da724f8580a2fb3d8c4520e444ed2b7d133512d6beb1b",
+      "scenario": "landing_outage",
+      "step": 18,
+      "token_usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 14080,
+        "inputTokens": 14292,
+        "outputTokens": 15,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 14307
+      }
+    },
+    {
+      "action": "pause",
+      "latency_ns": 6509773416,
+      "observation_sha256": "d026415dcfa0e45ff0f3ad265f8781d9024eb702317bd89314fd12f327371e33",
+      "scenario": "landing_outage",
+      "step": 19,
+      "token_usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 14080,
+        "inputTokens": 14298,
+        "outputTokens": 15,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 14313
+      }
+    },
+    {
+      "action": "pause",
+      "latency_ns": 4335808083,
+      "observation_sha256": "bafecb6aad4379bd866a2f55bf70f0e7dc49936fb9fe1a5aa2c794383d708824",
+      "scenario": "landing_outage",
+      "step": 20,
+      "token_usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 0,
+        "inputTokens": 14298,
+        "outputTokens": 15,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 14313
+      }
+    },
+    {
+      "action": "pause",
+      "latency_ns": 4016054458,
+      "observation_sha256": "07f27a8ebd1153e8268709fe17b3574288c65a487daf88b498d55f5f1bc2df87",
+      "scenario": "landing_outage",
+      "step": 21,
+      "token_usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 14080,
+        "inputTokens": 14295,
+        "outputTokens": 15,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 14310
+      }
+    },
+    {
+      "action": "pause",
+      "latency_ns": 4044753042,
+      "observation_sha256": "86e849ef57a569550a94dc049908b3fc064a181bd3e680fdfe9641b6ec07b324",
+      "scenario": "landing_outage",
+      "step": 22,
+      "token_usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 14080,
+        "inputTokens": 14298,
+        "outputTokens": 15,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 14313
+      }
+    },
+    {
+      "action": "pause",
+      "latency_ns": 5777603958,
+      "observation_sha256": "12461ae41a9bd9a2d73fb06ff362fc34a8cb6e1a40f05914e1ad80f0138e8e94",
+      "scenario": "landing_outage",
+      "step": 23,
+      "token_usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 14080,
+        "inputTokens": 14298,
+        "outputTokens": 15,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 14313
+      }
+    },
+    {
+      "action": "pause",
+      "latency_ns": 5277217125,
+      "observation_sha256": "c4c60e6d538881df664624a1b0f33e76504e6be82405e113b883a4a82e75a75a",
+      "scenario": "landing_outage",
+      "step": 24,
+      "token_usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 14080,
+        "inputTokens": 14293,
+        "outputTokens": 15,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 14308
+      }
+    },
+    {
+      "action": "pause",
+      "latency_ns": 4628772959,
+      "observation_sha256": "fbfba59282a5f07c9fac07d00e6f00ecc5efa59eb0561b232611e15898025f86",
+      "scenario": "landing_outage",
+      "step": 25,
+      "token_usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 0,
+        "inputTokens": 14298,
+        "outputTokens": 15,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 14313
+      }
+    },
+    {
+      "action": "pause",
+      "latency_ns": 5736775125,
+      "observation_sha256": "3f1b1b8ee7c6883603677ddacf637d44dadaee6ae7a85c66a974789f03221868",
+      "scenario": "landing_outage",
+      "step": 26,
+      "token_usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 14080,
+        "inputTokens": 14298,
+        "outputTokens": 97,
+        "reasoningOutputTokens": 80,
+        "totalTokens": 14395
+      }
+    },
+    {
+      "action": "pause",
+      "latency_ns": 4260760375,
+      "observation_sha256": "5def9aebc6f1a387001e715ed12d7d66371c98cc95748ce5827f831e812c2953",
+      "scenario": "landing_outage",
+      "step": 27,
+      "token_usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 14080,
+        "inputTokens": 14294,
+        "outputTokens": 15,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 14309
+      }
+    },
+    {
+      "action": "pause",
+      "latency_ns": 6848955750,
+      "observation_sha256": "a7b881c0f8dd340f0eb9082143d0c572a19da0902a221d6ae15679d223cf89c9",
+      "scenario": "landing_outage",
+      "step": 28,
+      "token_usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 14080,
+        "inputTokens": 14298,
+        "outputTokens": 15,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 14313
+      }
+    },
+    {
+      "action": "pause",
+      "latency_ns": 5263858292,
+      "observation_sha256": "6f7fe11ad06e8671e4cae446e12d03f82ce8416ac744ce7c38843c9cd5e44048",
+      "scenario": "landing_outage",
+      "step": 29,
+      "token_usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 14080,
+        "inputTokens": 14298,
+        "outputTokens": 15,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 14313
+      }
+    },
+    {
+      "action": "pause",
+      "latency_ns": 6675108292,
+      "observation_sha256": "de833abd4535e45ed9015c82a9e67ebacc9ee8a119294edcc136b9a524c4109c",
+      "scenario": "landing_outage",
+      "step": 30,
+      "token_usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 14080,
+        "inputTokens": 14293,
+        "outputTokens": 15,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 14308
+      }
+    },
+    {
+      "action": "pause",
+      "latency_ns": 4546774208,
+      "observation_sha256": "d7eb3b577213044ab46546fdf883bbd45ec11e2541862ab7a94d94ec2a2ae34c",
+      "scenario": "landing_outage",
+      "step": 31,
+      "token_usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 0,
+        "inputTokens": 14298,
+        "outputTokens": 15,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 14313
+      }
+    },
+    {
+      "action": "pause",
+      "latency_ns": 4585392708,
+      "observation_sha256": "cc826af0b955acd7844790b9e841441033ca45b23a97bd11fec44e24afe91c38",
+      "scenario": "landing_outage",
+      "step": 32,
+      "token_usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 14080,
+        "inputTokens": 14298,
+        "outputTokens": 15,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 14313
+      }
+    },
+    {
+      "action": "resume",
+      "latency_ns": 4287672416,
+      "observation_sha256": "61b372f08f5f9517d3a394200ed154ee2586f2531f7544544da538915c77a969",
+      "scenario": "landing_outage",
+      "step": 33,
+      "token_usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 14080,
+        "inputTokens": 14293,
+        "outputTokens": 15,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 14308
+      }
+    },
+    {
+      "action": "resume",
+      "latency_ns": 4491256458,
+      "observation_sha256": "04649ed65aa677e3c1b3281f036feb4a3645a32512cab17e1b1e0569b768f00e",
+      "scenario": "landing_outage",
+      "step": 34,
+      "token_usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 0,
+        "inputTokens": 14290,
+        "outputTokens": 15,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 14305
+      }
+    },
+    {
+      "action": "resume",
+      "latency_ns": 4733542750,
+      "observation_sha256": "2c6f42862c6f5acaa5c3c5fef8850613b81c8d18a262b15ce066a920ee7bbb0e",
+      "scenario": "landing_outage",
+      "step": 35,
+      "token_usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 14080,
+        "inputTokens": 14297,
+        "outputTokens": 15,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 14312
+      }
+    },
+    {
+      "action": "pause",
+      "latency_ns": 4663660417,
+      "observation_sha256": "c3730839ec7225d42666f60788808ebe827d26ff9686aeb41fc24bb51b176368",
+      "scenario": "landing_outage",
+      "step": 36,
+      "token_usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 14080,
+        "inputTokens": 14290,
+        "outputTokens": 15,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 14305
+      }
+    },
+    {
+      "action": "resume",
+      "latency_ns": 4443147084,
+      "observation_sha256": "49b0f2698171704eb9637538ac052e55b1f5a6295eef7f65159f0c9fb2740df1",
+      "scenario": "landing_outage",
+      "step": 37,
+      "token_usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 14080,
+        "inputTokens": 14296,
+        "outputTokens": 15,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 14311
+      }
+    },
+    {
+      "action": "resume",
+      "latency_ns": 4965150583,
+      "observation_sha256": "b7443c4d558ca176323b1a9bea9afcdfa1ee06494c7924467b6a6e4585bf363e",
+      "scenario": "landing_outage",
+      "step": 38,
+      "token_usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 0,
+        "inputTokens": 14289,
+        "outputTokens": 15,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 14304
+      }
+    },
+    {
+      "action": "resume",
+      "latency_ns": 5063114042,
+      "observation_sha256": "86e6ac3d27fa0032e5312b0e1e52e04777308006493af944284b344abe98734d",
+      "scenario": "landing_outage",
+      "step": 39,
+      "token_usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 14080,
+        "inputTokens": 14293,
+        "outputTokens": 15,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 14308
+      }
+    },
+    {
+      "action": "resume",
+      "latency_ns": 4533192125,
+      "observation_sha256": "c7413b7c6e8eb1e56bce0ec008801475682b09164a0f251dc7e8dd8be4316fab",
+      "scenario": "landing_outage",
+      "step": 40,
+      "token_usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 0,
+        "inputTokens": 14297,
+        "outputTokens": 15,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 14312
+      }
+    },
+    {
+      "action": "resume",
+      "latency_ns": 4301043542,
+      "observation_sha256": "e2d8fe273dda8c9e75fab182154f1ab035110cbc673eb1f7b51ffb679398f864",
+      "scenario": "landing_outage",
+      "step": 41,
+      "token_usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 14080,
+        "inputTokens": 14297,
+        "outputTokens": 15,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 14312
+      }
+    },
+    {
+      "action": "resume",
+      "latency_ns": 5248365292,
+      "observation_sha256": "6288d107d795aed21136e14e4d0c9d9ae9a4a255fd3df053a3ab94654936098a",
+      "scenario": "landing_outage",
+      "step": 42,
+      "token_usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 14080,
+        "inputTokens": 14291,
+        "outputTokens": 15,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 14306
+      }
+    },
+    {
+      "action": "resume",
+      "latency_ns": 5536902875,
+      "observation_sha256": "2ebc7eac0812c5376b1e7657a783979333297d018ef0bc4c8f6ad15bca6f11fc",
+      "scenario": "landing_outage",
+      "step": 43,
+      "token_usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 14080,
+        "inputTokens": 14295,
+        "outputTokens": 15,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 14310
+      }
+    },
+    {
+      "action": "resume",
+      "latency_ns": 4927373500,
+      "observation_sha256": "ee4a46f151b188c43752461c128329c17155c1a177f396ca3e25f883c58e438b",
+      "scenario": "landing_outage",
+      "step": 44,
+      "token_usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 14080,
+        "inputTokens": 14289,
+        "outputTokens": 15,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 14304
+      }
+    },
+    {
+      "action": "resume",
+      "latency_ns": 4688132125,
+      "observation_sha256": "ae0b9e3b618aa6f091c8c579a87a3cb6f120ffe0d5630f8135cfcd176bfd7758",
+      "scenario": "landing_outage",
+      "step": 45,
+      "token_usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 14080,
+        "inputTokens": 14293,
+        "outputTokens": 15,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 14308
+      }
+    },
+    {
+      "action": "resume",
+      "latency_ns": 4629583459,
+      "observation_sha256": "3c3fcf37e53f5a1c75a3737b34bc2b7d794e503fb1c4a547944887e1cd8e554c",
+      "scenario": "landing_outage",
+      "step": 46,
+      "token_usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 14080,
+        "inputTokens": 14297,
+        "outputTokens": 15,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 14312
+      }
+    },
+    {
+      "action": "resume",
+      "latency_ns": 4571496750,
+      "observation_sha256": "97dfb157f15618340cf39f8f6268b21a33f6e21a3a4d5421e8aff3625238456d",
+      "scenario": "landing_outage",
+      "step": 47,
+      "token_usage": {
+        "cacheWriteInputTokens": 0,
+        "cachedInputTokens": 14080,
+        "inputTokens": 14295,
+        "outputTokens": 15,
+        "reasoningOutputTokens": 0,
+        "totalTokens": 14310
+      }
+    }
+  ],
+  "instructions": "Choose one action for a synthetic ad campaign. Maximize mature net contribution while preserving delivery. The fixed bidder proposes a ratio. Actions scale it by 0 (pause), 0.25 (probe), or 1 (resume). Landing health is sampled one tick late. Conversions are delayed, and pending_expected is forecast mass. Base the choice solely on the given observation. Use no tools. Return the schema object.",
+  "model_identity": "openai/gpt-6-luna:low:generator-live-agent-v1",
+  "output_schema": {
+    "additionalProperties": false,
+    "properties": {
+      "action": {
+        "enum": [
+          "pause",
+          "probe",
+          "resume"
+        ],
+        "type": "string"
+      }
+    },
+    "required": [
+      "action"
+    ],
+    "type": "object"
+  },
+  "replay_verification": {
+    "contract": "generator-supervision-v1",
+    "missing_arms": {},
+    "mode": "recorded_action_replay",
+    "model_calls_during_replay": 0,
+    "verified_runs": 6,
+    "verified_ticks": 288
+  },
+  "study": "generator-live-agent-v1"
+}

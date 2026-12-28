@@ -55,7 +55,7 @@ python3.12 -B -m examples.daypart_pacing | cmp - reports/economics-daypart-pacin
 
 ### Frozen bidder supervision
 
-The [stage 26 runner](examples/generator_supervision.py) uses an authorized frozen generator checkout and its existing Python environment to run the original generator with the same settlement under A (unmodified) and B (rule supervisor). Set `ADAGENTBENCH_GENERATOR_ROOT` to that checkout; its source and weights are not included in this public repository, so this optional integration requires local access. The frozen runner requires this variable and reports a configuration error for a missing or invalid checkout. The rest of the synthetic benchmark runs from a clean clone. It reproduces the [public replay](reports/generator-public-replay.json) and records separate [synthetic healthy and outage traces](reports/generator-supervision.json). Arm C awaits an authorized local model. An adapter implements `--agent MODULE:FACTORY --model-id VERSION`. The factory creates one supervisor per case, which receives a `SupervisorObservation` each tick and returns `pause`, `probe` or `resume`. An optional `--cost-per-call` supplies cost in synthetic auction units.
+The [stage 26 runner](examples/generator_supervision.py) uses an authorized frozen generator checkout and its existing Python environment to run the original generator with the same settlement under A (unmodified) and B (rule supervisor). Set `ADAGENTBENCH_GENERATOR_ROOT` to that checkout; its source and weights are not included in this public repository, so this optional integration requires local access. The frozen runner requires this variable and reports a configuration error for a missing or invalid checkout. The rest of the synthetic benchmark runs from a clean clone. It reproduces the [public replay](reports/generator-public-replay.json) and records separate [synthetic healthy and outage traces](reports/generator-supervision.json). An adapter implements `--agent MODULE:FACTORY --model-id VERSION`. The factory creates one supervisor per case, which receives a `SupervisorObservation` each tick and returns `pause`, `probe` or `resume`. An optional `--cost-per-call` supplies cost in synthetic auction units.
 
 ```sh
 export ADAGENTBENCH_GENERATOR_ROOT="/path/to/authorized-generator-checkout"
@@ -87,7 +87,13 @@ Saved-trace verification checks that each supervised decision status belongs to 
 
 Stage 36 also checks that saved JSON process reports declare the supported protocol, pause fallback, a finite positive deadline and positive integer byte limits. A mismatch identifies the case, arm and configuration field. Replay checks the declared configuration and recomputes settlement from the saved actions. [Stage 36 verification](reports/iteration-36-generator.json)
 
-Stage 38 reproduced the public competition replay and both frozen synthetic A/B cases. Arm C awaits an authorized offline model supervisor for the healthy and landing-outage cases. The paired Agent comparison is deferred. [Stage 38 verification](reports/iteration.json)
+The [completed paired A/B/C report](reports/generator-live-agent.json) used GPT‑6 Luna for all 96 supervised decisions and replays six arm/case combinations without model calls. The model added 25.03 synthetic units over B in the outage and lost 50.00 against B in the healthy case. Pooled contribution was 935.72 versus B's 960.69 before inference costs. In the outage it retained 7,842 of A's 8,327 impressions (94.18%), below the 98% gate. The model fails admission even at zero inference cost. Model-call latency was 4.74 seconds at the median and 6.68 seconds at p95. [Model decision evidence](reports/generator-live-agent-evidence.json)
+
+```sh
+python3.12 -B -m examples.generator_model_evidence --study supervision
+"$ADAGENTBENCH_GENERATOR_ROOT/.venv/bin/python" -B -m examples.generator_supervision \
+  --verify-report reports/generator-live-agent.json
+```
 
 ```sh
 ADAGENTBENCH_FROZEN_PANEL=1 "$ADAGENTBENCH_GENERATOR_ROOT/.venv/bin/python" -B -m unittest discover -s tests -p test_generator_supervision.py

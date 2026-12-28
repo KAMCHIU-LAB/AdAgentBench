@@ -2,6 +2,10 @@
 
 [简体中文](演进记录.md) · [Project overview](../README.md)
 
+## Real-model supervision and delivery gate · 2026-12-29
+
+The rule reduced outage spend, leaving open whether model supervision could retain delivery and improve pooled contribution. Recorded 96 actual model actions on the fixed healthy/outage pair and retained the failed admission result with a zero-inference replay and action evidence. [Paired results](../reports/generator-live-agent.json)
+
 ## Agent configuration uplift · 2026-12-29
 
 The frozen bidder had an available pending-feedback setting, with no measured gain attributable to a model choosing it after launch. A paired development/test experiment now gates real model decisions against a rule using the same telemetry, and replays each evaluated action from the saved evidence. [Result](../reports/generator-feedback-agent.json)
@@ -12,7 +16,7 @@ The term “end-to-end Agent bidding” blurred live control, model training and
 
 ## Stage 38 · Model comparison deferred · 2026-12-29
 
-The public competition replay and frozen synthetic controls reproduced, and both synthetic cases still lack an authorized offline model supervisor. The acceptance report retains both controls and defers the Agent comparison until C can run under the frozen contract. [Stage 38 verification](../reports/iteration.json)
+The public competition replay and frozen synthetic controls reproduced, and both synthetic cases still lack an authorized offline model supervisor. The acceptance report retains both controls and defers the Agent comparison until C can run under the frozen contract. [Stage 38 verification](../reports/iteration-38-generator.json)
 
 ## Stage 37 · Model comparison deferred · 2026-12-28
 
