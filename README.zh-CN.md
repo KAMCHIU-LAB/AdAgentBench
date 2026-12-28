@@ -195,6 +195,17 @@ python3.12 -B -m examples.generator_model_evidence --study feedback
   --verify-report reports/iteration-46-generator.json
 ```
 
+### 首次可见健康拍的试投倍率菜单
+
+阶段 47 固定无预留前缀和试投后的逐拍节奏。20 场开发案例中，两档新增倍率均达标 19 场，2 倍成熟净贡献高于 3 倍。在 30 场新公开保留案例中，2 倍试投有 29 场达到逐场 98% 展示底线，共获 214,287 次展示、1,957 次成熟转化，广告费 8,224.03、故障窗消耗 227.77，成熟净贡献 11,345.97，较最强冻结规则少 1,063.31 合成单位。硬超支为零，24 场故障均于恢复后一拍成交。试投菜单各臂在健康和仅报表延迟共六场的轨迹一致。
+
+在上轮欠量案例中，首次可见健康拍有 388 次机会，2 倍试投成交 318 次，把试投后最低价购买上界由 8,145 提到 8,273，超过 8,152 底线。实际规则成交 7,921 次。四档试投按终局成绩逐场择优，仍只覆盖新保留组 29/30 场，在这 29 场比最强固定规则少贡献 541.84 合成单位。整组无可计算的推理盈亏平衡成本。真实 C 缺失，调用为零，推理延时与费用无实测。[阶段 47 配对报告](reports/iteration-47-generator.json)
+
+```sh
+"$ADAGENTBENCH_GENERATOR_ROOT/.venv/bin/python" -B -m examples.generator_recovery_trial_menu \
+  --verify-report reports/iteration-47-generator.json
+```
+
 ## 模拟环境与策略接入
 
 | 情景 | 模拟事件 |

@@ -195,6 +195,17 @@ In the remaining long-outage case, the combined change reached 7,820 impressions
   --verify-report reports/iteration-46-generator.json
 ```
 
+### First-healthy trial bid menu
+
+Stage 47 keeps the no-reserve prefix and freezes post-trial adaptive pacing. On 20 development cases, both new trial sizes passed 19 cases and 2× earned more mature net contribution than 3×. On 30 cases with new public reserved seeds, 2× met the per-case 98% floor 29 times, with 214,287 impressions, 1,957 mature conversions, 8,224.03 in ad spend, 227.77 in outage spend and 11,345.97 in mature net contribution. That was 1,063.31 synthetic units below the strongest frozen rule. Hard overruns were zero, and all 24 outages had a recovery win one tick after recovery. The trial sizes had identical traces in the six healthy and reporting-delay cases.
+
+In the earlier shortfall case, 2× won 318 of 388 first-healthy opportunities and raised the post-trial cheapest-first ceiling from 8,145 to 8,273 against a floor of 8,152. The actual rule reached 7,921. Hindsight routing among four executable trial sizes still covered only 29 of 30 new cases and lost 541.84 synthetic units against the best fixed rule on those same 29 cases. No whole-panel inference break-even cost is available. C is missing, with zero calls and no measured inference latency or cost. [Stage 47 paired report](reports/iteration-47-generator.json)
+
+```sh
+"$ADAGENTBENCH_GENERATOR_ROOT/.venv/bin/python" -B -m examples.generator_recovery_trial_menu \
+  --verify-report reports/iteration-47-generator.json
+```
+
 ## Simulation and policy interface
 
 | Scenario | Simulated event |

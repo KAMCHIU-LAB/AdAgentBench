@@ -2,6 +2,10 @@
 
 [简体中文](演进记录.md) · [Project overview](../README.md)
 
+## Stage 47 · First-healthy trial bid menu · 2026-12-29
+
+Stage 46 left a shortfall even at the post-trial delivery ceiling, so Stage 47 tested larger trials with the same no-reserve prefix and adaptive suffix. A 2× trial removed the earlier ceiling deficit, but the frozen rule passed 29 of 30 new cases and earned 1,063.31 fewer synthetic units than the strongest control. [Paired replay](../reports/iteration-47-generator.json)
+
 ## Stage 46 · Budget reserve and first-healthy trial size · 2026-12-29
 
 Stage 45 exposed a delivery limit after a fixed recovery trial, so Stage 46 separated reserve and trial size while freezing the later pacing rule. On 30 new reserved cases, removing the reserve raised delivery passes from 28 to 29 and cost 265.80 in mature net contribution, while combining it with a larger trial still left one case below the floor even under a cheapest-first bound. [Paired replay](../reports/iteration-46-generator.json)
