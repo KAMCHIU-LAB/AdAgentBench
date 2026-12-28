@@ -249,6 +249,13 @@ Stage 52 varied the bid multiplier over the first 16 ticks, holding the health r
   --verify-report reports/iteration-52-generator.json
 ```
 
+Stage 53 replayed the same 20 public development cases with the stage 52 early multipliers applied to the strongest frozen combined rule. The 0.8× override gained 334.84 in mature net contribution, with 137,471 impressions, 1,233 mature conversions, 5,370.27 in ad spend and 151.85 spent during outages. The 1.25× override lost 502.43, with 141,097 impressions, 1,157 mature conversions, 5,447.54 in ad spend and 108.71 spent during outages. Each met the 98% floor in 18/20 cases, stayed within budget and first won one tick after recovery in all 16 outages. Neither paused or probed in healthy or report-delay cases. Even selecting among the three combined-rule variants after settlement left the same two long, thin-traffic outages below the floor. C is missing, with zero model calls and no measured inference latency or cost. The result is a synthetic development diagnostic. [Stage 53 paired report](reports/iteration-53-generator.json)
+
+```sh
+"$ADAGENTBENCH_GENERATOR_ROOT/.venv/bin/python" -B -m examples.generator_combined_early_pacing \
+  --verify-report reports/iteration-53-generator.json
+```
+
 ## Simulation and policy interface
 
 | Scenario | Simulated event |

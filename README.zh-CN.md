@@ -249,6 +249,13 @@ python3.12 -B -m examples.generator_model_evidence --study feedback
   --verify-report reports/iteration-52-generator.json
 ```
 
+阶段 53 沿用同一组 20 场公开开发案例，将阶段 52 的早期倍率接入净贡献最高的冻结组合规则。0.8 倍规则多贡献 334.84 合成单位，取得 137,471 次展示和 1,233 次成熟转化，广告费 5,370.27，故障窗消耗 151.85。1.25 倍规则少贡献 502.43，取得 141,097 次展示和 1,157 次成熟转化，广告费 5,447.54，故障窗消耗 108.71。两条规则均为 18/20 场达到 98% 展示底线，零硬超支，16 场故障均在恢复后一拍成交，健康和仅报表延迟场次均无暂停或试投。即使结算后在三条组合规则中逐场择优，仍有同样两场长故障、低恢复流量案例欠量。真实 C 缺失，模型调用为零，推理延时与费用无实测。结果限于合成开发诊断。[阶段 53 配对报告](reports/iteration-53-generator.json)
+
+```sh
+"$ADAGENTBENCH_GENERATOR_ROOT/.venv/bin/python" -B -m examples.generator_combined_early_pacing \
+  --verify-report reports/iteration-53-generator.json
+```
+
 ## 模拟环境与策略接入
 
 | 情景 | 模拟事件 |

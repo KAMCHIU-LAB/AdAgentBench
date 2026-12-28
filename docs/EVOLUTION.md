@@ -2,6 +2,10 @@
 
 [简体中文](演进记录.md) · [Project overview](../README.md)
 
+## Stage 53 · Early pacing on the frozen combined rule · 2026-12-29
+
+Stage 52 restored delivery with acceleration and a 3× recovery schedule at a contribution cost, so the same early multipliers were replayed under the strongest frozen combined rule. The 0.8× override gained 334.84 synthetic units, with both variants missing the same two long-outage delivery floors and failing the joint gate. [Paired replay](../reports/iteration-53-generator.json)
+
 ## Stage 52 · Early pacing before recovery · 2026-12-29
 
 The frozen trial and suffix left a long-outage case below the delivery floor, so the replay held the recovery schedule fixed and varied the first 16 bid multipliers. Early acceleration closed the known miss and passed delivery on 20 of 20 new development cases, with mature net contribution 1,662.86 synthetic units below the strongest frozen rule. [Paired replay](../reports/iteration-52-generator.json)
