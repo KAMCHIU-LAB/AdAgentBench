@@ -1,0 +1,13 @@
+{
+  "iteration": 26,
+  "outcome": "experiment",
+  "summary": "Reproduced frozen generator_feedback on 36 public competition cases and ran the original bidder and a rule supervisor on a matched 48-tick healthy and landing-outage panel. The model supervisor arm is missing, so Agent lift remains unmeasured.",
+  "public_report": "reports/generator-public-replay.json",
+  "synthetic_report": "reports/generator-supervision.json",
+  "missing_arms": ["C"],
+  "sources": [
+    "https://arxiv.org/abs/2602.14257v2",
+    "https://arxiv.org/abs/2605.27811v1",
+    "https://github.com/alimama-tech/NeurIPS_Auto_Bidding_AIGB_Track_Baseline#dataset-link"
+  ]
+}

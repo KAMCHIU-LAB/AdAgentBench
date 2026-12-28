@@ -2,6 +2,48 @@
 
 [简体中文](演进记录.md) · [Project overview](../README.md)
 
+## Industry agent bidding · 2026-12-28
+
+The term “end-to-end Agent bidding” blurred live control, model training and a conventional inference pipeline, while the benchmark had no concise account of how its own evidence compared with published systems. Added a bilingual architecture note that separates the planner, tactical controller and per-auction bidder, reports paper results with their evaluation scope, and states the missing model-supervisor comparison explicitly. [Architecture note](agent-bidding.md)
+
+## Stage 30 · Offline replay of supervised bidding · 2026-12-28
+
+Reviewing a saved supervision trace previously required either trusting its aggregates or rerunning the supervisor. The frozen runner now recomputes paired observations, settlements and verdicts from recorded actions without invoking the worker. [Replay verification](../reports/iteration.json)
+
+## Stage 29 · Admission with unknown model cost · 2026-12-28
+
+Unknown pricing could leave a completed comparison pending after it missed the delivery floor or failed to beat the best control at zero cost. The evaluator now records those failures immediately and reserves the pending verdict for otherwise eligible results with unknown pricing. [Gate verification](../reports/iteration-29-generator.json)
+
+## Stage 28 · Rule supervisor diagnostics · 2026-12-28
+
+The process fixture could populate the model arm and its comparison using only rule responses. The runner now records rule-only diagnostics under an explicit identity with their own call metrics, and the model result awaits an authorized run. [Iteration report](../reports/iteration-28-generator.json)
+
+### Offline acceptance follow-up
+
+The external runner saw an intermittent offline CLI failure, and delaying process startup reproduced the failure conditions under the one-second fixture deadline. The offline fixtures now have a five-second deadline and the CLI reports failed checks and cases on stderr. [Iteration report](../reports/iteration-28-generator.json)
+
+## Stage 27 · Local process supervision · 2026-12-28
+
+The frozen comparison needed a bounded entry point for a model worker on the same observations as the rule supervisor. The runner adds a versioned JSON process exchange with per-tick status and a pause fallback, while the model result awaits an authorized run. [Iteration report](../reports/iteration-27-generator.json)
+
+## Stage 26 · Frozen generator supervision · 2026-12-28
+
+The original generator needed a same-auction control before any improvement could be attributed to an Agent. The pilot freezes its weights and settlement across the original and rule-supervised arms, preserving the rule's lower outage spend and lower delivery while the model arm awaits an authorized backend. [Synthetic traces](../reports/generator-supervision.json)
+
+## Stage 26 · Daypart pacing · 2026-12-28
+
+The original guarded bid missed the impression floor under margin pressure, so the independent synthetic panel added a value-informed uniform pacing control and varied only its cumulative spend target. The 40/60 rule improved aggregate net contribution while retaining 97.45% of uniform pacing impressions on the reserved split, keeping it experimental. [Paired report](../reports/economics-daypart-pacing.json)
+
+## Bid economics and delivery audit · 2026-12-28
+
+The incident replay could measure CPA and recovery but had no numeric bids or margin accounting. The paired auction track separates bids, clearing and mature contribution, while the historical delivery importer compares authorized arm outcomes per assigned unit including zero-delivery units.
+
+Stage 25 acceptance reconciled 96 matched cases from auction traces and checked both import modes with the same synthetic fixture. [Auction report](../reports/economics.json) · [Protocol and audit](bidding-delivery.md)
+
+## Delivery-floor experiment · 2026-12-28
+
+Margin-based bidding improved contribution while losing delivery, so a development sweep chose a guarded bid against a 98% impression floor and added a near-matched pooled-spend control. The frozen guard improved aggregate delivery and profit over the original control but missed the impression floor under margin pressure. [Frozen experiment](../reports/economics-volume-guard.json)
+
 ## v0.1
 
 1. **Independent delivery, reporting, and receipts.** Treating all three as one event would prevent the simulation from representing spend during a reporting gap or a charge whose receipt arrives late. The environment now replays seeded opportunities, records spend before publishing observations, and enforces the budget and business-key uniqueness at submission.  
@@ -15,3 +57,133 @@
 python3.12 -B -m unittest discover -s tests
 python3.12 -B -m adagentbench --json --seeds 3
 ```
+
+## Stage 4 · Fault recovery (2026-12-28)
+
+Permanent pauses left all 32 landing-failure episodes with zero recovery-window conversions in the `maturity` replay. The versioned recovery run adds recoverable suspension and one-opportunity probes gated by fresh, mature reports, with the original budget, ledger, and permanent pause shared by both policies.
+
+Verification included 192 result rows, unchanged outage spend in every landing pair, and 22 additional recovery-window conversions. The v0.1 example reproduced byte for byte. [Protocol and metrics](evaluation.md#recovery)
+
+## Stage 5 · Paired stress replay (2026-12-28)
+
+Fixed incident timing and a single budget left the recovery policy's behavior under overlapping events and budget pressure unmeasured. The stress protocol freezes paired synthetic inputs across six scenarios and three budget tiers, and reports independently checked outcomes, explicit failure denominators, and paired uncertainty.
+
+The evaluation replay gained 40 recovery-window conversions for isolated landing failures, and the policies tied under compound faults. [Stress protocol and audit](evaluation.md#paired-stress-replay)
+
+## Stage 6 · Offline process policy (2026-12-28)
+
+The Python callback and JSON handler lacked bounded execution and failure diagnostics for external policies. The versioned subprocess adapter applies a deterministic wait on failure and records decisions, latency, and configuration while sharing the existing stress scorer.
+
+Verification covered six matched cases, live valid-action, invalid-action and timeout checks, and byte-for-byte reproduction of the three previous reports. [Process protocol](evaluation.md#agent-process-v1)
+
+## Stage 7 · Release candidate verification (2026-12-28)
+
+The existing offline reports and Agent checks reproduced locally, and the candidate needed CI and bilingual documentation of coverage, denominators and licensing. The verification workflow runs the regression suite and compares the three reference reports, and the two benchmark cards document how to reproduce and extend the synthetic tasks.
+
+The clean copy passed 40 tests, reproduced all three reference reports byte for byte, and passed all three live Agent checks. GitHub-hosted CI awaits the independent release step. [Benchmark card](benchmark-card.md)
+
+## Stage 8 · Recovery budget reserve experiment (2026-12-28)
+
+Seven development landing-outage cases had too little budget left to buy an opportunity and recorded no recovery-window delivery. A temporary reserve during ordinary delivery improved landing recovery in both splits and introduced false stops in the reserved reporting-gap and compound-fault cases, so the rule stays in the offline experiment.
+
+The reserved landing-failure pairs gained 12 mature recovery-window conversions and spent 338 cents less during the outage. [Paired experiment](../reports/iteration-8.json)
+
+## Stage 9 · Suspension evidence experiment (2026-12-28)
+
+The reserve rule could suspend on two lightly funded zero-conversion cohorts or on old cohorts after a reporting gap. A recency and minimum-spend gate removed the targeted false stops, with higher incident spend and one fewer recovery conversion in a development retry case keeping the rule experimental.
+
+Reserved landing cases retained 57 recovery-window conversions and 5,232 cents of outage spend. [Paired experiment](../reports/iteration-9.json)
+
+## Stage 10 · Pending receipts and the budget reserve (2026-12-28)
+
+The stage 9 rule exhausted a development case's usable budget while a receipt was still pending. Extending the ordinary delivery reserve until receipts cleared improved that case and suppressed recovery delivery in compound cases, keeping the rule experimental.
+
+Development seed 58 gained two recovery-window conversions, while reserved compound seed 47 lost two. [Paired experiment](../reports/iteration-10.json)
+
+## Stage 11 · Receipt retries during delivery waits (2026-12-28)
+
+Delivery waits also skipped pending receipt retries, so stage 10 coupled budget decisions with retry activity. The experimental `receipt-retry-v1` action replays existing keys while delivery waits, using the shared ledger and fixed receipt schedule.
+
+The 192 synthetic pairs recorded 46 more retries, identical delivery scores, and zero duplicate charges or invalid actions. [Paired experiment](../reports/iteration-11.json)
+
+## Stage 12 · Receipt feedback and call effort (2026-12-28)
+
+The fixed receipt clock gave retries no influence over confirmation time. A shared synthetic early-read clock and per-key retry accounting exposed the delivery trade-off between faster confirmation and releasing the budget reserve sooner.
+
+Early confirmations rose from 37 to 51 of 65 keys, while retry units rose from 75 to 101. [Paired experiment](../reports/iteration-12.json)
+
+## Stage 13 · Budget release after receipt confirmation (2026-12-28)
+
+An early receipt released the reserve while the development case still had weak conversion evidence. The experiment retains the reserve for one decision after clearance when the latest mature paid cohort provides no recent positive result.
+
+Development seed 58 saved 94 cents during receipt delay and gained one mature recovery conversion. All 96 reserved pairs had identical scores. [Paired experiment](../reports/iteration-13.json)
+
+## Stage 14 · Staggered receipt readiness (2026-12-28)
+
+A shared read lead cleared every retried key in a cohort on the same tick, limiting coverage of partial confirmation. The new synthetic clock gives each slot its own read lead and replays both rules against the same push schedule.
+
+Confirmations spanned multiple ticks in 13 of 64 eligible cases, and the reserve hold changed scores in one development pair. All 96 reserved pairs had identical scores. [Paired experiment](../reports/iteration-14.json)
+
+## Stage 15 · Receipt clock audit (2026-12-28)
+
+The reserved receipt-delay split lost five mature conversions after readiness became staggered, with the loss concentrated in three cases at the highest budget. Matched replays linked all five to a one-tick reduction in delivery while a receipt was still visibly pending, using only synthetic episodes. [Clock audit](../reports/iteration-15.json)
+
+## Stage 16 · Delivery with one pending receipt (2026-12-28)
+
+One pending receipt could throttle delivery even when visible budget covered full delivery and the reserve. A paired experiment relaxed that throttle, yielding eight more mature conversions and 898 cents more receipt-delay window spend in the reserved split, with recovery-window conversions unchanged. [Paired experiment](../reports/iteration-16.json)
+
+## Stage 17 · Waiting before the first receipt retry (2026-12-28)
+
+Independent retries could run before a newly visible receipt was readable. A one-tick wait saved five synthetic retry units in the public reserved split while delaying five confirmations by one tick across both splits, with identical delivery scores in all 192 pairs. [Paired experiment](../reports/iteration-17.json)
+
+## Stage 18 · Overlapping receipt batches (2026-12-28)
+
+The earlier clock could expose pending keys from only one delivery batch per episode. A second batch with its own push tick created overlap in 17 of 192 matched cases, and the two existing rules had identical receipt results in those 17 cases. [Coverage experiment](../reports/iteration-18.json)
+
+### 2026-12-28 · Stage 19 selective independent receipt retries
+
+The existing independent retry included newly visible keys whenever an older key was pending. Retrying only older keys in those mixed observations saved three synthetic retry units across 192 pairs, with two confirmations delayed by one tick and a one-tick delivery shift in one public reserved case. [Paired experiment](../reports/iteration-19.json)
+
+## Stage 20 · Write rejection before charging (2026-12-28)
+
+Earlier receipt delays always followed a committed write. A versioned synthetic pre-commit rejection affected 31 of 192 matched pairs across three budgets and made the missing charges visible in the audit report while both arms ran the same rule. [Coverage experiment](../reports/iteration-20.json)
+
+## Stage 21 · Explicit write rejection receipts (2026-12-28)
+
+The stage 20 ledger exposed write rejection to auditors, while the policy saw only indirect evidence. A versioned observation exposed rejected keys at the next decision in 31 of 192 matched cases, including 17 with pending keys in the same observation, with identical actions and scores under the existing rule. [Visibility experiment](../reports/iteration-21.json)
+
+## Stage 22 · One-tick resubmission (2026-12-28)
+
+The explicit rejection receipt made a funded write eligible for a bounded resubmission experiment. Swapping one rollback slot for the rejected write added 27 submission calls across 192 pairs, reduced mature conversions in the public reserved receipt-delay cases, and caused one additional development false stop. [Resubmission experiment](../reports/iteration-22.json)
+
+## Stage 23 · Suspension after resubmission (2026-12-28)
+
+The stage 22 resubmission contributed a mature zero-conversion cohort to one development false stop. A one-time budget-limited rollback saved 158 cents at equal conversions in that case, but the false stop recurred one tick later and none of the public reserved cases exercised the rule. [Suspension experiment](../reports/iteration-23.json)
+
+## Stage 24 · Resubmission evidence coverage (2026-12-28)
+
+Stage 23 had one suspension override and left its decision-time evidence coverage uncounted. The paired audit traced 27 charged resubmissions per rule to 24 visibly mature cohorts, two visible zero-conversion pairs and one actual baseline suspension, supporting a decision to defer another suspension rule. [Evidence audit](../reports/iteration-24.json)
+
+## Stage 25 · Resubmission evidence spend gate (2026-12-28)
+
+The public reserved replay had no suspension backed by a resubmitted cohort. Twelve constructed pairs with prescribed conversions exercise the original rules above and below the 201-cent spend gate and show how a 900-cent budget can leave the second funded cohort absent. [Threshold experiment](../reports/iteration-25.json)
+
+## Stage 26 · Resubmission replay with seeded opportunities (2026-12-28)
+
+The threshold fixtures prescribed their conversion outcomes, leaving open how often the two rules diverge with ordinary seeded opportunities. A 384-pair replay isolated one development false stop and its recovery cost, with identical scores on the public reserved split. [Seed replay](../reports/iteration-26.json)
+
+## Stage 27 · Suspension after reporting recovery (2026-12-28)
+
+Compound failures caused suspensions on mature evidence from before reports became current again. The paired experiment allows one budget-limited rollback on that evidence and records the extra recovery spend, conversions and false stops on six synthetic scenarios. [Reporting recovery experiment](../reports/iteration-27.json)
+
+## Stage 28 · Landing outage after reporting recovery (2026-12-28)
+
+The stage 27 rule buys limited delivery after reporting returns, while the landing page can still be unavailable. The controlled replay extends only the landing outage and identifies 1,380 cents of additional outage spend at equal mature conversions on the new public reserved split. [Prolonged-outage experiment](../reports/iteration-28.json)
+
+## Stage 29 · Waiting after reporting recovery (2026-12-28)
+
+Limited delivery during a prolonged landing outage raised outage spend. Waiting at the same decision point saved outage spend at equal mature conversions on the public reserved prolonged-outage cases, with fewer conversions and one more false stop in the corresponding development cases. [Waiting experiment](../reports/iteration-29.json)
+
+## 2026-12-28 · Separating generator settings from Agent control
+
+The local bidder exposes feedback and candidate-selection settings, while the current supervisor can only pause, probe or resume a frozen ratio. We documented that boundary and the paired held-out search needed to identify campaign-level settings, and made the optional checkout path configurable so the public source does not name its private upstream.

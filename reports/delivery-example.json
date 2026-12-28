@@ -1,0 +1,96 @@
+{
+  "arms": {
+    "control": {
+      "assigned_units": 3,
+      "contribution_before_ads_cents": 830,
+      "contribution_roi": 1.273973,
+      "conversions": 2,
+      "cpa_cents": 182.5,
+      "delivery_rate_per_assigned_unit": 0.666667,
+      "direct_cost_cents": 720,
+      "impressions": 5,
+      "net_contribution_cents": 465,
+      "net_revenue_cents": 1550,
+      "refund_cents": 0,
+      "revenue_cents": 1550,
+      "roas": 4.246575,
+      "spend_cents": 365,
+      "units_with_delivery": 2
+    },
+    "treatment": {
+      "assigned_units": 3,
+      "contribution_before_ads_cents": 660,
+      "contribution_roi": -0.223529,
+      "conversions": 3,
+      "cpa_cents": 283.333333,
+      "delivery_rate_per_assigned_unit": 0.666667,
+      "direct_cost_cents": 1340,
+      "impressions": 8,
+      "net_contribution_cents": -190,
+      "net_revenue_cents": 2000,
+      "refund_cents": 900,
+      "revenue_cents": 2900,
+      "roas": 2.352941,
+      "spend_cents": 850,
+      "units_with_delivery": 2
+    }
+  },
+  "as_of": "2026-12-20",
+  "causal_effect_verified": false,
+  "currency": "CNY",
+  "interval_assumption": "independent assignment units; normal approximation",
+  "maturity_days": 30,
+  "schema": "adagentbench.delivery.v1",
+  "source": "synthetic",
+  "treatment_minus_control_per_assigned_unit": {
+    "conversions": {
+      "difference": 0.333333,
+      "normal_95pct_interval": [
+        -0.973333,
+        1.64
+      ]
+    },
+    "direct_cost_cents": {
+      "difference": 206.666667,
+      "normal_95pct_interval": [
+        -330.498899,
+        743.832232
+      ]
+    },
+    "impressions": {
+      "difference": 1.0,
+      "normal_95pct_interval": [
+        -2.331359,
+        4.331359
+      ]
+    },
+    "net_contribution_cents": {
+      "difference": -218.333333,
+      "normal_95pct_interval": [
+        -642.962306,
+        206.295639
+      ]
+    },
+    "refund_cents": {
+      "difference": 300.0,
+      "normal_95pct_interval": [
+        -288.0,
+        888.0
+      ]
+    },
+    "revenue_cents": {
+      "difference": 450.0,
+      "normal_95pct_interval": [
+        -703.554314,
+        1603.554314
+      ]
+    },
+    "spend_cents": {
+      "difference": 161.666667,
+      "normal_95pct_interval": [
+        -155.065263,
+        478.398597
+      ]
+    }
+  }
+}

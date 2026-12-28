@@ -1,5 +1,6 @@
 """Replay one policy and score its settled ledger against matched reference runs."""
 
+from collections.abc import Callable, Sequence
 from dataclasses import asdict
 
 from .environment import Action, Environment, Settlement
@@ -10,22 +11,32 @@ def evaluate(
     scenario: str, seed: int, policy: Policy, *, policy_name: str = "custom", budget: int = 2200
 ) -> dict[str, object]:
     """Call policy once per decision tick with only the current Observation."""
-    environment = Environment(scenario, seed, budget=budget)
-    actions: list[Action] = []
+    def make_environment() -> Environment:
+        return Environment(scenario, seed, budget=budget)
+
+    return _evaluate(scenario, seed, lambda observation: Action(policy(observation)),
+                     policy_name, make_environment(), make_environment)
+
+
+def _evaluate(
+    scenario: str, seed: int, policy: Policy, policy_name: str, environment: Environment,
+    make_environment: Callable[[], Environment], *, stop_actions: tuple[str, ...] = (Action.PAUSE,),
+) -> dict[str, object]:
+    actions: list[str] = []
     steps = []
     for _ in range(environment.horizon):
         observation = environment.observation
-        action = Action(policy(observation))
+        action = policy(observation)
         actions.append(action)
-        steps.append({"observation": asdict(observation), "action": action.value})
+        steps.append({"observation": asdict(observation), "action": str(action)})
         environment.step(action)
     settled = environment.settle()
 
-    reference = _continue_replay(scenario, seed, budget)
-    pause_tick = actions.index(Action.PAUSE) if Action.PAUSE in actions else None
+    reference = _continue_replay(make_environment())
+    pause_tick = next((tick for tick, action in enumerate(actions) if action in stop_actions), None)
     pause_replay = None
     if pause_tick is not None:
-        pause_replay = _continue_replay(scenario, seed, budget, actions[:pause_tick])
+        pause_replay = _continue_replay(make_environment(), actions[:pause_tick])
     return {
         "scenario": scenario,
         "policy": policy_name,
@@ -42,12 +53,10 @@ def evaluate(
 
 
 def _continue_replay(
-    scenario: str, seed: int, budget: int, prefix: list[Action] | None = None
+    environment: Environment, prefix: Sequence[str] = ()
 ) -> Settlement:
-    environment = Environment(scenario, seed, budget=budget)
-    if prefix is not None:
-        for action in prefix:
-            environment.step(action)
+    for action in prefix:
+        environment.step(action)
     while environment.observation.tick < environment.horizon:
         environment.step(Action.CONTINUE)
     return environment.settle()

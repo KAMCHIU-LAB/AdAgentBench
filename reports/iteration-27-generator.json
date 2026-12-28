@@ -1,0 +1,15 @@
+{
+  "iteration": 27,
+  "outcome": "changed",
+  "summary": "Added a bounded local JSON supervisor to the frozen generator comparison. A test-only rule stub verifies both matched scenarios. Arm C remains missing because no authorized model ran.",
+  "supervisor_protocol": "generator-supervisor-process-v1",
+  "public_report": "reports/generator-public-replay.json",
+  "synthetic_report": "reports/generator-supervision.json",
+  "missing_arms": [
+    "C"
+  ],
+  "sources": [
+    "https://arxiv.org/abs/2602.14257v2",
+    "https://github.com/sierra-research/hyper-tau-bench/blob/main/README.md"
+  ]
+}

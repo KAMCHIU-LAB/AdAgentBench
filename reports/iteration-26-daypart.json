@@ -1,0 +1,15 @@
+{
+  "iteration": 26,
+  "outcome": "experiment",
+  "summary": "A frozen 40/60 pacing curve raised mature net contribution by 14,474 cents but retained only 6,853 of 7,032 impressions on 144 public reserved synthetic pairs versus uniform pacing, below the 98% delivery floor.",
+  "source_type": "synthetic",
+  "report": "reports/economics-daypart-pacing.json",
+  "reproduce": "python3.12 -B -m examples.daypart_pacing | cmp - reports/economics-daypart-pacing.json",
+  "sources": [
+    "https://arxiv.org/abs/2605.27811v1",
+    "https://arxiv.org/abs/2602.08261v1",
+    "https://papers.nips.cc/paper_files/paper/2024/file/ab9b7c23edfea0011507f7e1eae82cd2-Paper-Datasets_and_Benchmarks_Track.pdf#page=15",
+    "https://github.com/alimama-tech/NeurIPS_Auto_Bidding_AIGB_Track_Baseline#dataset-link",
+    "https://github.com/alimama-tech/NeurIPS_Auto_Bidding_General_Track_Baseline/blob/ba82ba963fc0176825b3b2922dfcebb12244e6f4/README.md"
+  ]
+}

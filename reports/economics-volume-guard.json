@@ -1,0 +1,346 @@
+{
+  "admitted": false,
+  "dev": {
+    "3600": {
+      "delivery_floor_pass_vs_fixed_115": true,
+      "fixed_115": {
+        "conversions": 294,
+        "impressions": 1031,
+        "net_contribution_cents": 8777,
+        "spend_cents": 74203
+      },
+      "fixed_133": {
+        "conversions": 345,
+        "impressions": 1270,
+        "net_contribution_cents": 6431,
+        "spend_cents": 105112
+      },
+      "volume_guard": {
+        "conversions": 386,
+        "impressions": 1190,
+        "net_contribution_cents": 43889,
+        "spend_cents": 103869
+      }
+    },
+    "5400": {
+      "delivery_floor_pass_vs_fixed_115": true,
+      "fixed_115": {
+        "conversions": 394,
+        "impressions": 1129,
+        "net_contribution_cents": 74580,
+        "spend_cents": 80693
+      },
+      "fixed_133": {
+        "conversions": 469,
+        "impressions": 1355,
+        "net_contribution_cents": 73751,
+        "spend_cents": 108905
+      },
+      "volume_guard": {
+        "conversions": 468,
+        "impressions": 1284,
+        "net_contribution_cents": 93505,
+        "spend_cents": 106589
+      }
+    },
+    "7200": {
+      "delivery_floor_pass_vs_fixed_115": true,
+      "fixed_115": {
+        "conversions": 403,
+        "impressions": 1200,
+        "net_contribution_cents": 54203,
+        "spend_cents": 83803
+      },
+      "fixed_133": {
+        "conversions": 483,
+        "impressions": 1436,
+        "net_contribution_cents": 59069,
+        "spend_cents": 113053
+      },
+      "volume_guard": {
+        "conversions": 481,
+        "impressions": 1402,
+        "net_contribution_cents": 76920,
+        "spend_cents": 116907
+      }
+    },
+    "all": {
+      "delivery_floor_pass_vs_fixed_115": true,
+      "fixed_115": {
+        "conversions": 1091,
+        "impressions": 3360,
+        "net_contribution_cents": 137560,
+        "spend_cents": 238699
+      },
+      "fixed_133": {
+        "conversions": 1297,
+        "impressions": 4061,
+        "net_contribution_cents": 139251,
+        "spend_cents": 327070
+      },
+      "volume_guard": {
+        "conversions": 1335,
+        "impressions": 3876,
+        "net_contribution_cents": 214314,
+        "spend_cents": 327365
+      }
+    },
+    "healthy": {
+      "delivery_floor_pass_vs_fixed_115": true,
+      "fixed_115": {
+        "conversions": 304,
+        "impressions": 886,
+        "net_contribution_cents": 55890,
+        "spend_cents": 61800
+      },
+      "fixed_133": {
+        "conversions": 359,
+        "impressions": 1054,
+        "net_contribution_cents": 62515,
+        "spend_cents": 83096
+      },
+      "volume_guard": {
+        "conversions": 388,
+        "impressions": 1057,
+        "net_contribution_cents": 80001,
+        "spend_cents": 90195
+      }
+    },
+    "landing_outage": {
+      "delivery_floor_pass_vs_fixed_115": true,
+      "fixed_115": {
+        "conversions": 234,
+        "impressions": 886,
+        "net_contribution_cents": 26544,
+        "spend_cents": 61800
+      },
+      "fixed_133": {
+        "conversions": 277,
+        "impressions": 1054,
+        "net_contribution_cents": 27827,
+        "spend_cents": 83096
+      },
+      "volume_guard": {
+        "conversions": 301,
+        "impressions": 1057,
+        "net_contribution_cents": 39370,
+        "spend_cents": 90195
+      }
+    },
+    "late_reporting": {
+      "delivery_floor_pass_vs_fixed_115": true,
+      "fixed_115": {
+        "conversions": 304,
+        "impressions": 886,
+        "net_contribution_cents": 55890,
+        "spend_cents": 61800
+      },
+      "fixed_133": {
+        "conversions": 359,
+        "impressions": 1054,
+        "net_contribution_cents": 62515,
+        "spend_cents": 83096
+      },
+      "volume_guard": {
+        "conversions": 388,
+        "impressions": 1057,
+        "net_contribution_cents": 80001,
+        "spend_cents": 90195
+      }
+    },
+    "margin_pressure": {
+      "delivery_floor_pass_vs_fixed_115": true,
+      "fixed_115": {
+        "conversions": 249,
+        "impressions": 702,
+        "net_contribution_cents": -764,
+        "spend_cents": 53299
+      },
+      "fixed_133": {
+        "conversions": 302,
+        "impressions": 899,
+        "net_contribution_cents": -13606,
+        "spend_cents": 77782
+      },
+      "volume_guard": {
+        "conversions": 258,
+        "impressions": 705,
+        "net_contribution_cents": 14942,
+        "spend_cents": 56780
+      }
+    }
+  },
+  "eval": {
+    "3600": {
+      "delivery_floor_pass_vs_fixed_115": true,
+      "fixed_115": {
+        "conversions": 404,
+        "impressions": 1188,
+        "net_contribution_cents": 71121,
+        "spend_cents": 86801
+      },
+      "fixed_133": {
+        "conversions": 443,
+        "impressions": 1372,
+        "net_contribution_cents": 57829,
+        "spend_cents": 111705
+      },
+      "volume_guard": {
+        "conversions": 442,
+        "impressions": 1264,
+        "net_contribution_cents": 88378,
+        "spend_cents": 103149
+      }
+    },
+    "5400": {
+      "delivery_floor_pass_vs_fixed_115": true,
+      "fixed_115": {
+        "conversions": 400,
+        "impressions": 1208,
+        "net_contribution_cents": 73509,
+        "spend_cents": 85481
+      },
+      "fixed_133": {
+        "conversions": 469,
+        "impressions": 1450,
+        "net_contribution_cents": 70098,
+        "spend_cents": 115715
+      },
+      "volume_guard": {
+        "conversions": 471,
+        "impressions": 1375,
+        "net_contribution_cents": 89272,
+        "spend_cents": 113735
+      }
+    },
+    "7200": {
+      "delivery_floor_pass_vs_fixed_115": true,
+      "fixed_115": {
+        "conversions": 379,
+        "impressions": 1099,
+        "net_contribution_cents": 69191,
+        "spend_cents": 79879
+      },
+      "fixed_133": {
+        "conversions": 452,
+        "impressions": 1307,
+        "net_contribution_cents": 72522,
+        "spend_cents": 105731
+      },
+      "volume_guard": {
+        "conversions": 484,
+        "impressions": 1324,
+        "net_contribution_cents": 102346,
+        "spend_cents": 115838
+      }
+    },
+    "all": {
+      "delivery_floor_pass_vs_fixed_115": true,
+      "fixed_115": {
+        "conversions": 1183,
+        "impressions": 3495,
+        "net_contribution_cents": 213821,
+        "spend_cents": 252161
+      },
+      "fixed_133": {
+        "conversions": 1364,
+        "impressions": 4129,
+        "net_contribution_cents": 200449,
+        "spend_cents": 333151
+      },
+      "volume_guard": {
+        "conversions": 1397,
+        "impressions": 3963,
+        "net_contribution_cents": 279996,
+        "spend_cents": 332722
+      }
+    },
+    "healthy": {
+      "delivery_floor_pass_vs_fixed_115": true,
+      "fixed_115": {
+        "conversions": 332,
+        "impressions": 918,
+        "net_contribution_cents": 79538,
+        "spend_cents": 64962
+      },
+      "fixed_133": {
+        "conversions": 376,
+        "impressions": 1071,
+        "net_contribution_cents": 80249,
+        "spend_cents": 84634
+      },
+      "volume_guard": {
+        "conversions": 410,
+        "impressions": 1081,
+        "net_contribution_cents": 101100,
+        "spend_cents": 91754
+      }
+    },
+    "landing_outage": {
+      "delivery_floor_pass_vs_fixed_115": true,
+      "fixed_115": {
+        "conversions": 250,
+        "impressions": 918,
+        "net_contribution_cents": 41644,
+        "spend_cents": 64962
+      },
+      "fixed_133": {
+        "conversions": 281,
+        "impressions": 1071,
+        "net_contribution_cents": 36316,
+        "spend_cents": 84634
+      },
+      "volume_guard": {
+        "conversions": 312,
+        "impressions": 1081,
+        "net_contribution_cents": 52663,
+        "spend_cents": 91754
+      }
+    },
+    "late_reporting": {
+      "delivery_floor_pass_vs_fixed_115": true,
+      "fixed_115": {
+        "conversions": 332,
+        "impressions": 918,
+        "net_contribution_cents": 79538,
+        "spend_cents": 64962
+      },
+      "fixed_133": {
+        "conversions": 376,
+        "impressions": 1071,
+        "net_contribution_cents": 80249,
+        "spend_cents": 84634
+      },
+      "volume_guard": {
+        "conversions": 410,
+        "impressions": 1081,
+        "net_contribution_cents": 101100,
+        "spend_cents": 91754
+      }
+    },
+    "margin_pressure": {
+      "delivery_floor_pass_vs_fixed_115": false,
+      "fixed_115": {
+        "conversions": 269,
+        "impressions": 741,
+        "net_contribution_cents": 13101,
+        "spend_cents": 57275
+      },
+      "fixed_133": {
+        "conversions": 331,
+        "impressions": 916,
+        "net_contribution_cents": 3635,
+        "spend_cents": 79249
+      },
+      "volume_guard": {
+        "conversions": 265,
+        "impressions": 720,
+        "net_contribution_cents": 25133,
+        "spend_cents": 57460
+      }
+    }
+  },
+  "minimum_delivery_ratio_vs_fixed_115": 0.98,
+  "schema": "adagentbench.volume-guard-experiment.v1",
+  "source": "synthetic"
+}

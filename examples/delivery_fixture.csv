@@ -1,0 +1,7 @@
+unit_id,arm,assigned_date,impressions,conversions,spend_cents,revenue_cents,refund_cents,direct_cost_cents
+control-01,control,2026-11-01,3,1,220,900,0,420
+control-02,control,2026-11-01,0,0,0,0,0,0
+control-03,control,2026-11-02,2,1,145,650,0,300
+treatment-01,treatment,2026-11-01,5,2,500,1800,900,840
+treatment-02,treatment,2026-11-01,0,0,0,0,0,0
+treatment-03,treatment,2026-11-02,3,1,350,1100,0,500

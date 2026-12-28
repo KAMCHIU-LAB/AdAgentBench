@@ -1,0 +1,22 @@
+{
+  "iteration": 28,
+  "outcome": "changed",
+  "summary": "Isolated rule-stub diagnostics from the frozen generator comparison and stabilized offline acceptance under delayed process startup. Arm C remains missing because no authorized model ran.",
+  "supervisor_protocol": "generator-supervisor-process-v1",
+  "diagnostic_arm": "rule_stub",
+  "offline_acceptance": {
+    "fixture_timeout_seconds": 5.0,
+    "timeout_probe_seconds": 0.2,
+    "failure_summary_stream": "stderr"
+  },
+  "public_report": "reports/generator-public-replay.json",
+  "synthetic_report": "reports/generator-supervision.json",
+  "missing_arms": [
+    "C"
+  ],
+  "sources": [
+    "https://arxiv.org/abs/2609.04611v1",
+    "https://arxiv.org/abs/2602.14257v2",
+    "https://docs.python.org/3.12/library/subprocess.html#timeout-behavior"
+  ]
+}

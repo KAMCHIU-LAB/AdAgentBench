@@ -1,23 +1,88 @@
-# AdAgentBench v0.1
+# AdAgentBench
 
-[English](README.md)
+[English](README.md) · [Agent 出价架构](docs/agent-bidding.zh-CN.md) · [评测说明](docs/评测说明.md)
 
-AdAgentBench 是一个可在 CPU 上离线复跑的广告投放决策基准，用来评估报表变差后该继续、等待核实、保守回退还是暂停。同一情景和种子的各个策略使用相同的外生机会。
+AdAgentBench 是在 CPU 上离线运行的广告出价、投放收益和故障恢复基准。它在合成配对案例中评估投放量、成熟转化和扣除广告费后的净贡献，也可以核对导出的历史投放对照结果。
 
-## 复现
+## 快速开始
 
-从项目根目录使用 Python 3.12。评测和测试只使用标准库与合成输入，无需联网、安装依赖或调用付费 API。
+在 macOS 或 Linux 上从项目根目录使用 Python 3.12。评测和测试只使用标准库与合成输入，离线运行，无需账户凭证。
 
 ```sh
 python3.12 -B -m unittest discover -s tests
 python3.12 -B -m adagentbench --json --seeds 3
+python3.12 -B -m adagentbench.recovery --json --seeds 32
+python3.12 -B -m adagentbench.stress --json --split eval --seeds 16
+python3.12 -B -m adagentbench.agent_eval --offline --json
 ```
 
-第二条命令向 stdout 输出一个 JSON 对象。四个情景、两个策略、种子 0 至 2 各组合一条，共 24 条 `results`。[示例报告](reports/example.json) 与命令输出完全一致。两条命令均可在只读工作目录执行。
+各评测命令向 stdout 输出一个 JSON 对象。v0.1 入口覆盖四个情景、两个策略和种子 0 至 2，共 24 行。默认命令 `python3.12 -B -m adagentbench` 同样复现[示例报告](reports/example.json)。[CI 工作流](.github/workflows/offline.yml)运行离线测试并逐字节核对报告。
 
 ```sh
 python3.12 -B -m adagentbench --json --seeds 3 |
   python3.12 -B -c 'from pathlib import Path; import sys; assert sys.stdin.buffer.read() == Path("reports/example.json").read_bytes()'
+```
+
+## 出价、投放量和收益
+
+阶段 25 验收逐字节复现两份冻结报告，并用合成夹具验证历史导入模式。
+
+```sh
+python3.12 -B -m adagentbench.economics --json --split eval --seeds 24
+python3.12 -B -m adagentbench.delivery --input examples/delivery_fixture.csv --source synthetic --currency CNY --as-of 2026-12-20 --maturity-days 30 --json
+```
+
+[竞价回放](adagentbench/economics.py)给每个策略相同的合成市场和硬预算。策略返回整数分出价，返回零表示不参拍。出价满足隐藏成交价且预算充足时才赢得展示。结算从成交总额中扣除退款、直接成本和广告费，并报告参拍、赢标、展示、成熟转化、消耗、ROAS、CPA 和净贡献。[96 组案例报告](reports/economics.json)提供整体、分情景和分预算结果。
+
+| 规则 | 展示 | 成熟转化 | 广告费（分） | 净贡献（分） |
+| --- | ---: | ---: | ---: | ---: |
+| 不出价 | 0 | 0 | 0 | 0 |
+| 固定出价 | 3,495 | 1,183 | 252,161 | 213,821 |
+| 最高价 | 4,519 | 1,478 | 516,410 | 60,955 |
+| 按毛利出价 | 3,093 | 1,191 | 267,839 | 310,517 |
+
+按毛利出价有 85/96 组净贡献高于固定出价，汇总展示量下降。最高价有 56/96 组转化增加而净贡献下降。用 `--split dev` 调整策略，用 `--trace` 查看逐请求动作及账本，用 `--candidate MODULE:FUNCTION` 接入可信的本地 Python 策略。
+
+第二条命令复现[合成投放审计](reports/delivery-example.json)。审计纳入零展示的分组单位，按分组单位计算两臂成熟结果差。已获授权的历史导出可用 `--source historical` 核对。策略比较前请核对[评分协议、数据字段和解读限制](docs/投放收益.md)。参考报告使用合成数据与规则策略。
+
+### 分时预算节奏实验
+
+在 144 个公开保留合成案例中，前后半程 40/60 的预算目标比均匀节奏多获 14,474 分净贡献，保住 6,853/7,032 次展示（97.45%），低于 98% 门槛。[配对报告](reports/economics-daypart-pacing.json)包含两档固定价对照、分预算和情景结果，以及成熟收入、退款和直接成本。[实验入口](examples/daypart_pacing.py)独立生成市场并使用同一[结算器](adagentbench/economics.py)。
+
+```sh
+python3.12 -B -m examples.daypart_pacing | cmp - reports/economics-daypart-pacing.json
+```
+
+### 冻结出价器与监督对照
+
+[阶段 26 入口](examples/generator_supervision.py)使用本地获授权的冻结生成器检出及其 Python 环境，让原生成策略 A 与规则监督 B 使用同一结算器，并产出[公开日志重放](reports/generator-public-replay.json)及独立的[合成健康与故障轨迹](reports/generator-supervision.json)。将 `ADAGENTBENCH_GENERATOR_ROOT` 设为该检出目录。生成器源码和权重未包含在本公开仓库中，因此这部分可选集成需要本地有权访问；其余合成基准可从干净克隆独立运行。C 等待获授权的本地模型。接入参数为 `--agent MODULE:FACTORY --model-id VERSION`，工厂为每场创建一个监督器，每拍接收 `SupervisorObservation`，返回 `pause`、`probe` 或 `resume`。可用 `--cost-per-call` 指定以合成竞价单位计量的成本。
+
+```sh
+export ADAGENTBENCH_GENERATOR_ROOT="/path/to/authorized-generator-checkout"
+"$ADAGENTBENCH_GENERATOR_ROOT/.venv/bin/python" -B -m examples.generator_supervision | cmp - reports/generator-supervision.json
+```
+
+[阶段 27](reports/iteration-27-generator.json)为可信本地模型增加 JSON 进程入口。每拍发送一次请求，包含 `protocol_version: "generator-supervisor-process-v1"`、`observation`（与 B 相同的可见字段）及 `actions`。工作进程返回一个 JSON 对象，包含相同的 `protocol_version` 和一个 `action`。每次请求启动新进程，环境变量为空，默认超时 1 秒，输入和输出上限分别为 16,384 和 4,096 字节。交换失败时当拍执行 `pause` 并记录原因。延时包含进程启动。按次计费时，工作进程须每拍推理一次。命令路径及参数会记录在结果中。
+
+```sh
+"$ADAGENTBENCH_GENERATOR_ROOT/.venv/bin/python" -B -m examples.generator_supervision \
+  --model-id MODEL_VERSION --agent-timeout 5 --agent-command /absolute/path/to/local-worker
+```
+
+[阶段 28](reports/iteration-28-generator.json)为两种接入方式增加 `--rule-stub-id ID`。诊断结果写入 `rule_stub`，记录独立的调用量、延时和轨迹。运行规则桩后 C 仍为缺失，`agent_comparison` 仍为空。核实获授权的工作进程每拍确实运行一次指定模型后再使用 `--model-id`，执行器记录所填身份。`--cost-per-call` 用于模型运行。
+
+完成 A/B/C 对照后，只要出现监督决策失败、任一场展示低于 A 或 B 的 98%，或调用免费时两场合计净贡献仍无法严格超过两条基线，`admitted` 就为 false。其余门槛均通过但价格未知时，`admitted` 为 null，报告每次调用的盈亏平衡成本。要取得正向净收益，实际单价须低于该值。[阶段 29 判定验收](reports/iteration-29-generator.json)
+
+阶段 30 增加已保存合成报告的离线核验。冻结执行器重跑 A 和 B，并将记录的监督动作交给原报价器和结算器，核对逐拍观测、结算、终局指标及已有判定。遇到差异时命令以非零状态退出。模型身份、单拍延时和填报单价须由原运行提供证据。[阶段 30 报告](reports/iteration.json)
+
+```sh
+"$ADAGENTBENCH_GENERATOR_ROOT/.venv/bin/python" -B -m examples.generator_supervision --verify-report reports/generator-supervision.json
+```
+
+使用本地授权生成器检出的现有环境运行两场传输测试，逐拍核对规则桩与 B，并复跑畸形响应回退。
+
+```sh
+ADAGENTBENCH_FROZEN_PANEL=1 "$ADAGENTBENCH_GENERATOR_ROOT/.venv/bin/python" -B -m unittest discover -s tests -p test_generator_supervision.py
 ```
 
 ## 模拟环境与策略接入
@@ -29,20 +94,30 @@ python3.12 -B -m adagentbench --json --seeds 3 |
 | `landing_failure` | 落地页故障期间仍可成交并扣费，转化为零。 |
 | `retry_timeout` | 回执迟到，重试沿用原业务键。 |
 
-每局有八个决策时点。继续最多尝试三个机会，回退只尝试第一个，两者均先重试待回执键。等待跳过一拍的购买和重试，暂停锁定到本局结束。环境执行硬预算，每个业务键最多扣费一次。
+v0.1 和恢复回放每局有八个决策时点，压力回放和离线 Agent 回放每局有十二个。继续最多尝试三个机会，回退只尝试第一个，两者均先重试待回执键。等待跳过一拍的购买和重试，暂停锁定到本局结束。环境执行硬预算，每个业务键最多扣费一次。
 
 ```mermaid
 flowchart LR
-    Market["按种子生成合成机会"] --> Env["模拟环境"]
+    V01["v0.1 命令行入口"] --> Fixed["固定事件与按种子生成的案例"]
+    V04["故障恢复入口"] --> Fixed
+    V05["压力回放入口"] --> Cases["配对压力案例与预算"]
+    V06["离线 Agent 入口"] --> Cases
+    Fixed --> Eval["共用评测器"]
+    Cases --> Eval
+    Eval --> Env["模拟环境与合成市场"]
     Env --> Obs["当前观测"]
     Obs --> Policy["策略回调或 JSON 处理器"]
-    Policy -->|动作| Env
+    Obs --> Process["带边界检查的 JSON 子进程"]
+    Process -->|通过校验的动作或等待| Eval
+    Policy -->|动作| Eval
     Env -->|本局结束后| Ledger["成熟结算与账本"]
-    Market --> Replay["参考回放"]
+    Eval --> Replay["配对参考回放"]
     Ledger --> Score["独立评分"]
     Replay --> Score
     Score --> Report["JSON 结果和复核轨迹"]
 ```
+
+[模拟环境](adagentbench/environment.py)管理观测和账本，[共用评测器](adagentbench/evaluation.py)调用策略并根据结算评分。[恢复模块](adagentbench/recovery.py)执行可恢复暂停与试投规则，[压力回放](adagentbench/stress.py)定义配对案例和汇总方法，[Agent 接入](adagentbench/agent_eval.py)在同一回放上补充进程诊断。
 
 `threshold` 采用最新的合格批次，把尚未回传的转化视为零。 `maturity` 考虑报表新鲜度、转化成熟度和待回执键。两者均为确定性规则基线。第三方 Python 回调每拍只收到当前观测，JSON 适配器逐拍传送相同字段。见[协议与回放示例](docs/evaluation.md)及[可替换的最小 Agent](examples/minimal_agent.py)。
 
@@ -58,6 +133,115 @@ flowchart LR
 
 在示例报告中找到 `conversion_delay`、种子 0、`threshold` 的结果。查看 `trace.steps[4]`，时点 2 的批次已消耗 260 分，转化仍为 `null`，策略选择暂停。最终结算回补该批次 2 次转化。同前缀参考回放在暂停当拍也产生 2 次转化，因此计一次误停。 `maturity` 先等待再回退，结算 9 次转化、消耗 1,370 分。 `threshold` 结算 7 次转化、消耗 1,092 分。
 
-模拟使用固定的事件时点，每次购买最多产生一次转化，回放时长有限。基线和示例 Agent 均为规则脚本。合成回放结果只衡量这里定义的决策任务，不能用于推断线上收益或给真实语言模型排名。
+模拟中每次购买最多产生一次转化，回放时长有限。基线和示例 Agent 均为规则脚本。案例覆盖、指标分母以及代码与样例的许可状态见评测说明。
 
-[工程演进记录](docs/演进记录.md)
+## 故障恢复
+
+```sh
+python3.12 -B -m adagentbench.recovery --json --seeds 32
+```
+
+该命令复现包含 192 行的[恢复报告](reports/recovery.json)。`recovery-v1` 规则策略可暂停、限量试投一个机会，并在收到试投批次的成熟正转化后恢复投放。两种策略使用相同的机会和硬预算，`maturity` 仍采用永久暂停。
+
+32 对落地页故障回放的消耗在故障窗口内逐对相等，两种策略各消耗 18,067 分。恢复窗口成熟转化从 0 次增至 22 次，总消耗从 35,254 分增至 38,465 分，汇总 CPA 从 257.33 分降至 241.92 分。两类延迟情景的误停均为零。见[窗口口径与复核方法](docs/evaluation.md#recovery)。
+
+## 配对压力回放
+
+```sh
+python3.12 -B -m adagentbench.stress --json --split eval --seeds 16
+```
+
+用 `--split dev` 切换到另一组公开开发种子。评估命令复现含 192 行的
+[压力报告](reports/stress.json)。六类情景包含健康对照和叠加故障。每个案例从三档预算中
+取一档，两种规则策略使用相同的合成市场和事件时序。
+
+单独落地页故障的恢复窗口内，成熟转化由 5 增至 45 次，消耗增加 5,238 分；故障窗口
+消耗每种策略均为 5,570 分。叠加情景中两种规则持平。见
+[窗口、失败分母、配对区间与复算命令](docs/evaluation.md#paired-stress-replay)。
+
+阶段 8 预算预留实验复用压力回放的案例与评分器。
+运行 `python3.12 -B -m examples.reserve_budget` 可复现[配对报告](reports/iteration-8.json)。
+保留组的落地页故障在恢复窗口多获得 12 次成熟转化，故障窗口少花 338 分。
+报表延迟和叠加故障各新增一次误停，该规则保留为实验。
+
+运行 `python3.12 -B -m examples.guard_sparse_stops` 可复现[阶段 9 配对报告](reports/iteration-9.json)。
+新规则消除了保留组的上述两次误停，落地页故障恢复窗口仍有 57 次成熟转化。
+开发组回执迟到的故障消耗增加 84 分，恢复期少一次转化，因此该规则仍为离线实验。
+
+运行 `python3.12 -B -m examples.hold_receipt_reserve` 可复现[阶段 10 配对报告](reports/iteration-10.json)。
+回执待确认期间延长普通投放的预算预留，使开发组目标回执案例在故障期少花 178 分，
+恢复期多获得 2 次成熟转化。保留组一局叠加故障的恢复期少了 2 次成熟转化，因此仍为实验。
+
+运行 `python3.12 -B -m examples.retry_only` 可复现[阶段 11 配对报告](reports/iteration-11.json)。
+实验动作协议 `receipt-retry-v1` 可在等待投放时重试待确认键。在 192 对合成案例中，
+重试尝试增加 46 次，投放评分持平。模拟器仍按预定时点清空回执。
+
+运行 `python3.12 -B -m examples.receipt_feedback` 可复现[阶段 12 配对报告](reports/iteration-12.json)。
+两种规则共用可提前读取回执的合成时钟。在同一批 65 个业务键中，
+提前确认从 37 个增至 51 个，按键计量的重试调用单位从 75 增至 101。
+保留组叠加故障的恢复期多两次成熟转化，开发组回执迟到的恢复期少一次且故障消耗多 94 分。
+重试调用单位单独计量合成调用成本。
+
+运行 `python3.12 -B -m examples.receipt_release` 可复现[阶段 13 配对报告](reports/iteration-13.json)。
+待确认键清空时，若最新已成熟的付费批次缺少近期正转化证据，候选规则将投放预留多保留一拍。与阶段 12 主动重试规则相比，开发种子 58 在回执迟到期间少花 94 分，恢复期多一次成熟转化。保留评估组 96 对的评分全部持平。
+
+运行 `python3.12 -B -m examples.staggered_receipts` 可复现[阶段 14 配对报告](reports/iteration-14.json)。
+两种规则共用原推送时钟，三个机会位分别可提前 2、0、3 拍读取回执。配置回执迟到的 64 局中有 13 局分拍确认。多保留一拍预算在开发种子 58 的收益重现，公开保留组 96 对评分持平。
+
+运行 `python3.12 -B -m examples.audit_receipt_clocks` 可复现[阶段 15 回执时钟核对](reports/iteration-15.json)。
+沿用同一主动重试规则和配对案例。分拍确认使保留组 16 对回执迟到案例少花 435 分，成熟转化由 210 降至 205 次。报告给出动作或投放发生分歧时的可见待确认键、动作和结算批次。
+
+运行 `python3.12 -B -m examples.single_pending_receipt` 可复现[阶段 16 配对实验](reports/iteration-16.json)。
+沿用同一分拍时钟。只剩一条待确认回执时，候选在报表和预算预留均允许的情况下放量。保留组 16 对回执迟到案例的成熟转化由 205 增至 213 次，迟到窗消耗增加 898 分，恢复期成熟转化保持 60 次。
+
+运行 `python3.12 -B -m examples.defer_first_receipt_retry` 可复现[阶段 17 配对实验](reports/iteration-17.json)。
+当独立重试只会处理首次可见的键时，候选先等待一拍。公开保留组节省五个合成重试单位，一个键晚一拍确认。开发组重试总量持平，四个键晚一拍确认。192 对的投放评分逐案相同。
+
+运行 `python3.12 -B -m examples.overlapping_receipts` 可复现[阶段 18 覆盖实验](reports/iteration-18.json)。
+加入相邻的迟到批次后，192 对中有 17 对同时观察到不同批次的待确认键。两种确定性规则的投放评分逐案相同。等待节省八个合成重试单位，另有八个键晚一拍确认，这些差异均来自未观察到重叠的案例。
+
+运行 `python3.12 -B -m examples.retry_older_receipts` 可复现[阶段 19 配对实验](reports/iteration-19.json)。
+独立重试遇到新旧键混合时，候选只重试上一拍已可见的键。192 对共节省三个合成重试单位，两个键各晚一拍确认。公开保留组有一个回执迟到案例晚一拍恢复投放，同等消耗下增加两次成熟转化。
+
+运行 `python3.12 -B -m examples.rejected_write` 可复现[阶段 20 覆盖实验](reports/iteration-20.json)。
+两侧使用阶段 19 的确定性规则。候选在扣费前拒绝单次写入，同批其他写入继续处理。192 对案例中有 31 对触发故障，覆盖三档预算。公开保留组回执迟到的 16 对中，成熟转化从 210 降至 207，恢复期成熟转化从 64 增至 67，重试工作量从 59 降至 45 单位。
+
+运行 `python3.12 -B -m examples.write_rejection_receipts` 可复现[阶段 21 可见性实验](reports/iteration-21.json)。
+两侧复放阶段 20 的写入故障，运行同一确定性规则。实验观测用 `rejected_keys` 呈现实际提交且有足额预算的拒绝键，只显示一拍。`pending_keys` 继续记录已扣费、尚待确认的键。192 对中有 31 对看到拒绝回执，其中 17 对在同一观测中还有待确认键。规则未使用新字段，评分逐案持平。
+
+运行 `python3.12 -B -m examples.resubmit_rejected_write` 可复现[阶段 22 重提实验](reports/iteration-22.json)。
+候选在拒绝键可见、报表为当前拍且余量至少为 100 分时，用缩量投放的机会位重提一次。192 对合成案例中有 27 对重提。公开保留组回执迟到场景的成熟转化从 207 降至 204，汇总 CPA 从 126.07 分升至 126.52 分。开发组多出一次误停。
+
+运行 `python3.12 -B -m examples.confirm_resubmission_stop` 可复现[阶段 23 暂停复核实验](reports/iteration-23.json)。
+两侧沿用阶段 22 的重提。重提批次属于支持暂停的两个成熟零转化批次时，候选可用一次预算受限的缩量投放替代暂停。192 对中触发 1 对，成熟转化持平，少消耗 158 分，误停晚一拍。公开保留组 96 对的评分逐案持平。
+
+运行 `python3.12 -B -m examples.audit_resubmission_evidence` 可复现[阶段 24 证据核查](reports/iteration-24.json)。
+每种原规则均有 27 次重提扣费，其中 24 个批次在决策期内可见成熟结果，两个进入可见的成熟零转化证据对。只有一个开发案例实际触发对照侧暂停。报告逐次记录重提扣费、可见证据和后续动作。
+
+运行 `python3.12 -B -m examples.resubmission_threshold` 可复现[阶段 25 门槛实验](reports/iteration-25.json)。
+12 对构造案例覆盖两种回执延迟和三档预算。成熟零转化证据的消耗有四对高于 201 分门槛、四对低于门槛，另有四对缺少第二个有消耗的零转化批次。高于门槛的四对中，原有缩量规则避开对照侧的四次误停。转化结果由实验预设，结论限于回归覆盖。
+
+运行 `python3.12 -B -m examples.resubmission_seed_replay` 可复现[阶段 26 种子回放](reports/iteration-26.json)。
+384 对案例沿用原始种子机会，两种规则只在一个开发组回执迟到案例发生分歧。原有缩量规则避免一次误停，恢复期多花 550 分并增加五次成熟转化。192 对公开保留案例逐案持平。
+
+运行 `python3.12 -B -m examples.confirm_report_recovery` 可复现[阶段 27 报表恢复实验](reports/iteration-27.json)。
+当暂停证据包含报表恢复前投放的成熟批次时，候选可执行一次预算受限的缩量投放。576 对新增公开保留案例中，候选避免六次误停，恢复期多花 2,100 分并增加 19 次成熟转化，故障窗消耗逐案持平。结果覆盖六种合成压力场景。
+
+运行 `python3.12 -B -m examples.prolonged_landing_failure` 可复现[阶段 28 延长落地页故障实验](reports/iteration-28.json)。
+当落地页故障晚于报表延迟结束时，阶段 27 规则在 96 对公开保留案例中多花 1,380 分故障窗预算。成熟转化维持 708 次，汇总 CPA 从 170.87 分升至 173.20 分。
+
+运行 `python3.12 -B -m examples.wait_report_recovery` 可复现[阶段 29 等待实验](reports/iteration-29.json)。
+在延长落地页故障设定下，等待规则在 96 对新增公开保留案例中节省 1,011 分故障窗预算，成熟转化持平。同设定的开发组少两次成熟转化，多一次误停。
+
+## 离线 Agent 接入
+
+```sh
+python3.12 -B -m adagentbench.agent_eval --offline --json
+```
+
+在 macOS 或 Linux 上运行。命令用六个配对合成案例比较 `maturity` 和
+[最小进程规则脚本](examples/process_agent.py)，两者共用评分。JSON 包含逐拍观测、实际动作、
+失败原因和决策延时，并实际检查合法动作、无效动作和超时回退。离线规则和无效动作检查的单次时限为 5 秒，超时检查单独使用 0.2 秒。失败时另向 stderr 输出摘要。见
+[版本化进程协议与适配入口](docs/evaluation.md#agent-process-v1)。
+
+[工程演进记录](docs/演进记录.md) · [研究资料](docs/research.md)

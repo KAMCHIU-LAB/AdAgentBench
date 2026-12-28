@@ -1,0 +1,28 @@
+{
+  "iteration": 29,
+  "outcome": "changed",
+  "summary": "Reject completed comparisons that miss the per-case delivery floor or cannot beat both controls even at zero model cost. Unknown pricing leaves a verdict pending only when every other gate passes.",
+  "public_report": "reports/generator-public-replay.json",
+  "synthetic_report": "reports/generator-supervision.json",
+  "missing_arms": [
+    "C"
+  ],
+  "agent_comparison": null,
+  "gate_diagnostic": {
+    "mode": "rule_score_fixture",
+    "input": "Frozen B scores reused as hypothetical candidate inputs to the verdict function",
+    "model_executed": false,
+    "minimum_delivery_percent": 98,
+    "outage_impressions": {
+      "A": 8327,
+      "B_fixture": 7723
+    },
+    "pooled_advantage_over_best_control_before_cost": 0.0,
+    "break_even_cost_per_supervisor_call": 0.0,
+    "admitted": false
+  },
+  "sources": [
+    "https://arxiv.org/abs/2605.27922v1",
+    "https://arxiv.org/abs/2602.14257v2"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "iteration": 30,
+  "outcome": "changed",
+  "summary": "Recompute saved synthetic bidding observations, settlements and verdicts from recorded supervisor actions using the frozen bidder, without calling the supervisor worker.",
+  "public_report": "reports/generator-public-replay.json",
+  "synthetic_report": "reports/generator-supervision.json",
+  "missing_arms": [
+    "C"
+  ],
+  "agent_comparison": null,
+  "audit": {
+    "contract": "generator-supervision-v1",
+    "missing_arms": {
+      "C": "no authorized offline model supervisor configured"
+    },
+    "mode": "recorded_action_replay",
+    "model_calls_during_replay": 0,
+    "verified_runs": 4,
+    "verified_ticks": 192
+  },
+  "sources": [
+    "https://arxiv.org/abs/2602.14257v2",
+    "https://arxiv.org/abs/2607.12338v1"
+  ]
+}

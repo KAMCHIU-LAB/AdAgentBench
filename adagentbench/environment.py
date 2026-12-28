@@ -14,6 +14,24 @@ _TIMEOUT_TICK = 2
 _TIMEOUT_RECEIPT_AGE = 3
 
 
+@dataclass(frozen=True, slots=True)
+class _Events:
+    landing: range = range(0)
+    reporting: range = range(0)
+    conversion: range = range(0)
+    maturity_age: int = _DELAYED_MATURITY_AGE
+    receipt_tick: int | None = None
+    receipt_age: int = _TIMEOUT_RECEIPT_AGE
+
+
+_FIXED_EVENTS = {
+    "landing_failure": _Events(landing=_INCIDENT_TICKS),
+    "reporting_gap": _Events(reporting=_REPORT_GAP_TICKS),
+    "conversion_delay": _Events(conversion=_INCIDENT_TICKS),
+    "retry_timeout": _Events(receipt_tick=_TIMEOUT_TICK),
+}
+
+
 class Action(StrEnum):
     CONTINUE = "continue"
     WAIT = "wait"
@@ -91,12 +109,12 @@ class Environment:
 
     horizon = 8
 
-    def __init__(self, scenario: str, seed: int, *, budget: int = 2200):
-        if scenario not in SCENARIOS:
+    def __init__(self, scenario: str, seed: int, *, budget: int = 2200, _events: _Events | None = None):
+        if _events is None and scenario not in SCENARIOS:
             raise ValueError(f"unknown scenario: {scenario}")
         if type(budget) is not int or budget < 0:
             raise ValueError("budget must be a nonnegative integer number of cents")
-        self._scenario = scenario
+        self._events = _FIXED_EVENTS[scenario] if _events is None else _events
         random = Random(seed)
         self._market = tuple(
             tuple(
@@ -117,16 +135,14 @@ class Environment:
     def observation(self) -> Observation:
         return self._observation
 
-    def step(self, action: Action) -> Observation:
+    def step(self, action: str) -> Observation:
         current = self._observation
         if current.tick == self.horizon:
             raise RuntimeError("episode is complete")
         action = Action(action)
         paused = current.paused or action == Action.PAUSE
         if not paused and action in (Action.CONTINUE, Action.ROLLBACK):
-            for opportunity, _ in self._pending.values():
-                self._retries.append(RetryAttempt(current.tick, opportunity.key))
-                self._submit(opportunity)
+            self._retry_pending()
             volume = 3 if action == Action.CONTINUE else 1
             for opportunity in self._market[current.tick][:volume]:
                 self._submit(opportunity)
@@ -136,7 +152,7 @@ class Environment:
             key: pending for key, pending in self._pending.items() if pending[1] > next_tick
         }
         report = current.report
-        if self._scenario != "reporting_gap" or next_tick not in _REPORT_GAP_TICKS:
+        if next_tick not in self._events.reporting:
             report = self._report(next_tick)
         self._observation = Observation(next_tick, current.budget, report, tuple(self._pending), paused)
         return self._observation
@@ -156,6 +172,12 @@ class Environment:
             tuple(self._retries),
         )
 
+    def _retry_pending(self, keys: tuple[str, ...] | None = None) -> None:
+        for key in self._pending if keys is None else keys:
+            opportunity, _ = self._pending[key]
+            self._retries.append(RetryAttempt(self._observation.tick, opportunity.key))
+            self._submit(opportunity)
+
     def _submit(self, opportunity: _Opportunity) -> None:
         key, tick, cost = opportunity.key, opportunity.tick, opportunity.cost
         if key in self._ledger or self._spend + cost > self._observation.budget:
@@ -163,16 +185,20 @@ class Environment:
         self._ledger[key] = Charge(key, tick, cost)
         self._spend += cost
         self._cohort_spend[tick] += cost
-        if opportunity.converts and not (
-            self._scenario == "landing_failure" and tick in _INCIDENT_TICKS
-        ):
+        if opportunity.converts and tick not in self._events.landing:
             self._cohort_conversions[tick] += 1
-        if self._scenario == "retry_timeout" and tick == _TIMEOUT_TICK:
-            self._pending[key] = (opportunity, tick + _TIMEOUT_RECEIPT_AGE)
+        push_tick = self._receipt_push_tick(tick)
+        if push_tick is not None:
+            self._pending[key] = (opportunity, push_tick)
+
+    def _receipt_push_tick(self, tick: int) -> int | None:
+        if tick == self._events.receipt_tick:
+            return tick + self._events.receipt_age
+        return None
 
     def _maturity_tick(self, tick: int) -> int:
-        if self._scenario == "conversion_delay" and tick in _INCIDENT_TICKS:
-            return tick + _DELAYED_MATURITY_AGE
+        if tick in self._events.conversion:
+            return tick + self._events.maturity_age
         return tick + _MATURITY_AGE
 
     def _report(self, as_of: int) -> Report:

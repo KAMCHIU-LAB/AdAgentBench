@@ -1,0 +1,12 @@
+{
+  "iteration": 25,
+  "outcome": "changed",
+  "summary": "Add paired numeric bidding, net contribution and delivery measurement, plus the mature control/treatment export audit. Retain the prior stage 25 experiment in iteration-25.json.",
+  "sources": [
+    "https://arxiv.org/abs/2412.10798",
+    "https://support.google.com/google-ads/answer/10682377",
+    "https://arxiv.org/abs/2605.27811v1",
+    "https://developers.google.com/google-ads/api/docs/release-notes"
+  ],
+  "release": true
+}
