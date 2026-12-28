@@ -263,6 +263,13 @@ python3.12 -B -m examples.generator_model_evidence --study feedback
   --verify-report reports/iteration-54-generator.json
 ```
 
+阶段 55 复跑阶段 54 的两场欠量案例，从首次可见健康试投前后分别计算恢复上界。固定更早的结算和首次试投的实际 3 倍报价，后续放宽至冻结模型提议上限的 3 倍。评估端按最终清算价和成熟转化，在剩余预算内逐条择购。两个起点的展示上界均为 7,887 和 7,593 次，仍低于原 98% 底线 288 和 274 次。试投和后续均使用 3 倍的实际回放分别成交 7,615 和 7,323 次，成熟转化 58 和 49 次，广告费 292.59 和 277.59，故障窗消耗 9.30 和 10.01，成熟净贡献 287.41 和 212.41。两场均零硬超支，恢复后一拍首次成交。在该固定前缀下，两场均无足额净贡献解，无法计算推理盈亏平衡成本。真实 C 缺失，调用为零，推理延时与费用无实测。[阶段 55 恢复空间审计](reports/iteration-55-generator.json)
+
+```sh
+"$ADAGENTBENCH_GENERATOR_ROOT/.venv/bin/python" -B -m examples.generator_recovery_trial_headroom \
+  --verify-report reports/iteration-55-generator.json
+```
+
 ## 模拟环境与策略接入
 
 | 情景 | 模拟事件 |

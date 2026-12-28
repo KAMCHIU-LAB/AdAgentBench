@@ -263,6 +263,13 @@ Stage 54 kept the strongest frozen 0.8× early reserve prefix and compared a 3×
   --verify-report reports/iteration-54-generator.json
 ```
 
+Stage 55 replayed the two Stage 54 misses and bounded recovery starting before and after the first visible healthy trial. It held the earlier settlement fixed, kept the exact 3× trial quote and allowed later quotes up to 3× the frozen model's proposal cap. The evaluator used final prices and mature conversions to choose individual auctions under the remaining budget. The ceilings were 7,887 and 7,593 impressions at either boundary, still 288 and 274 below the 98% floors. The 3× trial and suffix actually delivered 7,615 and 7,323 impressions, with 58 and 49 mature conversions, 292.59 and 277.59 in ad spend, 9.30 and 10.01 spent during outages, and 287.41 and 212.41 in mature net contribution. Both replays stayed within budget and first won one tick after recovery. Neither case has a feasible net contribution at the floor, so inference break-even is undefined under this fixed prefix. C is missing, with zero calls and no measured latency or cost. [Stage 55 recovery headroom audit](reports/iteration-55-generator.json)
+
+```sh
+"$ADAGENTBENCH_GENERATOR_ROOT/.venv/bin/python" -B -m examples.generator_recovery_trial_headroom \
+  --verify-report reports/iteration-55-generator.json
+```
+
 ## Simulation and policy interface
 
 | Scenario | Simulated event |

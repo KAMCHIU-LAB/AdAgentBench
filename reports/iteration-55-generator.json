@@ -1,0 +1,654 @@
+{
+  "iteration": 55,
+  "outcome": "experiment",
+  "contract": "generator-recovery-trial-headroom-v1",
+  "summary": "Bounded delivery and mature net on both stage 54 misses starting at the first visible healthy trial.",
+  "sources": [
+    "https://arxiv.org/abs/2605.27811v1"
+  ],
+  "source": "synthetic",
+  "prior_iteration": "reports/iteration-54-generator.json",
+  "actual_trace_reports": [
+    "reports/iteration-52-generator.json",
+    "reports/iteration-54-generator.json"
+  ],
+  "identity": {
+    "revision": "d6fed527d974fde71cbc26441dcdee94c8aaa079",
+    "policy": "PolicyBank.make(generator_feedback, seed)",
+    "feedback_fraction": 0.0,
+    "candidate_artifact_sha256": "0f0428d8c0de91a8f76f6a4a7e5e2f43ab6f36ee46951120afbe5c4c984c38eb",
+    "weights": {
+      "file": "candidates-generator.pt",
+      "seed": 31,
+      "epoch_limit": 16,
+      "sha256": "8a4ba32b3396b4e8d824364c945af89bd75edb5e65f366fc0a0fe467a640bd60"
+    }
+  },
+  "policy_seed": 11,
+  "minimum_delivery_percent": 98,
+  "gate": "Meet 98% of both A and B impressions without hard overspend in every case and exceed the highest pooled mature net contribution among the nine frozen stage 52 and 53 arms.",
+  "synthetic_per_conversion": {
+    "revenue": 20,
+    "refunds": 1,
+    "direct_cost": 9
+  },
+  "frozen_proposal_cap": 7.541170597076416,
+  "scope": "Two previously observed misses from the twenty-case public development panel.",
+  "bound_contract": "Preserve higher_both settlement before the selected boundary. Use its exact 3x quote on the shared trial observation and allow suffix quotes up to 3x the frozen proposal cap. The actual-quotes alternative holds its realized proposal path fixed. Both relax purchase order and allow arbitrary subsets under the remaining budget. Final prices and mature conversions are evaluator-only. Maximum delivery and maximum net at the floor can use different subsets.",
+  "conditional_panel_contract": "Hold the strongest frozen control on the other eighteen cases and apply the envelope only to the two known misses. The break-even divides positive pooled headroom by two hypothetical calls, one per known miss. Identifying these misses ahead of settlement has not been validated.",
+  "strongest_frozen_control": "combined_early_reserve",
+  "model_calls": 0,
+  "model_latency_ns": null,
+  "model_cost": null,
+  "missing_arms": {
+    "C": "no model run under the trial headroom contract"
+  },
+  "misses": [
+    {
+      "case": {
+        "seed": 27901,
+        "scenario": "landing_outage",
+        "window": [
+          16,
+          32
+        ],
+        "traffic_stride": 2,
+        "budget_fraction": 1.0
+      },
+      "trial_step": 33,
+      "minimum_impressions": 8175,
+      "actual": {
+        "A": {
+          "impressions": 8341,
+          "mature_conversions": 42,
+          "budget": 328.43185872668676,
+          "ad_spend": 328.41956271801513,
+          "hard_overrun": 0.0,
+          "outage_spend": 131.7687156183261,
+          "post_recovery_mature_conversions": 10,
+          "recovery_delay_ticks": 0,
+          "net_contribution": 91.58043728198487,
+          "healthy_pause_ticks": 0
+        },
+        "B": {
+          "impressions": 6216,
+          "mature_conversions": 51,
+          "budget": 328.43185872668676,
+          "ad_spend": 241.13258236191342,
+          "hard_overrun": 0.0,
+          "outage_spend": 10.615592480534998,
+          "post_recovery_mature_conversions": 19,
+          "recovery_delay_ticks": 1,
+          "net_contribution": 268.8674176380866,
+          "healthy_pause_ticks": 1
+        },
+        "combined_early_reserve": {
+          "impressions": 6751,
+          "mature_conversions": 54,
+          "budget": 328.43185872668676,
+          "ad_spend": 260.9237213491025,
+          "hard_overrun": 0.0,
+          "outage_spend": 9.304338957319422,
+          "post_recovery_mature_conversions": 26,
+          "recovery_delay_ticks": 1,
+          "net_contribution": 279.0762786508975,
+          "healthy_pause_ticks": 1
+        },
+        "higher_trial": {
+          "impressions": 7091,
+          "mature_conversions": 56,
+          "budget": 328.43185872668676,
+          "ad_spend": 273.6180554050705,
+          "hard_overrun": 0.0,
+          "outage_spend": 9.304338957319422,
+          "post_recovery_mature_conversions": 28,
+          "recovery_delay_ticks": 1,
+          "net_contribution": 286.3819445949295,
+          "healthy_pause_ticks": 1
+        },
+        "higher_suffix": {
+          "impressions": 7306,
+          "mature_conversions": 56,
+          "budget": 328.43185872668676,
+          "ad_spend": 281.0903421450255,
+          "hard_overrun": 0.0,
+          "outage_spend": 9.304338957319422,
+          "post_recovery_mature_conversions": 28,
+          "recovery_delay_ticks": 1,
+          "net_contribution": 278.9096578549745,
+          "healthy_pause_ticks": 1
+        },
+        "higher_both": {
+          "impressions": 7615,
+          "mature_conversions": 58,
+          "budget": 328.43185872668676,
+          "ad_spend": 292.5897669493921,
+          "hard_overrun": 0.0,
+          "outage_spend": 9.304338957319422,
+          "post_recovery_mature_conversions": 30,
+          "recovery_delay_ticks": 1,
+          "net_contribution": 287.4102330506079,
+          "healthy_pause_ticks": 1
+        }
+      },
+      "bounds": {
+        "after_trial": {
+          "prefix_ticks": 34,
+          "prefix": {
+            "impressions": 4013,
+            "mature_conversions": 32,
+            "ad_spend": 157.7096800792752,
+            "net_contribution": 162.2903199207248
+          },
+          "remaining_budget": 170.72217864741157,
+          "required_impressions": 4162,
+          "tick_eligibility": [
+            {
+              "step": 34,
+              "actual_quote_eligible": 376,
+              "envelope_eligible": 420
+            },
+            {
+              "step": 35,
+              "actual_quote_eligible": 371,
+              "envelope_eligible": 385
+            },
+            {
+              "step": 36,
+              "actual_quote_eligible": 323,
+              "envelope_eligible": 349
+            },
+            {
+              "step": 37,
+              "actual_quote_eligible": 306,
+              "envelope_eligible": 342
+            },
+            {
+              "step": 38,
+              "actual_quote_eligible": 295,
+              "envelope_eligible": 302
+            },
+            {
+              "step": 39,
+              "actual_quote_eligible": 280,
+              "envelope_eligible": 310
+            },
+            {
+              "step": 40,
+              "actual_quote_eligible": 236,
+              "envelope_eligible": 264
+            },
+            {
+              "step": 41,
+              "actual_quote_eligible": 215,
+              "envelope_eligible": 236
+            },
+            {
+              "step": 42,
+              "actual_quote_eligible": 245,
+              "envelope_eligible": 254
+            },
+            {
+              "step": 43,
+              "actual_quote_eligible": 196,
+              "envelope_eligible": 205
+            },
+            {
+              "step": 44,
+              "actual_quote_eligible": 201,
+              "envelope_eligible": 221
+            },
+            {
+              "step": 45,
+              "actual_quote_eligible": 185,
+              "envelope_eligible": 189
+            },
+            {
+              "step": 46,
+              "actual_quote_eligible": 190,
+              "envelope_eligible": 202
+            },
+            {
+              "step": 47,
+              "actual_quote_eligible": 183,
+              "envelope_eligible": 195
+            }
+          ],
+          "actual_quotes": {
+            "eligible_opportunities": 3602,
+            "maximum_impressions": 3602,
+            "minimum_spend_at_floor": null,
+            "best_feasible": null,
+            "whole_case_maximum_impressions": 7615,
+            "whole_case_net_ceiling_at_floor": null
+          },
+          "quote_envelope": {
+            "eligible_opportunities": 3874,
+            "maximum_impressions": 3874,
+            "minimum_spend_at_floor": null,
+            "best_feasible": null,
+            "whole_case_maximum_impressions": 7887,
+            "whole_case_net_ceiling_at_floor": null
+          }
+        },
+        "from_trial": {
+          "prefix_ticks": 33,
+          "prefix": {
+            "impressions": 3595,
+            "mature_conversions": 28,
+            "ad_spend": 141.7316357518525,
+            "net_contribution": 138.2683642481475
+          },
+          "remaining_budget": 186.70022297483425,
+          "required_impressions": 4580,
+          "tick_eligibility": [
+            {
+              "step": 33,
+              "actual_quote_eligible": 418,
+              "envelope_eligible": 418
+            },
+            {
+              "step": 34,
+              "actual_quote_eligible": 376,
+              "envelope_eligible": 420
+            },
+            {
+              "step": 35,
+              "actual_quote_eligible": 371,
+              "envelope_eligible": 385
+            },
+            {
+              "step": 36,
+              "actual_quote_eligible": 323,
+              "envelope_eligible": 349
+            },
+            {
+              "step": 37,
+              "actual_quote_eligible": 306,
+              "envelope_eligible": 342
+            },
+            {
+              "step": 38,
+              "actual_quote_eligible": 295,
+              "envelope_eligible": 302
+            },
+            {
+              "step": 39,
+              "actual_quote_eligible": 280,
+              "envelope_eligible": 310
+            },
+            {
+              "step": 40,
+              "actual_quote_eligible": 236,
+              "envelope_eligible": 264
+            },
+            {
+              "step": 41,
+              "actual_quote_eligible": 215,
+              "envelope_eligible": 236
+            },
+            {
+              "step": 42,
+              "actual_quote_eligible": 245,
+              "envelope_eligible": 254
+            },
+            {
+              "step": 43,
+              "actual_quote_eligible": 196,
+              "envelope_eligible": 205
+            },
+            {
+              "step": 44,
+              "actual_quote_eligible": 201,
+              "envelope_eligible": 221
+            },
+            {
+              "step": 45,
+              "actual_quote_eligible": 185,
+              "envelope_eligible": 189
+            },
+            {
+              "step": 46,
+              "actual_quote_eligible": 190,
+              "envelope_eligible": 202
+            },
+            {
+              "step": 47,
+              "actual_quote_eligible": 183,
+              "envelope_eligible": 195
+            }
+          ],
+          "actual_quotes": {
+            "eligible_opportunities": 4020,
+            "maximum_impressions": 4020,
+            "minimum_spend_at_floor": null,
+            "best_feasible": null,
+            "whole_case_maximum_impressions": 7615,
+            "whole_case_net_ceiling_at_floor": null
+          },
+          "quote_envelope": {
+            "eligible_opportunities": 4292,
+            "maximum_impressions": 4292,
+            "minimum_spend_at_floor": null,
+            "best_feasible": null,
+            "whole_case_maximum_impressions": 7887,
+            "whole_case_net_ceiling_at_floor": null
+          }
+        }
+      },
+      "net_headroom_vs_strongest_control": {
+        "after_trial": null,
+        "from_trial": null
+      }
+    },
+    {
+      "case": {
+        "seed": 27917,
+        "scenario": "landing_outage",
+        "window": [
+          16,
+          32
+        ],
+        "traffic_stride": 2,
+        "budget_fraction": 1.0
+      },
+      "trial_step": 33,
+      "minimum_impressions": 7867,
+      "actual": {
+        "A": {
+          "impressions": 8027,
+          "mature_conversions": 33,
+          "budget": 328.43185872668676,
+          "ad_spend": 315.41321177601327,
+          "hard_overrun": 0.0,
+          "outage_spend": 135.33227080728196,
+          "post_recovery_mature_conversions": 9,
+          "recovery_delay_ticks": 0,
+          "net_contribution": 14.58678822398673,
+          "healthy_pause_ticks": 0
+        },
+        "B": {
+          "impressions": 5647,
+          "mature_conversions": 41,
+          "budget": 328.43185872668676,
+          "ad_spend": 216.98186192032176,
+          "hard_overrun": 0.0,
+          "outage_spend": 11.545052191320176,
+          "post_recovery_mature_conversions": 17,
+          "recovery_delay_ticks": 1,
+          "net_contribution": 193.01813807967824,
+          "healthy_pause_ticks": 1
+        },
+        "combined_early_reserve": {
+          "impressions": 6558,
+          "mature_conversions": 47,
+          "budget": 328.43185872668676,
+          "ad_spend": 249.62978776091006,
+          "hard_overrun": 0.0,
+          "outage_spend": 10.012018757171715,
+          "post_recovery_mature_conversions": 23,
+          "recovery_delay_ticks": 1,
+          "net_contribution": 220.37021223908994,
+          "healthy_pause_ticks": 1
+        },
+        "higher_trial": {
+          "impressions": 6781,
+          "mature_conversions": 49,
+          "budget": 328.43185872668676,
+          "ad_spend": 257.74430164856227,
+          "hard_overrun": 0.0,
+          "outage_spend": 10.012018757171715,
+          "post_recovery_mature_conversions": 25,
+          "recovery_delay_ticks": 1,
+          "net_contribution": 232.25569835143773,
+          "healthy_pause_ticks": 1
+        },
+        "higher_suffix": {
+          "impressions": 7042,
+          "mature_conversions": 47,
+          "budget": 328.43185872668676,
+          "ad_spend": 267.2020549736865,
+          "hard_overrun": 0.0,
+          "outage_spend": 10.012018757171715,
+          "post_recovery_mature_conversions": 23,
+          "recovery_delay_ticks": 1,
+          "net_contribution": 202.79794502631353,
+          "healthy_pause_ticks": 1
+        },
+        "higher_both": {
+          "impressions": 7323,
+          "mature_conversions": 49,
+          "budget": 328.43185872668676,
+          "ad_spend": 277.5872975611829,
+          "hard_overrun": 0.0,
+          "outage_spend": 10.012018757171715,
+          "post_recovery_mature_conversions": 25,
+          "recovery_delay_ticks": 1,
+          "net_contribution": 212.41270243881712,
+          "healthy_pause_ticks": 1
+        }
+      },
+      "bounds": {
+        "after_trial": {
+          "prefix_ticks": 34,
+          "prefix": {
+            "impressions": 3994,
+            "mature_conversions": 27,
+            "ad_spend": 153.46794641438186,
+            "net_contribution": 116.53205358561814
+          },
+          "remaining_budget": 174.9639123123049,
+          "required_impressions": 3873,
+          "tick_eligibility": [
+            {
+              "step": 34,
+              "actual_quote_eligible": 332,
+              "envelope_eligible": 379
+            },
+            {
+              "step": 35,
+              "actual_quote_eligible": 344,
+              "envelope_eligible": 357
+            },
+            {
+              "step": 36,
+              "actual_quote_eligible": 290,
+              "envelope_eligible": 326
+            },
+            {
+              "step": 37,
+              "actual_quote_eligible": 270,
+              "envelope_eligible": 300
+            },
+            {
+              "step": 38,
+              "actual_quote_eligible": 260,
+              "envelope_eligible": 266
+            },
+            {
+              "step": 39,
+              "actual_quote_eligible": 235,
+              "envelope_eligible": 265
+            },
+            {
+              "step": 40,
+              "actual_quote_eligible": 225,
+              "envelope_eligible": 249
+            },
+            {
+              "step": 41,
+              "actual_quote_eligible": 215,
+              "envelope_eligible": 223
+            },
+            {
+              "step": 42,
+              "actual_quote_eligible": 203,
+              "envelope_eligible": 206
+            },
+            {
+              "step": 43,
+              "actual_quote_eligible": 213,
+              "envelope_eligible": 220
+            },
+            {
+              "step": 44,
+              "actual_quote_eligible": 174,
+              "envelope_eligible": 208
+            },
+            {
+              "step": 45,
+              "actual_quote_eligible": 192,
+              "envelope_eligible": 196
+            },
+            {
+              "step": 46,
+              "actual_quote_eligible": 186,
+              "envelope_eligible": 199
+            },
+            {
+              "step": 47,
+              "actual_quote_eligible": 190,
+              "envelope_eligible": 205
+            }
+          ],
+          "actual_quotes": {
+            "eligible_opportunities": 3329,
+            "maximum_impressions": 3329,
+            "minimum_spend_at_floor": null,
+            "best_feasible": null,
+            "whole_case_maximum_impressions": 7323,
+            "whole_case_net_ceiling_at_floor": null
+          },
+          "quote_envelope": {
+            "eligible_opportunities": 3599,
+            "maximum_impressions": 3599,
+            "minimum_spend_at_floor": null,
+            "best_feasible": null,
+            "whole_case_maximum_impressions": 7593,
+            "whole_case_net_ceiling_at_floor": null
+          }
+        },
+        "from_trial": {
+          "prefix_ticks": 33,
+          "prefix": {
+            "impressions": 3606,
+            "mature_conversions": 24,
+            "ad_spend": 138.78953205491655,
+            "net_contribution": 101.21046794508345
+          },
+          "remaining_budget": 189.6423266717702,
+          "required_impressions": 4261,
+          "tick_eligibility": [
+            {
+              "step": 33,
+              "actual_quote_eligible": 388,
+              "envelope_eligible": 388
+            },
+            {
+              "step": 34,
+              "actual_quote_eligible": 332,
+              "envelope_eligible": 379
+            },
+            {
+              "step": 35,
+              "actual_quote_eligible": 344,
+              "envelope_eligible": 357
+            },
+            {
+              "step": 36,
+              "actual_quote_eligible": 290,
+              "envelope_eligible": 326
+            },
+            {
+              "step": 37,
+              "actual_quote_eligible": 270,
+              "envelope_eligible": 300
+            },
+            {
+              "step": 38,
+              "actual_quote_eligible": 260,
+              "envelope_eligible": 266
+            },
+            {
+              "step": 39,
+              "actual_quote_eligible": 235,
+              "envelope_eligible": 265
+            },
+            {
+              "step": 40,
+              "actual_quote_eligible": 225,
+              "envelope_eligible": 249
+            },
+            {
+              "step": 41,
+              "actual_quote_eligible": 215,
+              "envelope_eligible": 223
+            },
+            {
+              "step": 42,
+              "actual_quote_eligible": 203,
+              "envelope_eligible": 206
+            },
+            {
+              "step": 43,
+              "actual_quote_eligible": 213,
+              "envelope_eligible": 220
+            },
+            {
+              "step": 44,
+              "actual_quote_eligible": 174,
+              "envelope_eligible": 208
+            },
+            {
+              "step": 45,
+              "actual_quote_eligible": 192,
+              "envelope_eligible": 196
+            },
+            {
+              "step": 46,
+              "actual_quote_eligible": 186,
+              "envelope_eligible": 199
+            },
+            {
+              "step": 47,
+              "actual_quote_eligible": 190,
+              "envelope_eligible": 205
+            }
+          ],
+          "actual_quotes": {
+            "eligible_opportunities": 3717,
+            "maximum_impressions": 3717,
+            "minimum_spend_at_floor": null,
+            "best_feasible": null,
+            "whole_case_maximum_impressions": 7323,
+            "whole_case_net_ceiling_at_floor": null
+          },
+          "quote_envelope": {
+            "eligible_opportunities": 3987,
+            "maximum_impressions": 3987,
+            "minimum_spend_at_floor": null,
+            "best_feasible": null,
+            "whole_case_maximum_impressions": 7593,
+            "whole_case_net_ceiling_at_floor": null
+          }
+        }
+      },
+      "net_headroom_vs_strongest_control": {
+        "after_trial": null,
+        "from_trial": null
+      }
+    }
+  ],
+  "diagnostic_summary": {
+    "after_trial": {
+      "cases_reachable_in_envelope": 0,
+      "conditional_panel_net_delta_ceiling": null,
+      "optimistic_break_even_per_event": null
+    },
+    "from_trial": {
+      "cases_reachable_in_envelope": 0,
+      "conditional_panel_net_delta_ceiling": null,
+      "optimistic_break_even_per_event": null
+    }
+  }
+}

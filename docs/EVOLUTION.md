@@ -2,6 +2,10 @@
 
 [简体中文](演进记录.md) · [Project overview](../README.md)
 
+## Stage 55 · Recovery headroom at the visible trial · 2026-12-29
+
+The two Stage 54 misses persisted even after relaxing selection and order at the first visible healthy trial and capping later quotes at 3× the frozen proposal cap. The 98% floors still exceeded both ceilings by 288 and 274 impressions, leaving no feasible net or inference break-even under the fixed prefix. [Reproducible audit](../reports/iteration-55-generator.json)
+
 ## Stage 54 · Trial and subsequent recovery pacing · 2026-12-29
 
 Stage 53 left two long outages below the delivery floor, so the trial and later pacing changes were isolated under the strongest frozen early reserve rule. Trial-only added 19.23 units of mature net contribution, while all four arms met the delivery floor in 18 of 20 cases and the two accelerated suffixes reduced contribution. [Paired replay](../reports/iteration-54-generator.json)
