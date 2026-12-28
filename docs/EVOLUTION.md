@@ -2,6 +2,10 @@
 
 [简体中文](演进记录.md) · [Project overview](../README.md)
 
+## Stage 48 · Recovery quotes and settlement order · 2026-12-29
+
+Stage 47 left a 201-impression miss after the 3× recovery trial, despite budget remaining. The quote audit found zero recovery losses from budget order in that case, and a same-cap fixed rule regained 142 impressions while losing 2,369.84 units against the strongest control across the reused panel. [Diagnostic replay](../reports/iteration-48-generator.json)
+
 ## Stage 47 · First-healthy trial bid menu · 2026-12-29
 
 Stage 46 left a shortfall even at the post-trial delivery ceiling, so Stage 47 tested larger trials with the same no-reserve prefix and adaptive suffix. A 2× trial removed the earlier ceiling deficit, but the frozen rule passed 29 of 30 new cases and earned 1,063.31 fewer synthetic units than the strongest control. [Paired replay](../reports/iteration-47-generator.json)

@@ -206,6 +206,17 @@ python3.12 -B -m examples.generator_model_evidence --study feedback
   --verify-report reports/iteration-47-generator.json
 ```
 
+### 试投后的报价与结算顺序
+
+阶段 48 复用阶段 47 的 30 场案例，固定无预留前缀与 3 倍试投。长故障、恢复流量减半时，自适应规则获得 7,933 次展示，低于 8,134 底线。按实际报价资格从低价买起，展示仍为 7,933；对已记录的生成提议统一套用 3 倍后，最低价购买上界为 8,077；解除报价限制后为 8,329。实际改为试投后固定 3 倍成交 8,075 次，成熟转化同为 51，成熟净贡献少 5.10。
+
+固定规则有 29/30 场达到 98% 底线，共获 216,857 次展示、1,829 次成熟转化，广告费 8,250.57、故障窗消耗 227.77，成熟净贡献 10,039.43，较最强冻结规则少 2,369.84 合成单位。硬超支为零，24 场故障均于恢复后一拍成交。健康和仅报表延迟的轨迹与自适应对照一致。两条规则事后择优仍仅覆盖 29 场。真实 C 缺失，调用数为零，推理延时和费用无实测。[阶段 48 诊断报告](reports/iteration-48-generator.json)
+
+```sh
+"$ADAGENTBENCH_GENERATOR_ROOT/.venv/bin/python" -B -m examples.generator_recovery_settlement \
+  --verify-report reports/iteration-48-generator.json
+```
+
 ## 模拟环境与策略接入
 
 | 情景 | 模拟事件 |

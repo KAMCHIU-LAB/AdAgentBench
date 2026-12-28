@@ -206,6 +206,17 @@ In the earlier shortfall case, 2× won 318 of 388 first-healthy opportunities an
   --verify-report reports/iteration-47-generator.json
 ```
 
+### Post-trial settlement audit
+
+Stage 48 reuses the 30 Stage 47 cases and holds the no-reserve and 3× trial prefix fixed. In the long outage with half recovery traffic, the adaptive rule reached 7,933 impressions against a floor of 8,134. Reordering purchases at actual quotes added zero. Applying the 3× cap to the realized proposals raised the cheapest-first ceiling to 8,077, and removing the quote constraint raised it to 8,329. The frozen auction replay with a fixed 3× suffix reached 8,075 with the same 51 mature conversions and 5.10 less net contribution.
+
+The fixed rule passed the 98% floor in 29 of 30 cases, with 216,857 impressions, 1,829 mature conversions, 8,250.57 in ad spend, 227.77 in outage spend and 10,039.43 in mature net contribution. It had zero hard overruns and earned 2,369.84 fewer synthetic units than the strongest frozen rule. The 24 outages all recorded wins one tick after recovery. Healthy and reporting-delay traces matched the adaptive control. Hindsight selection between the two suffixes still covered only 29 cases. C is missing, with zero calls and no measured inference latency or cost. [Stage 48 diagnostic report](reports/iteration-48-generator.json)
+
+```sh
+"$ADAGENTBENCH_GENERATOR_ROOT/.venv/bin/python" -B -m examples.generator_recovery_settlement \
+  --verify-report reports/iteration-48-generator.json
+```
+
 ## Simulation and policy interface
 
 | Scenario | Simulated event |
