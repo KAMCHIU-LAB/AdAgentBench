@@ -1,40 +1,29 @@
 {
-  "iteration": 55,
+  "iteration": 56,
   "outcome": "experiment",
-  "summary": "Bounded delivery and mature net on both stage 54 misses starting at the first visible healthy trial.",
   "sources": [
     "https://arxiv.org/abs/2605.27811v1"
   ],
-  "contract": "generator-recovery-trial-headroom-v1",
+  "contract": "generator-early-recovery-pacing-v1",
   "missing_arms": {
-    "C": "no model run under the trial headroom contract"
+    "C": "no model run under the early recovery pacing contract"
   },
   "model_calls": 0,
   "model_latency_ns": null,
   "model_cost": null,
-  "strongest_frozen_control": "combined_early_reserve",
-  "diagnostic_summary": {
-    "after_trial": {
-      "cases_reachable_in_envelope": 0,
-      "conditional_panel_net_delta_ceiling": null,
-      "optimistic_break_even_per_event": null
-    },
-    "from_trial": {
-      "cases_reachable_in_envelope": 0,
-      "conditional_panel_net_delta_ceiling": null,
-      "optimistic_break_even_per_event": null
-    }
-  },
-  "report": "reports/iteration-55-generator.json",
-  "diagnostic_cases": 2,
-  "delivery_shortfalls_at_envelope": [
-    {
-      "seed": 27901,
-      "shortfall": 288
-    },
-    {
-      "seed": 27917,
-      "shortfall": 274
-    }
-  ]
+  "summary": "Early acceleration recovered both delivery misses, but lost mature net even under the first-observation-consistent menu ceiling.",
+  "report": "reports/iteration-56-generator.json",
+  "strongest_frozen_control": "higher_trial",
+  "joint_gate_pass": false,
+  "development_cases": 20,
+  "delivery_passes": 20,
+  "hard_overruns": 0,
+  "net_delta_vs_strongest_control": -1915.7556557145726,
+  "menu_hindsight": {
+    "delivery_cases": 20,
+    "pooled_delta_at_floor": 125.27844731638197,
+    "identical_first_observation_groups": 4,
+    "groups_with_common_feasible_prefix": 4,
+    "first_observation_consistent_delta_ceiling": -1245.7059424651216
+  }
 }

@@ -2,6 +2,10 @@
 
 [简体中文](演进记录.md) · [Project overview](../README.md)
 
+## Stage 56 · Early acceleration and recovery · 2026-12-29
+
+The Stage 55 recovery ceiling left two cases below the delivery floor, so Stage 56 held 3× recovery pacing fixed and accelerated the first 16 ticks. The candidate covered 20/20 cases and lost 1,915.76 units against the strongest frozen rule, while the menu ceiling under a common choice for identical first observations lost 1,245.71. [Paired replay](../reports/iteration-56-generator.json)
+
 ## Stage 55 · Recovery headroom at the visible trial · 2026-12-29
 
 The two Stage 54 misses persisted even after relaxing selection and order at the first visible healthy trial and capping later quotes at 3× the frozen proposal cap. The 98% floors still exceeded both ceilings by 288 and 274 impressions, leaving no feasible net or inference break-even under the fixed prefix. [Reproducible audit](../reports/iteration-55-generator.json)

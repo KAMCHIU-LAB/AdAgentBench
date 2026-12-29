@@ -270,6 +270,13 @@ Stage 55 replayed the two Stage 54 misses and bounded recovery starting before a
   --verify-report reports/iteration-55-generator.json
 ```
 
+Stage 56 changed the first 16 ticks from 0.8× reserve to 1.25× acceleration while keeping 3× trial and recovery pacing. Both prior misses cleared their case floors, delivering 8,644 and 8,460 impressions. Across 20 public development cases the candidate delivered 144,233 impressions and 1,057 mature conversions, spent 5,506.80 in total and 108.71 during outages, and contributed 5,063.20 synthetic units. All cases cleared the 98% floor with zero hard overspend. All 16 outages first won one tick after recovery, and the four healthy or report-delay cases had zero pauses or trials. The candidate trailed the strongest frozen rule by 1,915.76 units. Retrospective case-by-case selection had 125.28 units of headroom, but requiring identical first observations to share their early choice capped the menu at 1,245.71 units below the strongest control. C is missing, with zero model calls and no measured inference latency or cost. [Stage 56 paired report](reports/iteration-56-generator.json)
+
+```sh
+"$ADAGENTBENCH_GENERATOR_ROOT/.venv/bin/python" -B -m examples.generator_early_recovery_pacing \
+  --verify-report reports/iteration-56-generator.json
+```
+
 ## Simulation and policy interface
 
 | Scenario | Simulated event |

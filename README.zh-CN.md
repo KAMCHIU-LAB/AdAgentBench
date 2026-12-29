@@ -270,6 +270,13 @@ python3.12 -B -m examples.generator_model_evidence --study feedback
   --verify-report reports/iteration-55-generator.json
 ```
 
+阶段 56 将前 16 拍的 0.8 倍预留改为 1.25 倍加速，保持试投与后续恢复都为 3 倍。两场原欠量案例分别获得 8,644 和 8,460 次展示，均过线。20 场公开开发案例合计 144,233 次展示、1,057 次成熟转化，广告费 5,506.80，故障窗消耗 108.71，成熟净贡献 5,063.20 合成单位。逐场达到 98% 展示门槛，硬超支为零，16 场故障均于恢复后一拍成交，四场健康或仅报表延迟案例均无暂停或试投。候选净贡献比最强冻结规则少 1,915.76。按终局逐场择优有 125.28 的空间。要求首拍观测相同的场次共用早期选择后，菜单净贡献上界比最强对照低 1,245.71。真实 C 缺失，模型调用为零，推理延时和费用无实测。[阶段 56 配对报告](reports/iteration-56-generator.json)
+
+```sh
+"$ADAGENTBENCH_GENERATOR_ROOT/.venv/bin/python" -B -m examples.generator_early_recovery_pacing \
+  --verify-report reports/iteration-56-generator.json
+```
+
 ## 模拟环境与策略接入
 
 | 情景 | 模拟事件 |
