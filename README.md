@@ -6,9 +6,11 @@ AdAgentBench is an offline CPU benchmark for numeric ad bidding, delivery econom
 
 ## Current scope and progress
 
-AdAgentBench is an engineering benchmark for testing an additional decision layer on top of a frozen bidder. Stages 40–57 cover budget reserves, fault recovery, pacing, and the trade-off between recovering impressions and preserving mature net contribution. Stage 57 is a reproducible rule experiment on 20 synthetic development cases. Two of four delayed-acceleration variants met the impression floor in every case. All four stayed within budget and fell short of the strongest frozen rule on net contribution.
+AdAgentBench is an engineering benchmark for testing an additional decision layer on top of a frozen bidder. Stages 40–75 cover budget reserves, fault recovery and pacing. The final verified checkpoint is Stage 75. Its audit grouped cases by the observations and actions visible before each decision and reached the joint case gates in at most 17 of 20 synthetic development cases. Under that rule menu, there was no admissible inference-cost headroom.
 
-[Stage 57 report](reports/iteration-57-generator.json) · [Progress log (Chinese)](PROGRESS.md) · [Engineering record](docs/EVOLUTION.md) · [Design, literature and evidence limits](docs/agent-bidding.md)
+The continuous iteration has ended. Stage 76 is retained as a draft experiment with its code, test and recorded report. The report uses the same 20 development cases and records zero model calls. Stage 76 did not complete acceptance before shutdown.
+
+[Stage 75 audit](reports/iteration-75-generator.json) · [Stage 76 draft report](reports/iteration-76-generator.json) · [Progress log (Chinese)](PROGRESS.md) · [Engineering record](docs/EVOLUTION.md) · [Design, literature and evidence limits](docs/agent-bidding.md)
 
 ```mermaid
 flowchart LR
@@ -295,6 +297,138 @@ Stage 56 changed the first 16 ticks from 0.8× reserve to 1.25× acceleration wh
 ```sh
 "$ADAGENTBENCH_GENERATOR_ROOT/.venv/bin/python" -B -m examples.generator_early_recovery_pacing \
   --verify-report reports/iteration-56-generator.json
+```
+
+Stage 57 replayed four later switches from 0.8× reserve to 1.25× acceleration on the same 20 public development cases. The best delayed rule to meet the delivery floor switched at tick 8. It delivered 144,129 impressions and 1,059 mature conversions, spent 5,499.84 overall and 124.70 during outages, and contributed 5,090.16 synthetic units. It stayed within budget in all cases and first won one tick after recovery in all 16 outages. Its contribution trailed the strongest frozen rule by 1,888.80. The full visible history through tick 15 kept the same four groups, and the history-consistent menu ceiling was 1,160.04 below the strongest control. C is missing, with zero model calls and no measured inference latency or cost. [Stage 57 paired report](reports/iteration-57-generator.json)
+
+```sh
+"$ADAGENTBENCH_GENERATOR_ROOT/.venv/bin/python" -B -m examples.generator_delayed_acceleration \
+  --verify-report reports/iteration-57-generator.json
+```
+
+Stage 58 kept the tick-8 switch and 3× trial and applied the frozen adaptive rule after the trial. It delivered 141,676 impressions and 1,148 mature conversions across 20 public development cases, spent 5,458.26 overall and 124.70 during outages, and contributed 6,021.74 synthetic units. That gained 931.58 over the matched fixed suffix but trailed the strongest frozen control by 957.22. It met the 98% floor in 18 cases with zero hard overspend. All 16 outages first won one tick after recovery, and healthy and report-delay traces matched the fixed suffix. Even the hindsight routing ceiling at the first post-trial decision was 957.91 below the strongest control after requiring every case to meet the floor. C is missing, with zero calls and no measured inference latency or cost. [Stage 58 paired report](reports/iteration-58-generator.json)
+
+```sh
+"$ADAGENTBENCH_GENERATOR_ROOT/.venv/bin/python" -B -m examples.generator_recovery_event_menu \
+  --verify-report reports/iteration-58-generator.json
+```
+
+Stage 59 replayed one 3× boost at each of the 14 post-trial ticks on each of the two Stage 58 misses. The highest-delivery attempts reached 8,134 and 7,840 impressions, 41 and 27 below the 98% floors. All 28 replays stayed within budget and first won one tick after recovery. Switching both cases to fixed 3× pacing cleared the floors but cost 47.78 synthetic contribution units with the strongest frozen rule held in the other 18 cases. Hindsight purchases under the 3× generator proposal cap give a pooled contribution ceiling of +44.92 units. This ceiling uses final prices and mature conversions. C is missing, with zero model calls and no measured latency or cost. [Stage 59 tick replays and purchase bounds](reports/iteration-59-generator.json)
+
+```sh
+"$ADAGENTBENCH_GENERATOR_ROOT/.venv/bin/python" -B -m examples.generator_recovery_tick_boost \
+  --verify-report reports/iteration-59-generator.json
+```
+
+Stage 60 froze a rule that bids at 3× on each of the first two post-trial ticks where visible opportunities are positive and at most 75% of the earlier active-tick average. On 20 new public development cases, it recorded 141,072 impressions, 1,223 mature conversions, 5,399.05 in ad spend, 138.10 in outage spend and 6,830.95 in mature net contribution. It cleared the 98% delivery floor in 18 cases and fell 725.29 synthetic contribution units below the strongest frozen rule. All cases stayed within budget. Delivery resumed one tick after recovery in all 16 outages. The healthy and reporting-delay cases had no pauses, trials or boosts. C is missing, with zero model calls and no measured inference latency or cost. [Stage 60 paired report](reports/iteration-60-generator.json)
+
+```sh
+"$ADAGENTBENCH_GENERATOR_ROOT/.venv/bin/python" -B -m examples.generator_recovery_short_boost \
+  --verify-report reports/iteration-60-generator.json
+```
+
+Stage 61 held trial settlement fixed on the two Stage 60 delivery misses. A fixed 3× post-trial rule delivered 7,311 and 7,838 impressions, with 50 and 46 mature conversions, outage spend of 9.98 and 9.70, and mature net contribution of 225.53 and 164.79 synthetic units. Both stayed within budget and resumed delivery one tick after recovery. Even with hindsight purchases at up to 3× the frozen proposal cap, seed 28001 was 813 impressions short of the 98% floor. Seed 28019 could reach its floor with a mature net ceiling of 172.43. The relaxed panel therefore reached at most 19 of 20 delivery floors, leaving no feasible inference break-even cost for this post-trial design. C is missing, with zero model calls and no measured latency or cost. [Stage 61 report](reports/iteration-61-generator.json)
+
+```sh
+"$ADAGENTBENCH_GENERATOR_ROOT/.venv/bin/python" -B -m examples.generator_recovery_short_boost_headroom \
+  --verify-report reports/iteration-61-generator.json
+```
+
+Stage 62 replayed 20 public development cases, starting 1.25× acceleration at tick 0 instead of tick 8 and keeping the 3× trial and recovery multipliers. It delivered 143,502 impressions and 1,120 mature conversions, with 5,455.87 in ad spend, 126.35 in outage spend and 5,744.13 in mature net contribution. It met the 98% floor in 19 of 20 cases and earned 1,812.11 fewer synthetic units than the strongest frozen rule. All cases stayed within budget. Delivery resumed one tick after recovery in all 16 outages, and neither healthy nor reporting-delay cases triggered a pause or trial. Even with hindsight purchases from the trial, seed 28001 remained 328 impressions short. The joint gate failed. C is missing, with zero model calls and no measured inference latency or cost. [Stage 62 report](reports/iteration-62-generator.json)
+
+```sh
+"$ADAGENTBENCH_GENERATOR_ROOT/.venv/bin/python" -B -m examples.generator_pretrial_pacing \
+  --verify-report reports/iteration-62-generator.json
+```
+
+Stage 63 increased the bid multiplier for the first 16 ticks from 1.25× to 1.5× on the same 20 public development cases. The rule met all 20 delivery floors with zero hard overspend. It delivered 145,960 impressions and 1,135 mature conversions, with 5,511.03 in ad spend, 107.62 in outage spend and 5,838.97 in mature net contribution. It fell 1,717.27 synthetic units below the strongest frozen rule and failed the joint gate. All 16 outages resumed delivery one tick after recovery, and neither healthy nor reporting-delay cases triggered a pause or trial. Seed 28001 reached 8,748 impressions against its 8,316 floor. Hindsight purchase selection and per-case arm choice show economic headroom under relaxed assumptions. C is missing, with zero model calls and no measured inference latency or cost. [Stage 63 report](reports/iteration-63-generator.json)
+
+```sh
+"$ADAGENTBENCH_GENERATOR_ROOT/.venv/bin/python" -B -m examples.generator_early_cap \
+  --verify-report reports/iteration-63-generator.json
+```
+
+Stage 64 kept the strongest rule's adaptive recovery and replayed a 1.5× early switch at tick 0 or 8 across the same 20 public development cases. The switches met 19 and 18 delivery floors, with zero hard overspend, and trailed the frozen rule by 801.39 and 813.39 in mature net contribution. Both resumed delivery one tick after recovery in all 16 outages, with no pauses or trials in healthy or reporting-delay cases. The visible histories formed the same four groups at both checkpoints. Adding Stage 63's fixed-recovery arm to the menu yielded a hindsight gain of 101.23 when each case could choose independently. Requiring identical visible histories to share a decision lowered that ceiling to 639.37 synthetic units below the frozen rule. Arm C is missing. Model calls were zero, and inference latency and cost were unmeasured. [Stage 64 report](reports/iteration-64-generator.json)
+
+```sh
+"$ADAGENTBENCH_GENERATOR_ROOT/.venv/bin/python" -B -m examples.generator_early_cap_routing \
+  --verify-report reports/iteration-64-generator.json
+```
+
+Stage 65 tested a single 3× bid multiplier on the first resume tick after the settled trial, followed by adaptive pacing, on the same 20 public development cases. Seed 28001 rose from 8,273 to 8,331 impressions against a floor of 8,316, with 57 mature conversions and 1.95 more in ad spend. The rule delivered 144,203 impressions and 1,198 mature conversions, with 5,480.03 in ad spend, 107.62 in outage spend and 6,499.97 in mature net contribution. It met all 20 delivery floors with zero hard overspend but trailed the strongest frozen rule by 1,056.26 synthetic units. All 16 outages resumed delivery one tick after recovery. Healthy and reporting-delay cases had no pause, trial or recovery boost. Even selecting the better suffix in hindsight under the visible-history constraint left a 793.36-unit deficit. Arm C is missing, with zero model calls and no measured inference latency or cost. [Stage 65 report](reports/iteration-65-generator.json)
+
+```sh
+"$ADAGENTBENCH_GENERATOR_ROOT/.venv/bin/python" -B -m examples.generator_recovery_first_resume \
+  --verify-report reports/iteration-65-generator.json
+```
+
+Stage 66 used the same first-resume 3× boost on the strongest frozen rule's settled trial ledger. Across 20 public development cases the boost delivered 137,787 impressions and 1,263 mature conversions, with 5,311.39 in ad spend, 161.55 in outage spend and 7,318.61 in mature net contribution. It added 494 impressions and lost 237.62 synthetic contribution units against the frozen rule. Both rules passed 17 of 20 delivery floors, stayed within budget and resumed delivery one tick after recovery in all 16 outages. The four healthy and reporting-delay cases had identical outcomes and zero false pauses. Even relaxed purchases within the frozen quote envelope left two long, half-traffic outages short by 2,041 and 413 impressions. The joint gate failed and the tested menu has zero inference cost headroom. Arm C is missing, with zero model calls and no measured inference latency or cost. [Stage 66 report](reports/iteration-66-generator.json)
+
+```sh
+"$ADAGENTBENCH_GENERATOR_ROOT/.venv/bin/python" -B -m examples.generator_strong_control_recovery \
+  --verify-report reports/iteration-66-generator.json
+```
+
+Stage 67 lowered the first visible healthy trial from 3× to 0.25× while keeping the strongest frozen rule's pre-trial ledger and adaptive recovery. Across 20 public development cases, the lighter trial delivered 135,369 impressions and 1,259 mature conversions, with 5,238.16 in ad spend, 161.55 in outage spend and 7,351.84 in mature net contribution. It passed 16 of 20 delivery floors versus 17 for the control, with zero hard overspend and 204.40 less contribution. All 16 outage cases resumed delivery one tick after recovery, and none of the four healthy or reporting-delay cases paused or ran a trial. Relaxing purchases from before trial settlement still left two long, half-traffic outages short by 2,041 and 413 impressions. The joint gate failed. Arm C is missing, with zero model calls and no measured inference latency or cost. [Stage 67 report](reports/iteration-67-generator.json)
+
+```sh
+"$ADAGENTBENCH_GENERATOR_ROOT/.venv/bin/python" -B -m examples.generator_strong_control_trial \
+  --verify-report reports/iteration-67-generator.json
+```
+
+Stage 68 replayed a single early 1.5× bid increase at each of five checkpoints on the strongest frozen rule. Across the same 20 public development cases, the tick-4 rule delivered 139,019 impressions and 1,310 mature conversions, with 5,363.28 in ad spend, 156.80 in outage spend and 7,736.72 in mature net contribution. It gained 180.48 synthetic units over the frozen rule and met 18 of 20 delivery floors, with zero hard overspend. All 16 outage cases resumed delivery one tick after recovery. The two healthy cases lost 60.01 in total net contribution, and one reporting-delay case lost 10.00. The four cases had zero pauses and trials. Even choosing the best delivery separately for each long, half-traffic outage left gaps of 1,932 and 982 impressions. The tested menu failed the joint gate and has zero inference cost headroom. Arm C is missing, with zero model calls and no measured inference latency or cost. [Stage 68 report](reports/iteration-68-generator.json)
+
+```sh
+"$ADAGENTBENCH_GENERATOR_ROOT/.venv/bin/python" -B -m examples.generator_preoutage_pulse \
+  --verify-report reports/iteration-68-generator.json
+```
+
+Stage 69 crossed the tick-4 bid increase with a 3× bid at the first resume after the settled trial. Across the same 20 public development cases, the combined rule delivered 139,384 impressions and 1,279 mature conversions, with 5,367.42 in ad spend, 156.80 in outage spend and 7,422.58 in mature net contribution. It met 18 of 20 delivery floors, with zero hard overspend, and all 16 outage cases resumed delivery one tick after recovery. The combined rule lost 133.65 synthetic units versus the strongest frozen rule, and the two healthy cases and one reporting-delay case retained the losses from the early pulse. Even per-case hindsight selection from the four options left delivery gaps of 1,871 and 971 impressions. The joint gate failed and inference cost headroom was zero. Arm C is missing, with zero model calls and no measured inference latency or cost. [Stage 69 report](reports/iteration-69-generator.json)
+
+```sh
+"$ADAGENTBENCH_GENERATOR_ROOT/.venv/bin/python" -B -m examples.generator_pulse_recovery \
+  --verify-report reports/iteration-69-generator.json
+```
+
+Stage 70 replayed all eight combinations of 0.8× reserve and 1.5× bids at ticks 4, 8 and 15, with the trial and adaptive recovery fixed. On the same 20 public development cases, raising all three bids delivered 140,167 impressions and 1,279 mature conversions, with 5,389.33 in ad spend, 145.05 in outage spend and 7,400.67 in mature net contribution. It passed 18 of 20 delivery floors, spent within budget in every case and won its first recovery impression one tick after each of the 16 outages. It earned 155.57 fewer synthetic units than the strongest frozen rule. The two long outages with half recovery traffic still fell short by 1,492 and 701 impressions. Hindsight passed the per-case delivery, budget and healthy/report-delay contribution conditions in at most 18 cases. Routing on the observations available before each action passed at most 17. The joint gate failed, leaving zero inference cost headroom. Arm C is missing. The experiment recorded zero model calls and has no measured inference latency or cost. [Stage 70 report](reports/iteration-70-generator.json)
+
+```sh
+"$ADAGENTBENCH_GENERATOR_ROOT/.venv/bin/python" -B -m examples.generator_multi_pulse \
+  --verify-report reports/iteration-70-generator.json
+```
+
+Stage 71 used the same 20 public development cases to bound delivery from the start of each episode. With health pauses preserved, fixed prices and the original budgets allowed at most 10,331 and 10,372 impressions in the two long, half-traffic outages, against floors of 8,316 and 7,875. Raising the early multiplier cap or removing the quote cap added no eligible active opportunities. The calculation allows hindsight selection of individual auctions and relaxes auction order and feedback, so its net contribution ceiling gives no actionable inference budget. The report retains the original A/B and rule scores. Arm C is missing, with zero model calls and no measured inference latency or cost. [Stage 71 report](reports/iteration-71-generator.json)
+
+```sh
+"$ADAGENTBENCH_GENERATOR_ROOT/.venv/bin/python" -B -m examples.generator_full_horizon_bound \
+  --verify-report reports/iteration-71-generator.json
+```
+
+Stage 72 kept one quote per tick and the original auction order through the first budget-limited tick. The two long, half-traffic outages had upper bounds of 9,180 and 9,243 impressions, against floors of 8,316 and 7,875. The pooled mature net contribution ceiling was 8,205.77 synthetic units above the strongest frozen rule. The bound uses hindsight quote selection and permits arbitrary purchases with the residual budget after the first clip. Feasibility and inference cost headroom remain undetermined. Scores for A, B and the frozen rules are carried forward. Arm C is missing and there were zero model calls. [Stage 72 report](reports/iteration-72-generator.json)
+
+```sh
+"$ADAGENTBENCH_GENERATOR_ROOT/.venv/bin/python" -B -m examples.generator_ordered_auction_bound \
+  --verify-report reports/iteration-72-generator.json
+```
+
+Stage 73 paired an early budget clock with a fixed 1.5× increase over ticks 0–15, using the same health, trial and adaptive recovery rules. On 20 public development cases, the budget clock delivered 139,767 impressions and 1,305 mature conversions, spent 5,384.23 on ads and 157.47 during outages, and gained 109.53 in mature net contribution over the strongest frozen rule. It passed 18 of 20 delivery floors and lost contribution in both healthy cases and one report-delay case. Fixed acceleration passed 19 delivery floors and lost 801.39 in pooled contribution. Both stayed within budget and first won one tick after recovery in all 16 outages. The closest remaining outage missed by 43 impressions, and even hindsight selection across the tested rules met the per-case gates in only 19 cases. The joint gate failed. Arm C is missing, with zero model calls and no measured inference latency or cost. [Stage 73 report](reports/iteration-73-generator.json)
+
+```sh
+"$ADAGENTBENCH_GENERATOR_ROOT/.venv/bin/python" -B -m examples.generator_budget_clock \
+  --verify-report reports/iteration-73-generator.json
+```
+
+Stage 74 kept Stage 73’s fixed early pacing and settled trial, then tested 2.5× and 3× on the first resume tick in the same 20 public development cases. In the long, half-traffic outage for seed 28001, delivery rose from 8,273 to 8,307 and 8,331 impressions against a floor of 8,316. Mature conversions held at 57 and ad spend rose by 1.15 and 1.95 synthetic units. The 3× rule met all 20 delivery floors and lost 1,056.26 in pooled mature net contribution against the strongest frozen rule. Both boosts stayed within budget, kept outage spend at 107.62 across the panel, and first won one tick after recovery in all 16 outages. The four healthy and report-delay cases retained the fixed prefix’s losses. Only hindsight selection across opening and recovery policies met all per-case conditions, with an optimistic gain of 326.43. The shared-prefix menu covered 16 of 20 cases. Arm C is missing, with zero model calls and no measured inference latency or cost. [Stage 74 report](reports/iteration-74-generator.json)
+
+```sh
+"$ADAGENTBENCH_GENERATOR_ROOT/.venv/bin/python" -B -m examples.generator_recovery_event_boost \
+  --verify-report reports/iteration-74-generator.json
+```
+
+Stage 75 audits the 12 archived rules from Stages 70, 73 and 74. Cases with the same pre-decision observation history and prior actions must use the same action each tick. Hindsight selection by case met 20 of 20 case gates with 326.43 synthetic units of upside. With the shared-history constraint, the best coverage was 17 of 20. That selection produced 137,323 impressions, 1,295 mature conversions, 5,303.81 in ad spend, 159.96 in outage spend, and 7,646.19 in mature net contribution. The 89.95 gain over the strongest frozen rule fails the joint gate because three cases missed delivery. All 16 outages first won one tick after recovery, with zero hard overruns and no additional loss in healthy or reporting-delay cases. The finite menu has zero admissible inference headroom on these development cases. Arm C is missing. Model calls were zero, and inference latency and cost have no measurements. [Stage 75 audit](reports/iteration-75-generator.json)
+
+```sh
+python3.12 -B -m examples.generator_visible_routing --verify-report reports/iteration-75-generator.json
 ```
 
 ## Simulation and policy interface

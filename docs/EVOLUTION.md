@@ -2,12 +2,94 @@
 
 [简体中文](演进记录.md) · [Project overview](../README.md)
 
+## End of continuous iteration · 2026-12-29
+
+Continuous iteration ended after Stage 75 passed acceptance and before Stage 76 completed it. This archive combines the verified checkpoints with the published engineering notes and retains the Stage 76 code, test and report as draft evidence.
+
+Prior acceptance for Stage 75 recorded 166 tests. [Stage 75 audit](../reports/iteration-75-generator.json) · [Stage 76 draft report](../reports/iteration-76-generator.json)
+
+## Stage 75 · Visible-history routing audit · 2026-12-29
+
+Stage 74’s 326.43-unit hindsight gain used final outcomes to select the opening path. Enforcing one action per shared pre-decision history across the archived menu reduced maximum gate coverage to 17 of 20, leaving zero admissible inference headroom. [Routing audit](../reports/iteration-75-generator.json)
+
+## Stage 74 · First-resume bid boost · 2026-12-29
+
+Stage 73’s fixed early pacing left one long outage 43 impressions short. A single 3× resume bid cleared that floor, while both event boosts lost pooled contribution against the strongest frozen rule and the fixed-prefix menu still missed four per-case gates. [Paired replay](../reports/iteration-74-generator.json)
+
+## Stage 73 · Early budget pacing · 2026-12-29
+
+Stage 72 left both long, half-traffic outages above their delivery floors in its relaxed ceiling calculation. Replaying fixed acceleration and a settled-budget clock closed one delivery gap and reduced the other to 43 impressions, while the budget clock gained 109.53 in pooled contribution and missed the joint gate. [Paired replay](../reports/iteration-73-generator.json)
+
+## Stage 72 · Ordered auction settlement bound · 2026-12-29
+
+Stage 71 allowed individual hindsight purchases within each tick. Requiring one quote and preserving auction order through the first budget clip tightened all 20 delivery ceilings, while the two long, half-traffic outages remained above their floors in the relaxed calculation. [Ordered bound and paired scores](../reports/iteration-72-generator.json)
+
+## Stage 71 · Whole-episode traffic and budget bounds · 2026-12-29
+
+The three-tick menu left two long outages below the 98% delivery floor. Whole-episode fixed-price bounds kept the health pauses and put both cases above their floors, with ceilings of 10,331 and 10,372 impressions under hindsight purchasing. [Bound and paired controls](../reports/iteration-71-generator.json)
+
+## Stage 70 · Multi-tick early pacing · 2026-12-29
+
+Stage 69 left two long, half-traffic outages below the delivery floor. Replaying three early bid decisions reduced the gaps to 1,492 and 701 impressions, while shared pre-action observations limited routing to 17 of 20 cases under the per-case gates. [Paired replay and routing bound](../reports/iteration-70-generator.json)
+
+## Stage 69 · Early bid increase and first resume · 2026-12-29
+
+Two long, half-traffic outages still missed the delivery floor after a single early bid increase. Crossing the tick-4 increase with a first-resume boost isolated the combined effect and found 18 of 20 cases met the delivery floor, with 133.65 less net contribution than the strongest frozen rule. [Paired replay and routing bound](../reports/iteration-69-generator.json)
+
+## Stage 68 · One early bid increase · 2026-12-29
+
+Two long outages remained below the delivery floor even with relaxed purchases from before the recovery trial. A five-checkpoint replay isolated single-tick early increases and found that the best pooled gain, 180.48 synthetic units at tick 4, still left two delivery misses and reduced net contribution in both healthy cases. [Paired replay and routing bound](../reports/iteration-68-generator.json)
+
+## Stage 67 · Trial size before recovery · 2026-12-29
+
+Stage 66 found two delivery gaps that the post-trial quote envelope could not close. Moving the bound before trial settlement left both gaps unchanged, and a paired replay of the lighter trial reduced delivery and pooled contribution. [Trial replay and bounds](../reports/iteration-67-generator.json)
+
+## Stage 66 · Recovery after the strongest rule's trial · 2026-12-29
+
+Stage 65 cleared delivery on the early-acceleration path while losing pooled contribution. Holding the stronger rule's trial ledger fixed, the first-resume boost still passed only 17 of 20 floors and lost 237.62 synthetic units, with two long outages beyond even the relaxed post-trial quote envelope. [Paired replay and bounds](../reports/iteration-66-generator.json)
+
+## Stage 65 · First-resume boost · 2026-12-29
+
+Immediate early acceleration left one case 43 impressions short with adaptive recovery. A single 3× first-resume boost closed the gap and cleared 20 of 20 delivery floors on the reused development panel, but the joint gate still failed with net contribution 1,056.26 synthetic units below the strongest frozen rule. [Paired replay and bounds](../reports/iteration-65-generator.json)
+
+## Stage 64 · Visible history and early acceleration · 2026-12-29
+
+Stage 63 met delivery with an immediate 1.5× multiplier and fixed recovery, but its pooled net lagged the strongest rule. Stage 64 replayed two switch times with adaptive recovery and found that even a menu including Stage 63 fell 639.37 synthetic units short when cases with identical visible histories had to share a decision. [Paired replay and routing bounds](../reports/iteration-64-generator.json)
+
+## Stage 63 · Higher early bid multiplier · 2026-12-29
+
+The Stage 62 miss still needed 328 impressions under the from-trial bound, so Stage 63 increased only the first 16 ticks' multiplier and kept the health and recovery rules fixed. The replay cleared 20 of 20 delivery floors, yet mature net trailed the strongest frozen rule by 1,717.27 synthetic units, so further work depends on whether visible signals can route the higher multiplier selectively. [Paired replay and bounds](../reports/iteration-63-generator.json)
+
+## Stage 62 · Acceleration before the recovery trial · 2026-12-29
+
+The Stage 61 bounds left seed 28001 short by 813 impressions after trial settlement, so Stage 62 moved acceleration from tick 8 to tick 0 and held the recovery schedule fixed. The rule met delivery in 19 of 20 cases, trailed the strongest frozen rule by 1,812.11 units, and still left seed 28001 short by 328 impressions under the from-trial purchase bound. [Paired replay and bounds](../reports/iteration-62-generator.json)
+
+## Stage 61 · Delivery headroom after the low-flow trial · 2026-12-29
+
+Two Stage 60 cases missed the delivery floor despite a settled recovery trial. Holding that trial fixed and relaxing purchases within the 3× proposal envelope still left seed 28001 short by 813 impressions, so the next useful boundary to test is before trial settlement. [Replayed bounds](../reports/iteration-61-generator.json)
+
+## Stage 60 · Short recovery boost in low traffic · 2026-12-29
+
+Stage 59 showed that a single boost could not close either delivery gap, so Stage 60 froze a two-tick rule driven by visible traffic and ran it on new development seeds. It added 172 impressions over the shared-prefix adaptive rule, cleared delivery in 18 of 20 cases and trailed the strongest frozen rule by 725.29 synthetic contribution units. [Paired replay](../reports/iteration-60-generator.json)
+
+## Stage 59 · Single-tick recovery boost · 2026-12-29
+
+The Stage 58 adaptive suffix missed delivery in two long, thin-traffic outages, so Stage 59 held the settled trial fixed and replayed a 3× boost at each remaining tick. All 28 boosts fell short of delivery, while the fixed 3× suffix cleared both floors at a pooled contribution loss of 47.78 synthetic units and the hindsight purchase ceiling was +44.92. [Replays and bounds](../reports/iteration-59-generator.json)
+
+
+## Stage 58 · Recovery pacing at a visible event · 2026-12-29
+
+The best Stage 57 switch cleared delivery at a contribution loss, so Stage 58 held that prefix and trial fixed and tested the frozen adaptive recovery rule. It recovered 931.58 synthetic units relative to fixed pacing but missed two delivery floors, and the post-trial routing ceiling remained 957.91 units below the strongest frozen control. [Paired replay](../reports/iteration-58-generator.json)
+
+## Stage 57 · Delayed acceleration · 2026-12-29
+
+Stage 56 met delivery at a contribution loss, so Stage 57 tested whether reserving longer revealed a better time to accelerate. Two delayed switches met every delivery floor, and even the menu ceiling under shared choices for identical visible histories fell 1,160.04 synthetic units below the strongest frozen control. [Paired replay](../reports/iteration-57-generator.json)
+
 ## Stage 57 · Delayed acceleration and engineering scope · 2026-12-29
 
 Earlier acceleration closed delivery gaps on the development panel, but it was unclear whether waiting for additional visible history could preserve mature net contribution. Four delayed switches and a shared-history decision bound made that trade-off reproducible, and the project notes record the configuration-aware prediction and paired policy tests needed for a broader operating Agent.
 
 [Reproducible report](../reports/iteration-57-generator.json) · [Design and evidence](agent-bidding.md)
-
 
 ## Stage 56 · Early acceleration and recovery · 2026-12-29
 

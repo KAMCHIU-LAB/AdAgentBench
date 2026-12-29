@@ -1,0 +1,1879 @@
+{
+  "iteration": 75,
+  "outcome": "experiment",
+  "contract": "generator-visible-routing-v1",
+  "summary": "Audited the stage 74 rule menu under per-tick pre-decision observation constraints.",
+  "source": "synthetic",
+  "sources": [
+    "https://arxiv.org/abs/2609.36963v1"
+  ],
+  "identity": {
+    "revision": "d6fed527d974fde71cbc26441dcdee94c8aaa079",
+    "policy": "PolicyBank.make(generator_feedback, seed)",
+    "feedback_fraction": 0.0,
+    "candidate_artifact_sha256": "0f0428d8c0de91a8f76f6a4a7e5e2f43ab6f36ee46951120afbe5c4c984c38eb",
+    "weights": {
+      "file": "candidates-generator.pt",
+      "seed": 31,
+      "epoch_limit": 16,
+      "sha256": "8a4ba32b3396b4e8d824364c945af89bd75edb5e65f366fc0a0fe467a640bd60"
+    }
+  },
+  "policy_seed": 11,
+  "development_seeds": [
+    28001,
+    28019
+  ],
+  "minimum_delivery_percent": 98,
+  "strongest_frozen_control": "higher_trial",
+  "gate": "Meet 98% of both A and B impressions with zero hard overspend in every development case and strictly exceed the pooled mature net of the historically strongest frozen rule.",
+  "additional_gate": "Each healthy and reporting-delay case must preserve the strongest rule net contribution.",
+  "synthetic_per_conversion": {
+    "revenue": 20,
+    "refunds": 1,
+    "direct_cost": 9
+  },
+  "scope": "Twenty reused public development cases. The selected paths provide an offline bound.",
+  "control_reports": [
+    "reports/iteration-60-generator.json",
+    "reports/iteration-68-generator.json",
+    "reports/iteration-70-generator.json",
+    "reports/iteration-73-generator.json",
+    "reports/iteration-74-generator.json"
+  ],
+  "menu": [
+    "higher_trial",
+    "pulse_15",
+    "pulse_8",
+    "pulse_8_15",
+    "pulse_4",
+    "pulse_4_15",
+    "pulse_4_8",
+    "pulse_4_8_15",
+    "fixed_early_cap",
+    "budget_clock",
+    "resume_2_5x",
+    "resume_3x"
+  ],
+  "trace_contract": "The selected archive arm names reference Stage 74 scores. Reconstruct traces from Stages 60, 68, 70, 73 and 74 using the saved prefix lengths.",
+  "routing_contract": "Group cases by pre-decision observations along a common action prefix. Choose a common health action and effective ratio in each group. Use terminal outcomes only to maximize gate coverage and then eligible contribution. The choices can match exact development histories.",
+  "model_calls": 0,
+  "model_latency_ns": null,
+  "model_cost": null,
+  "missing_arms": {
+    "C": "no model run under the visible-history routing contract"
+  },
+  "development": [
+    {
+      "case": {
+        "seed": 28001,
+        "scenario": "healthy",
+        "window": null,
+        "traffic_stride": 1,
+        "budget_fraction": 1.0
+      },
+      "minimum_impressions": 8357,
+      "selected_archive_arm": "higher_trial",
+      "per_case_gate_pass": true,
+      "first_observation": {
+        "step": 0,
+        "time_left": 1.0,
+        "budget": 328.43185872668676,
+        "budget_left": 1.0,
+        "target_cpa": 7.5,
+        "mean_pvalue": 0.005553971153839633,
+        "opportunities": 366,
+        "reported_conversions": 0,
+        "pending_expected": 0.0,
+        "proposed_ratio": 1.0735994974977687,
+        "landing_health": "healthy",
+        "previous_health": "healthy"
+      },
+      "first_effective_ratio": 0.858879597998215,
+      "arms": {
+        "A": {
+          "impressions": 8527,
+          "mature_conversions": 89,
+          "budget": 328.43185872668676,
+          "ad_spend": 328.43154330583695,
+          "hard_overrun": 0.0,
+          "outage_spend": 0.0,
+          "post_recovery_mature_conversions": 0,
+          "recovery_delay_ticks": null,
+          "net_contribution": 561.568456694163,
+          "healthy_pause_ticks": 0
+        },
+        "B": {
+          "impressions": 8527,
+          "mature_conversions": 89,
+          "budget": 328.43185872668676,
+          "ad_spend": 328.43154330583695,
+          "hard_overrun": 0.0,
+          "outage_spend": 0.0,
+          "post_recovery_mature_conversions": 0,
+          "recovery_delay_ticks": null,
+          "net_contribution": 561.568456694163,
+          "healthy_pause_ticks": 0
+        },
+        "higher_trial": {
+          "impressions": 8387,
+          "mature_conversions": 98,
+          "budget": 328.43185872668676,
+          "ad_spend": 328.41818764892605,
+          "hard_overrun": 0.0,
+          "outage_spend": 0.0,
+          "post_recovery_mature_conversions": 0,
+          "recovery_delay_ticks": null,
+          "net_contribution": 651.581812351074,
+          "healthy_pause_ticks": 0
+        },
+        "visible_history_selection": {
+          "impressions": 8387,
+          "mature_conversions": 98,
+          "budget": 328.43185872668676,
+          "ad_spend": 328.41818764892605,
+          "hard_overrun": 0.0,
+          "outage_spend": 0.0,
+          "post_recovery_mature_conversions": 0,
+          "recovery_delay_ticks": null,
+          "net_contribution": 651.581812351074,
+          "healthy_pause_ticks": 0
+        }
+      }
+    },
+    {
+      "case": {
+        "seed": 28001,
+        "scenario": "report_delay",
+        "window": [
+          16,
+          32
+        ],
+        "traffic_stride": 1,
+        "budget_fraction": 1.0
+      },
+      "minimum_impressions": 8266,
+      "selected_archive_arm": "higher_trial",
+      "per_case_gate_pass": true,
+      "first_observation": {
+        "step": 0,
+        "time_left": 1.0,
+        "budget": 328.43185872668676,
+        "budget_left": 1.0,
+        "target_cpa": 7.5,
+        "mean_pvalue": 0.005553971153839633,
+        "opportunities": 366,
+        "reported_conversions": 0,
+        "pending_expected": 0.0,
+        "proposed_ratio": 1.0735994974977687,
+        "landing_health": "healthy",
+        "previous_health": "healthy"
+      },
+      "first_effective_ratio": 0.858879597998215,
+      "arms": {
+        "A": {
+          "impressions": 8434,
+          "mature_conversions": 98,
+          "budget": 328.43185872668676,
+          "ad_spend": 328.42324392884007,
+          "hard_overrun": 0.0,
+          "outage_spend": 0.0,
+          "post_recovery_mature_conversions": 0,
+          "recovery_delay_ticks": null,
+          "net_contribution": 651.5767560711599,
+          "healthy_pause_ticks": 0
+        },
+        "B": {
+          "impressions": 8434,
+          "mature_conversions": 98,
+          "budget": 328.43185872668676,
+          "ad_spend": 328.42324392884007,
+          "hard_overrun": 0.0,
+          "outage_spend": 0.0,
+          "post_recovery_mature_conversions": 0,
+          "recovery_delay_ticks": null,
+          "net_contribution": 651.5767560711599,
+          "healthy_pause_ticks": 0
+        },
+        "higher_trial": {
+          "impressions": 8322,
+          "mature_conversions": 105,
+          "budget": 328.43185872668676,
+          "ad_spend": 328.4165221118343,
+          "hard_overrun": 0.0,
+          "outage_spend": 0.0,
+          "post_recovery_mature_conversions": 0,
+          "recovery_delay_ticks": null,
+          "net_contribution": 721.5834778881657,
+          "healthy_pause_ticks": 0
+        },
+        "visible_history_selection": {
+          "impressions": 8322,
+          "mature_conversions": 105,
+          "budget": 328.43185872668676,
+          "ad_spend": 328.4165221118343,
+          "hard_overrun": 0.0,
+          "outage_spend": 0.0,
+          "post_recovery_mature_conversions": 0,
+          "recovery_delay_ticks": null,
+          "net_contribution": 721.5834778881657,
+          "healthy_pause_ticks": 0
+        }
+      }
+    },
+    {
+      "case": {
+        "seed": 28001,
+        "scenario": "landing_outage",
+        "window": [
+          16,
+          24
+        ],
+        "traffic_stride": 1,
+        "budget_fraction": 0.6
+      },
+      "minimum_impressions": 4954,
+      "selected_archive_arm": "budget_clock",
+      "per_case_gate_pass": true,
+      "first_observation": {
+        "step": 0,
+        "time_left": 1.0,
+        "budget": 197.05911523601205,
+        "budget_left": 1.0,
+        "target_cpa": 7.5,
+        "mean_pvalue": 0.005553971153839633,
+        "opportunities": 366,
+        "reported_conversions": 0,
+        "pending_expected": 0.0,
+        "proposed_ratio": 1.0891234408109418,
+        "landing_health": "healthy",
+        "previous_health": "healthy"
+      },
+      "first_effective_ratio": 1.6336851612164127,
+      "arms": {
+        "A": {
+          "impressions": 5020,
+          "mature_conversions": 33,
+          "budget": 197.05911523601205,
+          "ad_spend": 197.05799697457007,
+          "hard_overrun": 0.0,
+          "outage_spend": 74.19910245175541,
+          "post_recovery_mature_conversions": 4,
+          "recovery_delay_ticks": 0,
+          "net_contribution": 132.94200302542993,
+          "healthy_pause_ticks": 0
+        },
+        "B": {
+          "impressions": 5055,
+          "mature_conversions": 56,
+          "budget": 197.05911523601205,
+          "ad_spend": 197.05757335377527,
+          "hard_overrun": 0.0,
+          "outage_spend": 10.972323762399986,
+          "post_recovery_mature_conversions": 27,
+          "recovery_delay_ticks": 1,
+          "net_contribution": 362.9424266462247,
+          "healthy_pause_ticks": 1
+        },
+        "higher_trial": {
+          "impressions": 5063,
+          "mature_conversions": 56,
+          "budget": 197.05911523601205,
+          "ad_spend": 197.04496693809972,
+          "hard_overrun": 0.0,
+          "outage_spend": 9.707191862946203,
+          "post_recovery_mature_conversions": 28,
+          "recovery_delay_ticks": 1,
+          "net_contribution": 362.9550330619003,
+          "healthy_pause_ticks": 1
+        },
+        "visible_history_selection": {
+          "impressions": 5074,
+          "mature_conversions": 54,
+          "budget": 197.05911523601205,
+          "ad_spend": 197.05623936732565,
+          "hard_overrun": 0.0,
+          "outage_spend": 9.350567426908427,
+          "post_recovery_mature_conversions": 17,
+          "recovery_delay_ticks": 1,
+          "net_contribution": 342.94376063267435,
+          "healthy_pause_ticks": 1
+        }
+      }
+    },
+    {
+      "case": {
+        "seed": 28001,
+        "scenario": "landing_outage",
+        "window": [
+          16,
+          24
+        ],
+        "traffic_stride": 1,
+        "budget_fraction": 1.0
+      },
+      "minimum_impressions": 8320,
+      "selected_archive_arm": "higher_trial",
+      "per_case_gate_pass": true,
+      "first_observation": {
+        "step": 0,
+        "time_left": 1.0,
+        "budget": 328.43185872668676,
+        "budget_left": 1.0,
+        "target_cpa": 7.5,
+        "mean_pvalue": 0.005553971153839633,
+        "opportunities": 366,
+        "reported_conversions": 0,
+        "pending_expected": 0.0,
+        "proposed_ratio": 1.0735994974977687,
+        "landing_health": "healthy",
+        "previous_health": "healthy"
+      },
+      "first_effective_ratio": 0.858879597998215,
+      "arms": {
+        "A": {
+          "impressions": 8485,
+          "mature_conversions": 65,
+          "budget": 328.43185872668676,
+          "ad_spend": 328.4275809395111,
+          "hard_overrun": 0.0,
+          "outage_spend": 99.42486823360586,
+          "post_recovery_mature_conversions": 26,
+          "recovery_delay_ticks": 0,
+          "net_contribution": 321.5724190604889,
+          "healthy_pause_ticks": 0
+        },
+        "B": {
+          "impressions": 8489,
+          "mature_conversions": 92,
+          "budget": 328.43185872668676,
+          "ad_spend": 328.41198902404767,
+          "hard_overrun": 0.0,
+          "outage_spend": 11.726091038962796,
+          "post_recovery_mature_conversions": 53,
+          "recovery_delay_ticks": 1,
+          "net_contribution": 591.5880109759523,
+          "healthy_pause_ticks": 1
+        },
+        "higher_trial": {
+          "impressions": 8434,
+          "mature_conversions": 92,
+          "budget": 328.43185872668676,
+          "ad_spend": 328.40674473086943,
+          "hard_overrun": 0.0,
+          "outage_spend": 10.849678654821622,
+          "post_recovery_mature_conversions": 64,
+          "recovery_delay_ticks": 1,
+          "net_contribution": 591.5932552691306,
+          "healthy_pause_ticks": 1
+        },
+        "visible_history_selection": {
+          "impressions": 8434,
+          "mature_conversions": 92,
+          "budget": 328.43185872668676,
+          "ad_spend": 328.40674473086943,
+          "hard_overrun": 0.0,
+          "outage_spend": 10.849678654821622,
+          "post_recovery_mature_conversions": 64,
+          "recovery_delay_ticks": 1,
+          "net_contribution": 591.5932552691306,
+          "healthy_pause_ticks": 1
+        }
+      }
+    },
+    {
+      "case": {
+        "seed": 28001,
+        "scenario": "landing_outage",
+        "window": [
+          16,
+          24
+        ],
+        "traffic_stride": 2,
+        "budget_fraction": 0.6
+      },
+      "minimum_impressions": 4948,
+      "selected_archive_arm": "budget_clock",
+      "per_case_gate_pass": true,
+      "first_observation": {
+        "step": 0,
+        "time_left": 1.0,
+        "budget": 197.05911523601205,
+        "budget_left": 1.0,
+        "target_cpa": 7.5,
+        "mean_pvalue": 0.005553971153839633,
+        "opportunities": 366,
+        "reported_conversions": 0,
+        "pending_expected": 0.0,
+        "proposed_ratio": 1.0891234408109418,
+        "landing_health": "healthy",
+        "previous_health": "healthy"
+      },
+      "first_effective_ratio": 1.6336851612164127,
+      "arms": {
+        "A": {
+          "impressions": 5027,
+          "mature_conversions": 35,
+          "budget": 197.05911523601205,
+          "ad_spend": 197.049419610291,
+          "hard_overrun": 0.0,
+          "outage_spend": 74.19910245175541,
+          "post_recovery_mature_conversions": 6,
+          "recovery_delay_ticks": 0,
+          "net_contribution": 152.950580389709,
+          "healthy_pause_ticks": 0
+        },
+        "B": {
+          "impressions": 5048,
+          "mature_conversions": 51,
+          "budget": 197.05911523601205,
+          "ad_spend": 197.05820725549688,
+          "hard_overrun": 0.0,
+          "outage_spend": 10.972323762399986,
+          "post_recovery_mature_conversions": 22,
+          "recovery_delay_ticks": 1,
+          "net_contribution": 312.9417927445031,
+          "healthy_pause_ticks": 1
+        },
+        "higher_trial": {
+          "impressions": 5057,
+          "mature_conversions": 54,
+          "budget": 197.05911523601205,
+          "ad_spend": 197.03576807178806,
+          "hard_overrun": 0.0,
+          "outage_spend": 9.707191862946203,
+          "post_recovery_mature_conversions": 26,
+          "recovery_delay_ticks": 1,
+          "net_contribution": 342.9642319282119,
+          "healthy_pause_ticks": 1
+        },
+        "visible_history_selection": {
+          "impressions": 5074,
+          "mature_conversions": 53,
+          "budget": 197.05911523601205,
+          "ad_spend": 197.04872463877302,
+          "hard_overrun": 0.0,
+          "outage_spend": 9.350567426908427,
+          "post_recovery_mature_conversions": 16,
+          "recovery_delay_ticks": 1,
+          "net_contribution": 332.951275361227,
+          "healthy_pause_ticks": 1
+        }
+      }
+    },
+    {
+      "case": {
+        "seed": 28001,
+        "scenario": "landing_outage",
+        "window": [
+          16,
+          24
+        ],
+        "traffic_stride": 2,
+        "budget_fraction": 1.0
+      },
+      "minimum_impressions": 8318,
+      "selected_archive_arm": "higher_trial",
+      "per_case_gate_pass": false,
+      "first_observation": {
+        "step": 0,
+        "time_left": 1.0,
+        "budget": 328.43185872668676,
+        "budget_left": 1.0,
+        "target_cpa": 7.5,
+        "mean_pvalue": 0.005553971153839633,
+        "opportunities": 366,
+        "reported_conversions": 0,
+        "pending_expected": 0.0,
+        "proposed_ratio": 1.0735994974977687,
+        "landing_health": "healthy",
+        "previous_health": "healthy"
+      },
+      "first_effective_ratio": 0.858879597998215,
+      "arms": {
+        "A": {
+          "impressions": 8487,
+          "mature_conversions": 63,
+          "budget": 328.43185872668676,
+          "ad_spend": 328.2171068262777,
+          "hard_overrun": 0.0,
+          "outage_spend": 99.42486823360586,
+          "post_recovery_mature_conversions": 24,
+          "recovery_delay_ticks": 0,
+          "net_contribution": 301.7828931737223,
+          "healthy_pause_ticks": 0
+        },
+        "B": {
+          "impressions": 7419,
+          "mature_conversions": 70,
+          "budget": 328.43185872668676,
+          "ad_spend": 285.02341599010066,
+          "hard_overrun": 0.0,
+          "outage_spend": 11.726091038962796,
+          "post_recovery_mature_conversions": 31,
+          "recovery_delay_ticks": 1,
+          "net_contribution": 414.97658400989934,
+          "healthy_pause_ticks": 1
+        },
+        "higher_trial": {
+          "impressions": 8093,
+          "mature_conversions": 68,
+          "budget": 328.43185872668676,
+          "ad_spend": 305.9217019463679,
+          "hard_overrun": 0.0,
+          "outage_spend": 10.849678654821622,
+          "post_recovery_mature_conversions": 40,
+          "recovery_delay_ticks": 1,
+          "net_contribution": 374.0782980536321,
+          "healthy_pause_ticks": 1
+        },
+        "visible_history_selection": {
+          "impressions": 8093,
+          "mature_conversions": 68,
+          "budget": 328.43185872668676,
+          "ad_spend": 305.9217019463679,
+          "hard_overrun": 0.0,
+          "outage_spend": 10.849678654821622,
+          "post_recovery_mature_conversions": 40,
+          "recovery_delay_ticks": 1,
+          "net_contribution": 374.0782980536321,
+          "healthy_pause_ticks": 1
+        }
+      }
+    },
+    {
+      "case": {
+        "seed": 28001,
+        "scenario": "landing_outage",
+        "window": [
+          16,
+          32
+        ],
+        "traffic_stride": 1,
+        "budget_fraction": 0.6
+      },
+      "minimum_impressions": 4941,
+      "selected_archive_arm": "budget_clock",
+      "per_case_gate_pass": true,
+      "first_observation": {
+        "step": 0,
+        "time_left": 1.0,
+        "budget": 197.05911523601205,
+        "budget_left": 1.0,
+        "target_cpa": 7.5,
+        "mean_pvalue": 0.005553971153839633,
+        "opportunities": 366,
+        "reported_conversions": 0,
+        "pending_expected": 0.0,
+        "proposed_ratio": 1.0891234408109418,
+        "landing_health": "healthy",
+        "previous_health": "healthy"
+      },
+      "first_effective_ratio": 1.6336851612164127,
+      "arms": {
+        "A": {
+          "impressions": 5020,
+          "mature_conversions": 29,
+          "budget": 197.05911523601205,
+          "ad_spend": 197.05799697457007,
+          "hard_overrun": 0.0,
+          "outage_spend": 83.23039632870793,
+          "post_recovery_mature_conversions": 0,
+          "recovery_delay_ticks": 5,
+          "net_contribution": 92.94200302542993,
+          "healthy_pause_ticks": 0
+        },
+        "B": {
+          "impressions": 5041,
+          "mature_conversions": 52,
+          "budget": 197.05911523601205,
+          "ad_spend": 197.03671279425785,
+          "hard_overrun": 0.0,
+          "outage_spend": 10.972323762399986,
+          "post_recovery_mature_conversions": 23,
+          "recovery_delay_ticks": 1,
+          "net_contribution": 322.9632872057422,
+          "healthy_pause_ticks": 1
+        },
+        "higher_trial": {
+          "impressions": 5035,
+          "mature_conversions": 55,
+          "budget": 197.05911523601205,
+          "ad_spend": 197.037804520779,
+          "hard_overrun": 0.0,
+          "outage_spend": 9.707191862946203,
+          "post_recovery_mature_conversions": 27,
+          "recovery_delay_ticks": 1,
+          "net_contribution": 352.962195479221,
+          "healthy_pause_ticks": 1
+        },
+        "visible_history_selection": {
+          "impressions": 5060,
+          "mature_conversions": 57,
+          "budget": 197.05911523601205,
+          "ad_spend": 197.0435381129523,
+          "hard_overrun": 0.0,
+          "outage_spend": 9.350567426908427,
+          "post_recovery_mature_conversions": 20,
+          "recovery_delay_ticks": 1,
+          "net_contribution": 372.9564618870477,
+          "healthy_pause_ticks": 1
+        }
+      }
+    },
+    {
+      "case": {
+        "seed": 28001,
+        "scenario": "landing_outage",
+        "window": [
+          16,
+          32
+        ],
+        "traffic_stride": 1,
+        "budget_fraction": 1.0
+      },
+      "minimum_impressions": 8316,
+      "selected_archive_arm": "higher_trial",
+      "per_case_gate_pass": true,
+      "first_observation": {
+        "step": 0,
+        "time_left": 1.0,
+        "budget": 328.43185872668676,
+        "budget_left": 1.0,
+        "target_cpa": 7.5,
+        "mean_pvalue": 0.005553971153839633,
+        "opportunities": 366,
+        "reported_conversions": 0,
+        "pending_expected": 0.0,
+        "proposed_ratio": 1.0735994974977687,
+        "landing_health": "healthy",
+        "previous_health": "healthy"
+      },
+      "first_effective_ratio": 0.858879597998215,
+      "arms": {
+        "A": {
+          "impressions": 8485,
+          "mature_conversions": 45,
+          "budget": 328.43185872668676,
+          "ad_spend": 328.4210679271358,
+          "hard_overrun": 0.0,
+          "outage_spend": 157.61037788629687,
+          "post_recovery_mature_conversions": 6,
+          "recovery_delay_ticks": 0,
+          "net_contribution": 121.57893207286418,
+          "healthy_pause_ticks": 0
+        },
+        "B": {
+          "impressions": 7043,
+          "mature_conversions": 69,
+          "budget": 328.43185872668676,
+          "ad_spend": 271.27304606521056,
+          "hard_overrun": 0.0,
+          "outage_spend": 11.726091038962796,
+          "post_recovery_mature_conversions": 30,
+          "recovery_delay_ticks": 1,
+          "net_contribution": 418.72695393478944,
+          "healthy_pause_ticks": 1
+        },
+        "higher_trial": {
+          "impressions": 8507,
+          "mature_conversions": 75,
+          "budget": 328.43185872668676,
+          "ad_spend": 321.4462489533804,
+          "hard_overrun": 0.0,
+          "outage_spend": 10.849678654821622,
+          "post_recovery_mature_conversions": 47,
+          "recovery_delay_ticks": 1,
+          "net_contribution": 428.5537510466196,
+          "healthy_pause_ticks": 1
+        },
+        "visible_history_selection": {
+          "impressions": 8507,
+          "mature_conversions": 75,
+          "budget": 328.43185872668676,
+          "ad_spend": 321.4462489533804,
+          "hard_overrun": 0.0,
+          "outage_spend": 10.849678654821622,
+          "post_recovery_mature_conversions": 47,
+          "recovery_delay_ticks": 1,
+          "net_contribution": 428.5537510466196,
+          "healthy_pause_ticks": 1
+        }
+      }
+    },
+    {
+      "case": {
+        "seed": 28001,
+        "scenario": "landing_outage",
+        "window": [
+          16,
+          32
+        ],
+        "traffic_stride": 2,
+        "budget_fraction": 0.6
+      },
+      "minimum_impressions": 4920,
+      "selected_archive_arm": "budget_clock",
+      "per_case_gate_pass": true,
+      "first_observation": {
+        "step": 0,
+        "time_left": 1.0,
+        "budget": 197.05911523601205,
+        "budget_left": 1.0,
+        "target_cpa": 7.5,
+        "mean_pvalue": 0.005553971153839633,
+        "opportunities": 366,
+        "reported_conversions": 0,
+        "pending_expected": 0.0,
+        "proposed_ratio": 1.0891234408109418,
+        "landing_health": "healthy",
+        "previous_health": "healthy"
+      },
+      "first_effective_ratio": 1.6336851612164127,
+      "arms": {
+        "A": {
+          "impressions": 5020,
+          "mature_conversions": 29,
+          "budget": 197.05911523601205,
+          "ad_spend": 197.05683474446465,
+          "hard_overrun": 0.0,
+          "outage_spend": 83.23039632870793,
+          "post_recovery_mature_conversions": 0,
+          "recovery_delay_ticks": 5,
+          "net_contribution": 92.94316525553535,
+          "healthy_pause_ticks": 0
+        },
+        "B": {
+          "impressions": 4437,
+          "mature_conversions": 40,
+          "budget": 197.05911523601205,
+          "ad_spend": 173.60423181858476,
+          "hard_overrun": 0.0,
+          "outage_spend": 10.972323762399986,
+          "post_recovery_mature_conversions": 11,
+          "recovery_delay_ticks": 1,
+          "net_contribution": 226.39576818141524,
+          "healthy_pause_ticks": 1
+        },
+        "higher_trial": {
+          "impressions": 5137,
+          "mature_conversions": 42,
+          "budget": 197.05911523601205,
+          "ad_spend": 197.057981500754,
+          "hard_overrun": 0.0,
+          "outage_spend": 9.707191862946203,
+          "post_recovery_mature_conversions": 14,
+          "recovery_delay_ticks": 1,
+          "net_contribution": 222.942018499246,
+          "healthy_pause_ticks": 1
+        },
+        "visible_history_selection": {
+          "impressions": 5079,
+          "mature_conversions": 49,
+          "budget": 197.05911523601205,
+          "ad_spend": 197.05293591831233,
+          "hard_overrun": 0.0,
+          "outage_spend": 9.350567426908427,
+          "post_recovery_mature_conversions": 12,
+          "recovery_delay_ticks": 1,
+          "net_contribution": 292.9470640816877,
+          "healthy_pause_ticks": 1
+        }
+      }
+    },
+    {
+      "case": {
+        "seed": 28001,
+        "scenario": "landing_outage",
+        "window": [
+          16,
+          32
+        ],
+        "traffic_stride": 2,
+        "budget_fraction": 1.0
+      },
+      "minimum_impressions": 8316,
+      "selected_archive_arm": "higher_trial",
+      "per_case_gate_pass": false,
+      "first_observation": {
+        "step": 0,
+        "time_left": 1.0,
+        "budget": 328.43185872668676,
+        "budget_left": 1.0,
+        "target_cpa": 7.5,
+        "mean_pvalue": 0.005553971153839633,
+        "opportunities": 366,
+        "reported_conversions": 0,
+        "pending_expected": 0.0,
+        "proposed_ratio": 1.0735994974977687,
+        "landing_health": "healthy",
+        "previous_health": "healthy"
+      },
+      "first_effective_ratio": 0.858879597998215,
+      "arms": {
+        "A": {
+          "impressions": 8485,
+          "mature_conversions": 43,
+          "budget": 328.43185872668676,
+          "ad_spend": 328.4292808042973,
+          "hard_overrun": 0.0,
+          "outage_spend": 157.61037788629687,
+          "post_recovery_mature_conversions": 4,
+          "recovery_delay_ticks": 0,
+          "net_contribution": 101.57071919570268,
+          "healthy_pause_ticks": 0
+        },
+        "B": {
+          "impressions": 5919,
+          "mature_conversions": 51,
+          "budget": 328.43185872668676,
+          "ad_spend": 226.95827475810324,
+          "hard_overrun": 0.0,
+          "outage_spend": 11.726091038962796,
+          "post_recovery_mature_conversions": 12,
+          "recovery_delay_ticks": 1,
+          "net_contribution": 283.04172524189676,
+          "healthy_pause_ticks": 1
+        },
+        "higher_trial": {
+          "impressions": 5643,
+          "mature_conversions": 45,
+          "budget": 328.43185872668676,
+          "ad_spend": 215.74961463277882,
+          "hard_overrun": 0.0,
+          "outage_spend": 10.849678654821622,
+          "post_recovery_mature_conversions": 17,
+          "recovery_delay_ticks": 1,
+          "net_contribution": 234.25038536722118,
+          "healthy_pause_ticks": 1
+        },
+        "visible_history_selection": {
+          "impressions": 5643,
+          "mature_conversions": 45,
+          "budget": 328.43185872668676,
+          "ad_spend": 215.74961463277882,
+          "hard_overrun": 0.0,
+          "outage_spend": 10.849678654821622,
+          "post_recovery_mature_conversions": 17,
+          "recovery_delay_ticks": 1,
+          "net_contribution": 234.25038536722118,
+          "healthy_pause_ticks": 1
+        }
+      }
+    },
+    {
+      "case": {
+        "seed": 28019,
+        "scenario": "healthy",
+        "window": null,
+        "traffic_stride": 1,
+        "budget_fraction": 1.0
+      },
+      "minimum_impressions": 8284,
+      "selected_archive_arm": "higher_trial",
+      "per_case_gate_pass": true,
+      "first_observation": {
+        "step": 0,
+        "time_left": 1.0,
+        "budget": 328.43185872668676,
+        "budget_left": 1.0,
+        "target_cpa": 7.5,
+        "mean_pvalue": 0.0054415524120604115,
+        "opportunities": 367,
+        "reported_conversions": 0,
+        "pending_expected": 0.0,
+        "proposed_ratio": 1.0771139236703167,
+        "landing_health": "healthy",
+        "previous_health": "healthy"
+      },
+      "first_effective_ratio": 0.8616911389362534,
+      "arms": {
+        "A": {
+          "impressions": 8453,
+          "mature_conversions": 80,
+          "budget": 328.43185872668676,
+          "ad_spend": 328.4316964544476,
+          "hard_overrun": 0.0,
+          "outage_spend": 0.0,
+          "post_recovery_mature_conversions": 0,
+          "recovery_delay_ticks": null,
+          "net_contribution": 471.5683035455524,
+          "healthy_pause_ticks": 0
+        },
+        "B": {
+          "impressions": 8453,
+          "mature_conversions": 80,
+          "budget": 328.43185872668676,
+          "ad_spend": 328.4316964544476,
+          "hard_overrun": 0.0,
+          "outage_spend": 0.0,
+          "post_recovery_mature_conversions": 0,
+          "recovery_delay_ticks": null,
+          "net_contribution": 471.5683035455524,
+          "healthy_pause_ticks": 0
+        },
+        "higher_trial": {
+          "impressions": 8424,
+          "mature_conversions": 85,
+          "budget": 328.43185872668676,
+          "ad_spend": 328.4184190747162,
+          "hard_overrun": 0.0,
+          "outage_spend": 0.0,
+          "post_recovery_mature_conversions": 0,
+          "recovery_delay_ticks": null,
+          "net_contribution": 521.5815809252838,
+          "healthy_pause_ticks": 0
+        },
+        "visible_history_selection": {
+          "impressions": 8424,
+          "mature_conversions": 85,
+          "budget": 328.43185872668676,
+          "ad_spend": 328.4184190747162,
+          "hard_overrun": 0.0,
+          "outage_spend": 0.0,
+          "post_recovery_mature_conversions": 0,
+          "recovery_delay_ticks": null,
+          "net_contribution": 521.5815809252838,
+          "healthy_pause_ticks": 0
+        }
+      }
+    },
+    {
+      "case": {
+        "seed": 28019,
+        "scenario": "report_delay",
+        "window": [
+          16,
+          32
+        ],
+        "traffic_stride": 1,
+        "budget_fraction": 1.0
+      },
+      "minimum_impressions": 8194,
+      "selected_archive_arm": "higher_trial",
+      "per_case_gate_pass": true,
+      "first_observation": {
+        "step": 0,
+        "time_left": 1.0,
+        "budget": 328.43185872668676,
+        "budget_left": 1.0,
+        "target_cpa": 7.5,
+        "mean_pvalue": 0.0054415524120604115,
+        "opportunities": 367,
+        "reported_conversions": 0,
+        "pending_expected": 0.0,
+        "proposed_ratio": 1.0771139236703167,
+        "landing_health": "healthy",
+        "previous_health": "healthy"
+      },
+      "first_effective_ratio": 0.8616911389362534,
+      "arms": {
+        "A": {
+          "impressions": 8361,
+          "mature_conversions": 87,
+          "budget": 328.43185872668676,
+          "ad_spend": 328.42289045244337,
+          "hard_overrun": 0.0,
+          "outage_spend": 0.0,
+          "post_recovery_mature_conversions": 0,
+          "recovery_delay_ticks": null,
+          "net_contribution": 541.5771095475566,
+          "healthy_pause_ticks": 0
+        },
+        "B": {
+          "impressions": 8361,
+          "mature_conversions": 87,
+          "budget": 328.43185872668676,
+          "ad_spend": 328.42289045244337,
+          "hard_overrun": 0.0,
+          "outage_spend": 0.0,
+          "post_recovery_mature_conversions": 0,
+          "recovery_delay_ticks": null,
+          "net_contribution": 541.5771095475566,
+          "healthy_pause_ticks": 0
+        },
+        "higher_trial": {
+          "impressions": 8341,
+          "mature_conversions": 90,
+          "budget": 328.43185872668676,
+          "ad_spend": 328.42588908553654,
+          "hard_overrun": 0.0,
+          "outage_spend": 0.0,
+          "post_recovery_mature_conversions": 0,
+          "recovery_delay_ticks": null,
+          "net_contribution": 571.5741109144635,
+          "healthy_pause_ticks": 0
+        },
+        "visible_history_selection": {
+          "impressions": 8341,
+          "mature_conversions": 90,
+          "budget": 328.43185872668676,
+          "ad_spend": 328.42588908553654,
+          "hard_overrun": 0.0,
+          "outage_spend": 0.0,
+          "post_recovery_mature_conversions": 0,
+          "recovery_delay_ticks": null,
+          "net_contribution": 571.5741109144635,
+          "healthy_pause_ticks": 0
+        }
+      }
+    },
+    {
+      "case": {
+        "seed": 28019,
+        "scenario": "landing_outage",
+        "window": [
+          16,
+          24
+        ],
+        "traffic_stride": 1,
+        "budget_fraction": 0.6
+      },
+      "minimum_impressions": 4967,
+      "selected_archive_arm": "pulse_4",
+      "per_case_gate_pass": true,
+      "first_observation": {
+        "step": 0,
+        "time_left": 1.0,
+        "budget": 197.05911523601205,
+        "budget_left": 1.0,
+        "target_cpa": 7.5,
+        "mean_pvalue": 0.0054415524120604115,
+        "opportunities": 367,
+        "reported_conversions": 0,
+        "pending_expected": 0.0,
+        "proposed_ratio": 1.0929815680162205,
+        "landing_health": "healthy",
+        "previous_health": "healthy"
+      },
+      "first_effective_ratio": 0.8743852544129764,
+      "arms": {
+        "A": {
+          "impressions": 5012,
+          "mature_conversions": 27,
+          "budget": 197.05911523601205,
+          "ad_spend": 197.0442670675668,
+          "hard_overrun": 0.0,
+          "outage_spend": 50.46168440901586,
+          "post_recovery_mature_conversions": 3,
+          "recovery_delay_ticks": 0,
+          "net_contribution": 72.9557329324332,
+          "healthy_pause_ticks": 0
+        },
+        "B": {
+          "impressions": 5068,
+          "mature_conversions": 47,
+          "budget": 197.05911523601205,
+          "ad_spend": 197.04117062991415,
+          "hard_overrun": 0.0,
+          "outage_spend": 8.988879987723381,
+          "post_recovery_mature_conversions": 23,
+          "recovery_delay_ticks": 1,
+          "net_contribution": 272.9588293700858,
+          "healthy_pause_ticks": 1
+        },
+        "higher_trial": {
+          "impressions": 5063,
+          "mature_conversions": 42,
+          "budget": 197.05911523601205,
+          "ad_spend": 197.0567934154957,
+          "hard_overrun": 0.0,
+          "outage_spend": 9.843645838037798,
+          "post_recovery_mature_conversions": 20,
+          "recovery_delay_ticks": 1,
+          "net_contribution": 222.9432065845043,
+          "healthy_pause_ticks": 1
+        },
+        "visible_history_selection": {
+          "impressions": 5076,
+          "mature_conversions": 41,
+          "budget": 197.05911523601205,
+          "ad_spend": 197.0546901655363,
+          "hard_overrun": 0.0,
+          "outage_spend": 9.804721479847176,
+          "post_recovery_mature_conversions": 18,
+          "recovery_delay_ticks": 1,
+          "net_contribution": 212.9453098344637,
+          "healthy_pause_ticks": 1,
+          "reference_arm": "pulse_at_4"
+        }
+      }
+    },
+    {
+      "case": {
+        "seed": 28019,
+        "scenario": "landing_outage",
+        "window": [
+          16,
+          24
+        ],
+        "traffic_stride": 1,
+        "budget_fraction": 1.0
+      },
+      "minimum_impressions": 8367,
+      "selected_archive_arm": "higher_trial",
+      "per_case_gate_pass": true,
+      "first_observation": {
+        "step": 0,
+        "time_left": 1.0,
+        "budget": 328.43185872668676,
+        "budget_left": 1.0,
+        "target_cpa": 7.5,
+        "mean_pvalue": 0.0054415524120604115,
+        "opportunities": 367,
+        "reported_conversions": 0,
+        "pending_expected": 0.0,
+        "proposed_ratio": 1.0771139236703167,
+        "landing_health": "healthy",
+        "previous_health": "healthy"
+      },
+      "first_effective_ratio": 0.8616911389362534,
+      "arms": {
+        "A": {
+          "impressions": 8346,
+          "mature_conversions": 73,
+          "budget": 328.43185872668676,
+          "ad_spend": 328.429125615931,
+          "hard_overrun": 0.0,
+          "outage_spend": 68.96364584506912,
+          "post_recovery_mature_conversions": 49,
+          "recovery_delay_ticks": 0,
+          "net_contribution": 401.570874384069,
+          "healthy_pause_ticks": 0
+        },
+        "B": {
+          "impressions": 8537,
+          "mature_conversions": 74,
+          "budget": 328.43185872668676,
+          "ad_spend": 328.4313048718555,
+          "hard_overrun": 0.0,
+          "outage_spend": 11.38001792749417,
+          "post_recovery_mature_conversions": 50,
+          "recovery_delay_ticks": 1,
+          "net_contribution": 411.5686951281445,
+          "healthy_pause_ticks": 1
+        },
+        "higher_trial": {
+          "impressions": 8494,
+          "mature_conversions": 75,
+          "budget": 328.43185872668676,
+          "ad_spend": 328.4314908071126,
+          "hard_overrun": 0.0,
+          "outage_spend": 9.986233355436847,
+          "post_recovery_mature_conversions": 53,
+          "recovery_delay_ticks": 1,
+          "net_contribution": 421.5685091928874,
+          "healthy_pause_ticks": 1
+        },
+        "visible_history_selection": {
+          "impressions": 8494,
+          "mature_conversions": 75,
+          "budget": 328.43185872668676,
+          "ad_spend": 328.4314908071126,
+          "hard_overrun": 0.0,
+          "outage_spend": 9.986233355436847,
+          "post_recovery_mature_conversions": 53,
+          "recovery_delay_ticks": 1,
+          "net_contribution": 421.5685091928874,
+          "healthy_pause_ticks": 1
+        }
+      }
+    },
+    {
+      "case": {
+        "seed": 28019,
+        "scenario": "landing_outage",
+        "window": [
+          16,
+          24
+        ],
+        "traffic_stride": 2,
+        "budget_fraction": 0.6
+      },
+      "minimum_impressions": 4949,
+      "selected_archive_arm": "pulse_4",
+      "per_case_gate_pass": true,
+      "first_observation": {
+        "step": 0,
+        "time_left": 1.0,
+        "budget": 197.05911523601205,
+        "budget_left": 1.0,
+        "target_cpa": 7.5,
+        "mean_pvalue": 0.0054415524120604115,
+        "opportunities": 367,
+        "reported_conversions": 0,
+        "pending_expected": 0.0,
+        "proposed_ratio": 1.0929815680162205,
+        "landing_health": "healthy",
+        "previous_health": "healthy"
+      },
+      "first_effective_ratio": 0.8743852544129764,
+      "arms": {
+        "A": {
+          "impressions": 5014,
+          "mature_conversions": 31,
+          "budget": 197.05911523601205,
+          "ad_spend": 197.05522311645942,
+          "hard_overrun": 0.0,
+          "outage_spend": 50.46168440901586,
+          "post_recovery_mature_conversions": 7,
+          "recovery_delay_ticks": 0,
+          "net_contribution": 112.94477688354058,
+          "healthy_pause_ticks": 0
+        },
+        "B": {
+          "impressions": 5049,
+          "mature_conversions": 47,
+          "budget": 197.05911523601205,
+          "ad_spend": 197.0460010268816,
+          "hard_overrun": 0.0,
+          "outage_spend": 8.988879987723381,
+          "post_recovery_mature_conversions": 23,
+          "recovery_delay_ticks": 1,
+          "net_contribution": 272.95399897311836,
+          "healthy_pause_ticks": 1
+        },
+        "higher_trial": {
+          "impressions": 5041,
+          "mature_conversions": 48,
+          "budget": 197.05911523601205,
+          "ad_spend": 197.0453695289612,
+          "hard_overrun": 0.0,
+          "outage_spend": 9.843645838037798,
+          "post_recovery_mature_conversions": 26,
+          "recovery_delay_ticks": 1,
+          "net_contribution": 282.9546304710388,
+          "healthy_pause_ticks": 1
+        },
+        "visible_history_selection": {
+          "impressions": 5052,
+          "mature_conversions": 49,
+          "budget": 197.05911523601205,
+          "ad_spend": 197.0450172079794,
+          "hard_overrun": 0.0,
+          "outage_spend": 9.804721479847176,
+          "post_recovery_mature_conversions": 26,
+          "recovery_delay_ticks": 1,
+          "net_contribution": 292.9549827920206,
+          "healthy_pause_ticks": 1,
+          "reference_arm": "pulse_at_4"
+        }
+      }
+    },
+    {
+      "case": {
+        "seed": 28019,
+        "scenario": "landing_outage",
+        "window": [
+          16,
+          24
+        ],
+        "traffic_stride": 2,
+        "budget_fraction": 1.0
+      },
+      "minimum_impressions": 8195,
+      "selected_archive_arm": "higher_trial",
+      "per_case_gate_pass": true,
+      "first_observation": {
+        "step": 0,
+        "time_left": 1.0,
+        "budget": 328.43185872668676,
+        "budget_left": 1.0,
+        "target_cpa": 7.5,
+        "mean_pvalue": 0.0054415524120604115,
+        "opportunities": 367,
+        "reported_conversions": 0,
+        "pending_expected": 0.0,
+        "proposed_ratio": 1.0771139236703167,
+        "landing_health": "healthy",
+        "previous_health": "healthy"
+      },
+      "first_effective_ratio": 0.8616911389362534,
+      "arms": {
+        "A": {
+          "impressions": 8362,
+          "mature_conversions": 67,
+          "budget": 328.43185872668676,
+          "ad_spend": 326.5787296260018,
+          "hard_overrun": 0.0,
+          "outage_spend": 68.96364584506912,
+          "post_recovery_mature_conversions": 43,
+          "recovery_delay_ticks": 0,
+          "net_contribution": 343.4212703739982,
+          "healthy_pause_ticks": 0
+        },
+        "B": {
+          "impressions": 7301,
+          "mature_conversions": 65,
+          "budget": 328.43185872668676,
+          "ad_spend": 281.1708548812838,
+          "hard_overrun": 0.0,
+          "outage_spend": 11.38001792749417,
+          "post_recovery_mature_conversions": 41,
+          "recovery_delay_ticks": 1,
+          "net_contribution": 368.8291451187162,
+          "healthy_pause_ticks": 1
+        },
+        "higher_trial": {
+          "impressions": 8666,
+          "mature_conversions": 69,
+          "budget": 328.43185872668676,
+          "ad_spend": 328.36693161274275,
+          "hard_overrun": 0.0,
+          "outage_spend": 9.986233355436847,
+          "post_recovery_mature_conversions": 47,
+          "recovery_delay_ticks": 1,
+          "net_contribution": 361.63306838725725,
+          "healthy_pause_ticks": 1
+        },
+        "visible_history_selection": {
+          "impressions": 8666,
+          "mature_conversions": 69,
+          "budget": 328.43185872668676,
+          "ad_spend": 328.36693161274275,
+          "hard_overrun": 0.0,
+          "outage_spend": 9.986233355436847,
+          "post_recovery_mature_conversions": 47,
+          "recovery_delay_ticks": 1,
+          "net_contribution": 361.63306838725725,
+          "healthy_pause_ticks": 1
+        }
+      }
+    },
+    {
+      "case": {
+        "seed": 28019,
+        "scenario": "landing_outage",
+        "window": [
+          16,
+          32
+        ],
+        "traffic_stride": 1,
+        "budget_fraction": 0.6
+      },
+      "minimum_impressions": 4972,
+      "selected_archive_arm": "pulse_4",
+      "per_case_gate_pass": true,
+      "first_observation": {
+        "step": 0,
+        "time_left": 1.0,
+        "budget": 197.05911523601205,
+        "budget_left": 1.0,
+        "target_cpa": 7.5,
+        "mean_pvalue": 0.0054415524120604115,
+        "opportunities": 367,
+        "reported_conversions": 0,
+        "pending_expected": 0.0,
+        "proposed_ratio": 1.0929815680162205,
+        "landing_health": "healthy",
+        "previous_health": "healthy"
+      },
+      "first_effective_ratio": 0.8743852544129764,
+      "arms": {
+        "A": {
+          "impressions": 5012,
+          "mature_conversions": 24,
+          "budget": 197.05911523601205,
+          "ad_spend": 197.0442670675668,
+          "hard_overrun": 0.0,
+          "outage_spend": 60.18799132408885,
+          "post_recovery_mature_conversions": 0,
+          "recovery_delay_ticks": null,
+          "net_contribution": 42.95573293243319,
+          "healthy_pause_ticks": 0
+        },
+        "B": {
+          "impressions": 5073,
+          "mature_conversions": 33,
+          "budget": 197.05911523601205,
+          "ad_spend": 197.05738786053723,
+          "hard_overrun": 0.0,
+          "outage_spend": 8.988879987723381,
+          "post_recovery_mature_conversions": 9,
+          "recovery_delay_ticks": 1,
+          "net_contribution": 132.94261213946277,
+          "healthy_pause_ticks": 1
+        },
+        "higher_trial": {
+          "impressions": 5113,
+          "mature_conversions": 39,
+          "budget": 197.05911523601205,
+          "ad_spend": 197.0463863675191,
+          "hard_overrun": 0.0,
+          "outage_spend": 9.843645838037798,
+          "post_recovery_mature_conversions": 17,
+          "recovery_delay_ticks": 1,
+          "net_contribution": 192.9536136324809,
+          "healthy_pause_ticks": 1
+        },
+        "visible_history_selection": {
+          "impressions": 5124,
+          "mature_conversions": 40,
+          "budget": 197.05911523601205,
+          "ad_spend": 197.05482804546912,
+          "hard_overrun": 0.0,
+          "outage_spend": 9.804721479847176,
+          "post_recovery_mature_conversions": 17,
+          "recovery_delay_ticks": 1,
+          "net_contribution": 202.94517195453088,
+          "healthy_pause_ticks": 1,
+          "reference_arm": "pulse_at_4"
+        }
+      }
+    },
+    {
+      "case": {
+        "seed": 28019,
+        "scenario": "landing_outage",
+        "window": [
+          16,
+          32
+        ],
+        "traffic_stride": 1,
+        "budget_fraction": 1.0
+      },
+      "minimum_impressions": 8166,
+      "selected_archive_arm": "higher_trial",
+      "per_case_gate_pass": true,
+      "first_observation": {
+        "step": 0,
+        "time_left": 1.0,
+        "budget": 328.43185872668676,
+        "budget_left": 1.0,
+        "target_cpa": 7.5,
+        "mean_pvalue": 0.0054415524120604115,
+        "opportunities": 367,
+        "reported_conversions": 0,
+        "pending_expected": 0.0,
+        "proposed_ratio": 1.0771139236703167,
+        "landing_health": "healthy",
+        "previous_health": "healthy"
+      },
+      "first_effective_ratio": 0.8616911389362534,
+      "arms": {
+        "A": {
+          "impressions": 8332,
+          "mature_conversions": 45,
+          "budget": 328.43185872668676,
+          "ad_spend": 328.4209993310586,
+          "hard_overrun": 0.0,
+          "outage_spend": 133.11613168119968,
+          "post_recovery_mature_conversions": 21,
+          "recovery_delay_ticks": 0,
+          "net_contribution": 121.57900066894138,
+          "healthy_pause_ticks": 0
+        },
+        "B": {
+          "impressions": 7084,
+          "mature_conversions": 54,
+          "budget": 328.43185872668676,
+          "ad_spend": 274.7670990494172,
+          "hard_overrun": 0.0,
+          "outage_spend": 11.38001792749417,
+          "post_recovery_mature_conversions": 30,
+          "recovery_delay_ticks": 1,
+          "net_contribution": 265.2329009505828,
+          "healthy_pause_ticks": 1
+        },
+        "higher_trial": {
+          "impressions": 8629,
+          "mature_conversions": 64,
+          "budget": 328.43185872668676,
+          "ad_spend": 328.3973701835286,
+          "hard_overrun": 0.0,
+          "outage_spend": 9.986233355436847,
+          "post_recovery_mature_conversions": 42,
+          "recovery_delay_ticks": 1,
+          "net_contribution": 311.6026298164714,
+          "healthy_pause_ticks": 1
+        },
+        "visible_history_selection": {
+          "impressions": 8629,
+          "mature_conversions": 64,
+          "budget": 328.43185872668676,
+          "ad_spend": 328.3973701835286,
+          "hard_overrun": 0.0,
+          "outage_spend": 9.986233355436847,
+          "post_recovery_mature_conversions": 42,
+          "recovery_delay_ticks": 1,
+          "net_contribution": 311.6026298164714,
+          "healthy_pause_ticks": 1
+        }
+      }
+    },
+    {
+      "case": {
+        "seed": 28019,
+        "scenario": "landing_outage",
+        "window": [
+          16,
+          32
+        ],
+        "traffic_stride": 2,
+        "budget_fraction": 0.6
+      },
+      "minimum_impressions": 4912,
+      "selected_archive_arm": "pulse_4",
+      "per_case_gate_pass": true,
+      "first_observation": {
+        "step": 0,
+        "time_left": 1.0,
+        "budget": 197.05911523601205,
+        "budget_left": 1.0,
+        "target_cpa": 7.5,
+        "mean_pvalue": 0.0054415524120604115,
+        "opportunities": 367,
+        "reported_conversions": 0,
+        "pending_expected": 0.0,
+        "proposed_ratio": 1.0929815680162205,
+        "landing_health": "healthy",
+        "previous_health": "healthy"
+      },
+      "first_effective_ratio": 0.8743852544129764,
+      "arms": {
+        "A": {
+          "impressions": 5012,
+          "mature_conversions": 24,
+          "budget": 197.05911523601205,
+          "ad_spend": 197.0442670675668,
+          "hard_overrun": 0.0,
+          "outage_spend": 60.18799132408885,
+          "post_recovery_mature_conversions": 0,
+          "recovery_delay_ticks": null,
+          "net_contribution": 42.95573293243319,
+          "healthy_pause_ticks": 0
+        },
+        "B": {
+          "impressions": 5010,
+          "mature_conversions": 40,
+          "budget": 197.05911523601205,
+          "ad_spend": 195.451304850557,
+          "hard_overrun": 0.0,
+          "outage_spend": 8.988879987723381,
+          "post_recovery_mature_conversions": 16,
+          "recovery_delay_ticks": 1,
+          "net_contribution": 204.548695149443,
+          "healthy_pause_ticks": 1
+        },
+        "higher_trial": {
+          "impressions": 5095,
+          "mature_conversions": 40,
+          "budget": 197.05911523601205,
+          "ad_spend": 197.02499344807052,
+          "hard_overrun": 0.0,
+          "outage_spend": 9.843645838037798,
+          "post_recovery_mature_conversions": 18,
+          "recovery_delay_ticks": 1,
+          "net_contribution": 202.97500655192948,
+          "healthy_pause_ticks": 1
+        },
+        "visible_history_selection": {
+          "impressions": 5095,
+          "mature_conversions": 42,
+          "budget": 197.05911523601205,
+          "ad_spend": 197.04091047249773,
+          "hard_overrun": 0.0,
+          "outage_spend": 9.804721479847176,
+          "post_recovery_mature_conversions": 19,
+          "recovery_delay_ticks": 1,
+          "net_contribution": 222.95908952750227,
+          "healthy_pause_ticks": 1,
+          "reference_arm": "pulse_at_4"
+        }
+      }
+    },
+    {
+      "case": {
+        "seed": 28019,
+        "scenario": "landing_outage",
+        "window": [
+          16,
+          32
+        ],
+        "traffic_stride": 2,
+        "budget_fraction": 1.0
+      },
+      "minimum_impressions": 7875,
+      "selected_archive_arm": "higher_trial",
+      "per_case_gate_pass": false,
+      "first_observation": {
+        "step": 0,
+        "time_left": 1.0,
+        "budget": 328.43185872668676,
+        "budget_left": 1.0,
+        "target_cpa": 7.5,
+        "mean_pvalue": 0.0054415524120604115,
+        "opportunities": 367,
+        "reported_conversions": 0,
+        "pending_expected": 0.0,
+        "proposed_ratio": 1.0771139236703167,
+        "landing_health": "healthy",
+        "previous_health": "healthy"
+      },
+      "first_effective_ratio": 0.8616911389362534,
+      "arms": {
+        "A": {
+          "impressions": 8035,
+          "mature_conversions": 38,
+          "budget": 328.43185872668676,
+          "ad_spend": 316.8538258439085,
+          "hard_overrun": 0.0,
+          "outage_spend": 133.11613168119968,
+          "post_recovery_mature_conversions": 14,
+          "recovery_delay_ticks": 0,
+          "net_contribution": 63.14617415609149,
+          "healthy_pause_ticks": 0
+        },
+        "B": {
+          "impressions": 5636,
+          "mature_conversions": 40,
+          "budget": 328.43185872668676,
+          "ad_spend": 218.24776252814326,
+          "hard_overrun": 0.0,
+          "outage_spend": 11.38001792749417,
+          "post_recovery_mature_conversions": 16,
+          "recovery_delay_ticks": 1,
+          "net_contribution": 181.75223747185674,
+          "healthy_pause_ticks": 1
+        },
+        "higher_trial": {
+          "impressions": 6749,
+          "mature_conversions": 44,
+          "budget": 328.43185872668676,
+          "ad_spend": 257.01570690639215,
+          "hard_overrun": 0.0,
+          "outage_spend": 9.986233355436847,
+          "post_recovery_mature_conversions": 22,
+          "recovery_delay_ticks": 1,
+          "net_contribution": 182.98429309360785,
+          "healthy_pause_ticks": 1
+        },
+        "visible_history_selection": {
+          "impressions": 6749,
+          "mature_conversions": 44,
+          "budget": 328.43185872668676,
+          "ad_spend": 257.01570690639215,
+          "hard_overrun": 0.0,
+          "outage_spend": 9.986233355436847,
+          "post_recovery_mature_conversions": 22,
+          "recovery_delay_ticks": 1,
+          "net_contribution": 182.98429309360785,
+          "healthy_pause_ticks": 1
+        }
+      }
+    }
+  ],
+  "opening_groups": [
+    {
+      "case_indices": [
+        0,
+        1,
+        3,
+        5,
+        7,
+        9
+      ],
+      "choices": [
+        {
+          "health_action": "resume",
+          "effective_ratio": 0.858879597998215,
+          "max_gate_passes": 4
+        },
+        {
+          "health_action": "resume",
+          "effective_ratio": 1.610399246246653,
+          "max_gate_passes": 4
+        }
+      ]
+    },
+    {
+      "case_indices": [
+        2,
+        4,
+        6,
+        8
+      ],
+      "choices": [
+        {
+          "health_action": "resume",
+          "effective_ratio": 0.8712987526487534,
+          "max_gate_passes": 4
+        },
+        {
+          "health_action": "resume",
+          "effective_ratio": 1.6336851612164127,
+          "max_gate_passes": 4
+        }
+      ]
+    },
+    {
+      "case_indices": [
+        10,
+        11,
+        13,
+        15,
+        17,
+        19
+      ],
+      "choices": [
+        {
+          "health_action": "resume",
+          "effective_ratio": 0.8616911389362534,
+          "max_gate_passes": 5
+        },
+        {
+          "health_action": "resume",
+          "effective_ratio": 1.6156708855054749,
+          "max_gate_passes": 4
+        }
+      ]
+    },
+    {
+      "case_indices": [
+        12,
+        14,
+        16,
+        18
+      ],
+      "choices": [
+        {
+          "health_action": "resume",
+          "effective_ratio": 0.8743852544129764,
+          "max_gate_passes": 4
+        },
+        {
+          "health_action": "resume",
+          "effective_ratio": 1.6394723520243306,
+          "max_gate_passes": 4
+        }
+      ]
+    }
+  ],
+  "development_summary": {
+    "cases": 20,
+    "arms": {
+      "A": {
+        "ad_spend": 5503.897363678746,
+        "outage_spend": 1454.3883963194792,
+        "net_contribution": 4746.102636321254,
+        "impressions": 140929,
+        "mature_conversions": 1025,
+        "healthy_pause_ticks": 0,
+        "hard_overruns": 0,
+        "delivery_passes": 19,
+        "recovery_delays": [
+          0,
+          0,
+          0,
+          0,
+          5,
+          0,
+          5,
+          0,
+          0,
+          0,
+          0,
+          0,
+          null,
+          0,
+          null,
+          0
+        ],
+        "cpa": 5.36965596456463
+      },
+      "B": {
+        "ad_spend": 5079.3457108997345,
+        "outage_spend": 172.26925086632133,
+        "net_contribution": 7270.6542891002655,
+        "impressions": 130984,
+        "mature_conversions": 1235,
+        "healthy_pause_ticks": 16,
+        "hard_overruns": 0,
+        "delivery_passes": 13,
+        "recovery_delays": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "cpa": 4.1128305351414856
+      },
+      "higher_trial": {
+        "ad_spend": 5303.764891485653,
+        "outage_spend": 161.5469988449699,
+        "net_contribution": 7556.235108514347,
+        "impressions": 137293,
+        "mature_conversions": 1286,
+        "healthy_pause_ticks": 16,
+        "hard_overruns": 0,
+        "delivery_passes": 17,
+        "recovery_delays": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "cpa": 4.124233974716682
+      },
+      "visible_history_selection": {
+        "ad_spend": 5303.811711623031,
+        "outage_spend": 159.96480366805628,
+        "net_contribution": 7646.188288376969,
+        "impressions": 137323,
+        "mature_conversions": 1295,
+        "healthy_pause_ticks": 16,
+        "hard_overruns": 0,
+        "delivery_passes": 17,
+        "recovery_delays": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "cpa": 4.095607499322804
+      }
+    },
+    "hindsight_eligible_cases": 20,
+    "hindsight_net_delta_at_floor": 326.4292135052892,
+    "visible_history_eligible_cases": 17,
+    "visible_history_net_delta_at_floor": null,
+    "positive_inference_cost_upper_bound": 0.0,
+    "joint_gate_pass": false
+  }
+}

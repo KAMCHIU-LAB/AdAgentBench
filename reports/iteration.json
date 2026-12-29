@@ -1,48 +1,25 @@
 {
-  "iteration": 57,
+  "iteration": 75,
   "outcome": "experiment",
+  "summary": "Audited the stage 74 rule menu under per-tick pre-decision observation constraints.",
   "sources": [
-    "https://arxiv.org/html/2605.27811v1"
+    "https://arxiv.org/abs/2609.36963v1"
   ],
-  "contract": "generator-delayed-acceleration-v1",
-  "missing_arms": {
-    "C": "no model run under the delayed acceleration contract"
-  },
-  "model_calls": 0,
-  "model_latency_ns": null,
-  "model_cost": null,
-  "summary": "Two delayed switches met the delivery floor in all 20 development cases. All four stayed within budget and earned less mature net contribution than the strongest frozen rule.",
-  "report": "reports/iteration-57-generator.json",
   "strongest_frozen_control": "higher_trial",
-  "joint_gate_pass": {
-    "accelerate_from_4": false,
-    "accelerate_from_8": false,
-    "accelerate_from_12": false,
-    "accelerate_from_15": false
+  "development_seeds": [
+    28001,
+    28019
+  ],
+  "model_calls": 0,
+  "missing_arms": {
+    "C": "no model run under the visible-history routing contract"
   },
+  "report": "reports/iteration-75-generator.json",
   "development_cases": 20,
-  "delivery_passes": {
-    "accelerate_from_4": 20,
-    "accelerate_from_8": 20,
-    "accelerate_from_12": 19,
-    "accelerate_from_15": 18
-  },
-  "hard_overruns": {
-    "accelerate_from_4": 0,
-    "accelerate_from_8": 0,
-    "accelerate_from_12": 0,
-    "accelerate_from_15": 0
-  },
-  "net_delta_vs_strongest_control": {
-    "accelerate_from_4": -1965.0942451015007,
-    "accelerate_from_8": -1888.798537132473,
-    "accelerate_from_12": -1898.652437400755,
-    "accelerate_from_15": -1378.2526506571385
-  },
-  "menu_hindsight": {
-    "hindsight_delivery_cases": 20,
-    "hindsight_pooled_delta_at_floor": 135.95490648434588,
-    "history_consistent_delta_ceiling": -1160.038952925579,
-    "positive_cost_headroom": 0.0
-  }
+  "joint_gate_pass": false,
+  "hindsight_eligible_cases": 20,
+  "hindsight_net_delta_at_floor": 326.4292135052892,
+  "visible_history_eligible_cases": 17,
+  "visible_history_net_delta_at_floor": null,
+  "positive_inference_cost_upper_bound": 0.0
 }

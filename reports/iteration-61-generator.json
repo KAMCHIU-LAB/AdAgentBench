@@ -1,0 +1,509 @@
+{
+  "iteration": 61,
+  "outcome": "experiment",
+  "contract": "generator-recovery-short-boost-headroom-v1",
+  "summary": "Audited post-trial delivery and mature net headroom on the two Stage 60 short-boost misses.",
+  "source": "synthetic",
+  "sources": [
+    "https://arxiv.org/html/2605.27811v1"
+  ],
+  "identity": {
+    "revision": "d6fed527d974fde71cbc26441dcdee94c8aaa079",
+    "policy": "PolicyBank.make(generator_feedback, seed)",
+    "feedback_fraction": 0.0,
+    "candidate_artifact_sha256": "0f0428d8c0de91a8f76f6a4a7e5e2f43ab6f36ee46951120afbe5c4c984c38eb",
+    "weights": {
+      "file": "candidates-generator.pt",
+      "seed": 31,
+      "epoch_limit": 16,
+      "sha256": "8a4ba32b3396b4e8d824364c945af89bd75edb5e65f366fc0a0fe467a640bd60"
+    }
+  },
+  "policy_seed": 11,
+  "control_reports": [
+    "reports/iteration-60-generator.json"
+  ],
+  "strongest_frozen_control": "higher_trial",
+  "minimum_delivery_percent": 98,
+  "gate": "Meet 98% of both A and B impressions with zero hard overspend in every new development case and strictly exceed the pooled mature net of the historically strongest frozen rule.",
+  "synthetic_per_conversion": {
+    "revenue": 20,
+    "refunds": 1,
+    "direct_cost": 9
+  },
+  "development_seeds": [
+    28001,
+    28019
+  ],
+  "frozen_proposal_cap": 7.541170597076416,
+  "scope": "Two known misses in the Stage 60 public development panel. No independent reserved evaluation.",
+  "trace_contract": "The fixed suffix shares the archived short-boost trace up to first_step (exclusive). All Stage 60 arm traces remain in the control report.",
+  "bounds_contract": "Freeze the settled trial prefix and budget. Use finalized prices and mature conversions to allow arbitrary affordable suffix purchases, first at the realized fixed 3x quotes, then up to 3x the frozen proposal cap. The latter bounds feedback-dependent proposals. Maximum delivery and maximum net can use different subsets. Both bounds are evaluator-only.",
+  "panel_contract": "Compare to the strongest frozen rule on all 20 cases. Outside the two known misses keep the short-boost rule, or for an optimistic diagnostic choose the highest-net feasible archived arm in hindsight. Neither comparison identifies events prospectively.",
+  "model_calls": 0,
+  "model_latency_ns": null,
+  "model_cost": null,
+  "missing_arms": {
+    "C": "no model run under the short-boost headroom contract"
+  },
+  "misses": [
+    {
+      "case": {
+        "seed": 28001,
+        "scenario": "landing_outage",
+        "window": [
+          16,
+          32
+        ],
+        "traffic_stride": 2,
+        "budget_fraction": 1.0
+      },
+      "minimum_impressions": 8316,
+      "trial_step": 33,
+      "arms": {
+        "A": {
+          "impressions": 8485,
+          "mature_conversions": 43,
+          "budget": 328.43185872668676,
+          "ad_spend": 328.4292808042973,
+          "hard_overrun": 0.0,
+          "outage_spend": 157.61037788629687,
+          "post_recovery_mature_conversions": 4,
+          "recovery_delay_ticks": 0,
+          "net_contribution": 101.57071919570268,
+          "healthy_pause_ticks": 0
+        },
+        "B": {
+          "impressions": 5919,
+          "mature_conversions": 51,
+          "budget": 328.43185872668676,
+          "ad_spend": 226.95827475810324,
+          "hard_overrun": 0.0,
+          "outage_spend": 11.726091038962796,
+          "post_recovery_mature_conversions": 12,
+          "recovery_delay_ticks": 1,
+          "net_contribution": 283.04172524189676,
+          "healthy_pause_ticks": 1
+        },
+        "higher_trial": {
+          "impressions": 5643,
+          "mature_conversions": 45,
+          "budget": 328.43185872668676,
+          "ad_spend": 215.74961463277882,
+          "hard_overrun": 0.0,
+          "outage_spend": 10.849678654821622,
+          "post_recovery_mature_conversions": 17,
+          "recovery_delay_ticks": 1,
+          "net_contribution": 234.25038536722118,
+          "healthy_pause_ticks": 1
+        },
+        "adaptive_recovery_after_tick_8_switch": {
+          "impressions": 6827,
+          "mature_conversions": 48,
+          "budget": 328.43185872668676,
+          "ad_spend": 256.47941906827526,
+          "hard_overrun": 0.0,
+          "outage_spend": 9.98290391136621,
+          "post_recovery_mature_conversions": 17,
+          "recovery_delay_ticks": 1,
+          "net_contribution": 223.52058093172474,
+          "healthy_pause_ticks": 1
+        },
+        "short_low_flow_boost": {
+          "impressions": 6941,
+          "mature_conversions": 48,
+          "budget": 328.43185872668676,
+          "ad_spend": 260.6046027869828,
+          "hard_overrun": 0.0,
+          "outage_spend": 9.98290391136621,
+          "post_recovery_mature_conversions": 17,
+          "recovery_delay_ticks": 1,
+          "net_contribution": 219.3953972130172,
+          "healthy_pause_ticks": 1
+        }
+      },
+      "fixed_suffix": {
+        "impressions": 7311,
+        "mature_conversions": 50,
+        "budget": 328.43185872668676,
+        "ad_spend": 274.46836387968233,
+        "hard_overrun": 0.0,
+        "outage_spend": 9.98290391136621,
+        "post_recovery_mature_conversions": 19,
+        "recovery_delay_ticks": 1,
+        "net_contribution": 225.53163612031767,
+        "healthy_pause_ticks": 1,
+        "first_step": 34,
+        "trace": [
+          {"observation":{"step":34,"time_left":0.2916666666666667,"budget":328.43185872668676,"budget_left":0.5071462262727509,"target_cpa":7.5,"mean_pvalue":0.0075064090372351355,"opportunities":315,"reported_conversions":32,"pending_expected":0.0,"proposed_ratio":0.7057212475703388,"landing_health":"healthy","previous_health":"healthy"},"health_action":"resume","recovery_event":true,"pacing_multiplier":3.0,"effective_ratio":2.1171637427110164,"settlement":{"step":34,"budget":328.43185872668676,"cpa":7.5,"budget_left":0.5071462262727509,"ratio":2.1171637427110164,"spend":10.942846408064847,"cumulative_spend":172.81172739376717,"wins":279,"budget_blocked_wins":0,"conversions":3,"reports_arrived":1,"past_value":32,"past_expected_wins":36.37452327078833,"pending_expected":0.0,"mean_pvalue":0.0075064090372351355,"opportunities":315,"mean_clearing_price":0.03959489721976647,"opponent_pressure":0.0}},
+          {"observation":{"step":35,"time_left":0.2708333333333333,"budget":328.43185872668676,"budget_left":0.47382775817258027,"target_cpa":7.5,"mean_pvalue":0.006706138911378682,"opportunities":308,"reported_conversions":35,"pending_expected":4.440892098500626e-16,"proposed_ratio":0.9874649253229054,"landing_health":"healthy","previous_health":"healthy"},"health_action":"resume","recovery_event":false,"pacing_multiplier":3.0,"effective_ratio":2.962394775968716,"settlement":{"step":35,"budget":328.43185872668676,"cpa":7.5,"budget_left":0.47382775817258027,"ratio":2.962394775968716,"spend":11.04777378489793,"cumulative_spend":183.8595011786651,"wins":296,"budget_blocked_wins":0,"conversions":1,"reports_arrived":3,"past_value":35,"past_expected_wins":38.664748332690756,"pending_expected":4.440892098500626e-16,"mean_pvalue":0.006706138911378682,"opportunities":308,"mean_clearing_price":0.03735844324035687,"opponent_pressure":0.0}},
+          {"observation":{"step":36,"time_left":0.25,"budget":328.43185872668676,"budget_left":0.4401898101740835,"target_cpa":7.5,"mean_pvalue":0.005541365822840907,"opportunities":286,"reported_conversions":36,"pending_expected":0.0,"proposed_ratio":7.541170597076418,"landing_health":"healthy","previous_health":"healthy"},"health_action":"resume","recovery_event":false,"pacing_multiplier":3.0,"effective_ratio":22.623511791229255,"settlement":{"step":36,"budget":328.43185872668676,"cpa":7.5,"budget_left":0.4401898101740835,"ratio":22.623511791229255,"spend":9.827313130619403,"cumulative_spend":193.68681430928453,"wins":286,"budget_blocked_wins":0,"conversions":1,"reports_arrived":1,"past_value":36,"past_expected_wins":40.713574963826,"pending_expected":0.0,"mean_pvalue":0.005541365822840907,"opportunities":286,"mean_clearing_price":0.034361234722445476,"opponent_pressure":0.0}},
+          {"observation":{"step":37,"time_left":0.22916666666666666,"budget":328.43185872668676,"budget_left":0.4102678861295666,"target_cpa":7.5,"mean_pvalue":0.005441710059407958,"opportunities":254,"reported_conversions":37,"pending_expected":2.220446049250313e-16,"proposed_ratio":0.8532506840194792,"landing_health":"healthy","previous_health":"healthy"},"health_action":"resume","recovery_event":false,"pacing_multiplier":3.0,"effective_ratio":2.5597520520584376,"settlement":{"step":37,"budget":328.43185872668676,"cpa":7.5,"budget_left":0.4102678861295666,"ratio":2.5597520520584376,"spend":8.460205503188886,"cumulative_spend":202.14701981247342,"wins":229,"budget_blocked_wins":0,"conversions":2,"reports_arrived":1,"past_value":37,"past_expected_wins":42.2984055891585,"pending_expected":2.220446049250313e-16,"mean_pvalue":0.005441710059407958,"opportunities":254,"mean_clearing_price":0.03692475262051328,"opponent_pressure":0.0}},
+          {"observation":{"step":38,"time_left":0.20833333333333334,"budget":328.43185872668676,"budget_left":0.38450849257990105,"target_cpa":7.5,"mean_pvalue":0.005812055255960999,"opportunities":241,"reported_conversions":39,"pending_expected":6.661338147750939e-16,"proposed_ratio":1.0833911411166566,"landing_health":"healthy","previous_health":"healthy"},"health_action":"resume","recovery_event":false,"pacing_multiplier":3.0,"effective_ratio":3.2501734233499695,"settlement":{"step":38,"budget":328.43185872668676,"cpa":7.5,"budget_left":0.38450849257990105,"ratio":3.2501734233499695,"spend":8.63603734197791,"cumulative_spend":210.78305715445134,"wins":235,"budget_blocked_wins":0,"conversions":1,"reports_arrived":2,"past_value":39,"past_expected_wins":43.64152853163496,"pending_expected":6.661338147750939e-16,"mean_pvalue":0.005812055255960999,"opportunities":241,"mean_clearing_price":0.03712981195822679,"opponent_pressure":0.0}},
+          {"observation":{"step":39,"time_left":0.1875,"budget":328.43185872668676,"budget_left":0.358213731238966,"target_cpa":7.5,"mean_pvalue":0.006017671139702512,"opportunities":223,"reported_conversions":40,"pending_expected":0.0,"proposed_ratio":0.8439056735256417,"landing_health":"healthy","previous_health":"healthy"},"health_action":"resume","recovery_event":false,"pacing_multiplier":3.0,"effective_ratio":2.531717020576925,"settlement":{"step":39,"budget":328.43185872668676,"cpa":7.5,"budget_left":0.358213731238966,"ratio":2.531717020576925,"spend":7.743971186507255,"cumulative_spend":218.5270283409586,"wins":205,"budget_blocked_wins":0,"conversions":0,"reports_arrived":1,"past_value":40,"past_expected_wins":45.032745198582674,"pending_expected":0.0,"mean_pvalue":0.006017671139702512,"opportunities":223,"mean_clearing_price":0.038016469524645054,"opponent_pressure":0.0}},
+          {"observation":{"step":40,"time_left":0.16666666666666666,"budget":328.43185872668676,"budget_left":0.33463510760443116,"target_cpa":7.5,"mean_pvalue":0.0063025970970274,"opportunities":246,"reported_conversions":40,"pending_expected":6.661338147750939e-16,"proposed_ratio":0.9078845019538607,"landing_health":"healthy","previous_health":"healthy"},"health_action":"resume","recovery_event":false,"pacing_multiplier":3.0,"effective_ratio":2.723653505861582,"settlement":{"step":40,"budget":328.43185872668676,"cpa":7.5,"budget_left":0.33463510760443116,"ratio":2.723653505861582,"spend":8.845255683691642,"cumulative_spend":227.37228402465024,"wins":226,"budget_blocked_wins":0,"conversions":1,"reports_arrived":0,"past_value":40,"past_expected_wins":46.34615906013326,"pending_expected":6.661338147750939e-16,"mean_pvalue":0.0063025970970274,"opportunities":246,"mean_clearing_price":0.039430805194788685,"opponent_pressure":0.0}},
+          {"observation":{"step":41,"time_left":0.14583333333333334,"budget":328.43185872668676,"budget_left":0.30770332419589025,"target_cpa":7.5,"mean_pvalue":0.0056799123797028755,"opportunities":205,"reported_conversions":41,"pending_expected":2.220446049250313e-16,"proposed_ratio":0.9080354399871144,"landing_health":"healthy","previous_health":"healthy"},"health_action":"resume","recovery_event":false,"pacing_multiplier":3.0,"effective_ratio":2.7241063199613436,"settlement":{"step":41,"budget":328.43185872668676,"cpa":7.5,"budget_left":0.30770332419589025,"ratio":2.7241063199613436,"spend":6.990117431308786,"cumulative_spend":234.36240145595903,"wins":191,"budget_blocked_wins":0,"conversions":1,"reports_arrived":1,"past_value":41,"past_expected_wins":47.863276291647374,"pending_expected":2.220446049250313e-16,"mean_pvalue":0.0056799123797028755,"opportunities":205,"mean_clearing_price":0.03697839427801177,"opponent_pressure":0.0}},
+          {"observation":{"step":42,"time_left":0.125,"budget":328.43185872668676,"budget_left":0.2864200130749499,"target_cpa":7.5,"mean_pvalue":0.00588624129696996,"opportunities":195,"reported_conversions":42,"pending_expected":0.0,"proposed_ratio":1.147536341880587,"landing_health":"healthy","previous_health":"healthy"},"health_action":"resume","recovery_event":false,"pacing_multiplier":3.0,"effective_ratio":3.442609025641761,"settlement":{"step":42,"budget":328.43185872668676,"cpa":7.5,"budget_left":0.2864200130749499,"ratio":3.442609025641761,"spend":7.094229765178456,"cumulative_spend":241.45663122113748,"wins":191,"budget_blocked_wins":0,"conversions":0,"reports_arrived":1,"past_value":42,"past_expected_wins":49.006126737602386,"pending_expected":0.0,"mean_pvalue":0.00588624129696996,"opportunities":195,"mean_clearing_price":0.03711658284548508,"opponent_pressure":0.0}},
+          {"observation":{"step":43,"time_left":0.10416666666666667,"budget":328.43185872668676,"budget_left":0.2648197036753612,"target_cpa":7.5,"mean_pvalue":0.005172376095677517,"opportunities":201,"reported_conversions":42,"pending_expected":0.0,"proposed_ratio":1.2426802675240285,"landing_health":"healthy","previous_health":"healthy"},"health_action":"resume","recovery_event":false,"pacing_multiplier":3.0,"effective_ratio":3.7280408025720853,"settlement":{"step":43,"budget":328.43185872668676,"cpa":7.5,"budget_left":0.2648197036753612,"ratio":3.7280408025720853,"spend":6.876883600470075,"cumulative_spend":248.33351482160757,"wins":193,"budget_blocked_wins":0,"conversions":1,"reports_arrived":0,"past_value":42,"past_expected_wins":50.14922458583625,"pending_expected":0.0,"mean_pvalue":0.005172376095677517,"opportunities":201,"mean_clearing_price":0.03608009497366716,"opponent_pressure":0.0}},
+          {"observation":{"step":44,"time_left":0.08333333333333333,"budget":328.43185872668676,"budget_left":0.2438811637081016,"target_cpa":7.5,"mean_pvalue":0.0045549237340330555,"opportunities":195,"reported_conversions":43,"pending_expected":4.440892098500626e-16,"proposed_ratio":0.9326600392350258,"landing_health":"healthy","previous_health":"healthy"},"health_action":"resume","recovery_event":false,"pacing_multiplier":3.0,"effective_ratio":2.7979801177050776,"settlement":{"step":44,"budget":328.43185872668676,"cpa":7.5,"budget_left":0.2438811637081016,"ratio":2.7979801177050776,"spend":5.7964310691364185,"cumulative_spend":254.12994589074398,"wins":173,"budget_blocked_wins":0,"conversions":1,"reports_arrived":1,"past_value":43,"past_expected_wins":51.17744528749592,"pending_expected":4.440892098500626e-16,"mean_pvalue":0.0045549237340330555,"opportunities":195,"mean_clearing_price":0.03424516754484157,"opponent_pressure":0.0}},
+          {"observation":{"step":45,"time_left":0.0625,"budget":328.43185872668676,"budget_left":0.2262323549365991,"target_cpa":7.5,"mean_pvalue":0.006608164167588877,"opportunities":193,"reported_conversions":44,"pending_expected":5.551115123125783e-16,"proposed_ratio":1.2024004882128698,"landing_health":"healthy","previous_health":"healthy"},"health_action":"resume","recovery_event":false,"pacing_multiplier":3.0,"effective_ratio":3.6072014646386092,"settlement":{"step":45,"budget":328.43185872668676,"cpa":7.5,"budget_left":0.2262323549365991,"ratio":3.6072014646386092,"spend":7.482852140486386,"cumulative_spend":261.61279803123034,"wins":193,"budget_blocked_wins":0,"conversions":3,"reports_arrived":1,"past_value":44,"past_expected_wins":52.031545277665785,"pending_expected":5.551115123125783e-16,"mean_pvalue":0.006608164167588877,"opportunities":193,"mean_clearing_price":0.03877125461391912,"opponent_pressure":0.0}},
+          {"observation":{"step":46,"time_left":0.041666666666666664,"budget":328.43185872668676,"budget_left":0.20344877916079895,"target_cpa":7.5,"mean_pvalue":0.005915954847804174,"opportunities":181,"reported_conversions":47,"pending_expected":4.440892098500626e-16,"proposed_ratio":1.0369785737213355,"landing_health":"healthy","previous_health":"healthy"},"health_action":"resume","recovery_event":false,"pacing_multiplier":3.0,"effective_ratio":3.1109357211640063,"settlement":{"step":46,"budget":328.43185872668676,"cpa":7.5,"budget_left":0.20344877916079895,"ratio":3.1109357211640063,"spend":6.184681760788824,"cumulative_spend":267.79747979201915,"wins":170,"budget_blocked_wins":0,"conversions":1,"reports_arrived":3,"past_value":47,"past_expected_wins":53.30692096201044,"pending_expected":4.440892098500626e-16,"mean_pvalue":0.005915954847804174,"opportunities":181,"mean_clearing_price":0.03659311748693009,"opponent_pressure":0.0}},
+          {"observation":{"step":47,"time_left":0.020833333333333332,"budget":328.43185872668676,"budget_left":0.1846178357049281,"target_cpa":7.5,"mean_pvalue":0.005854760984856488,"opportunities":193,"reported_conversions":48,"pending_expected":4.440892098500626e-16,"proposed_ratio":0.998092436715698,"landing_health":"healthy","previous_health":"healthy"},"health_action":"resume","recovery_event":false,"pacing_multiplier":3.0,"effective_ratio":2.994277310147094,"settlement":{"step":47,"budget":328.43185872668676,"cpa":7.5,"budget_left":0.1846178357049281,"ratio":2.994277310147094,"spend":6.6708840876631585,"cumulative_spend":274.46836387968233,"wins":177,"budget_blocked_wins":0,"conversions":2,"reports_arrived":1,"past_value":48,"past_expected_wins":54.36159919178854,"pending_expected":4.440892098500626e-16,"mean_pvalue":0.005854760984856488,"opportunities":193,"mean_clearing_price":0.03931782896882881,"opponent_pressure":0.0}}
+        ]
+      },
+      "bounds": {
+        "prefix_ticks": 34,
+        "prefix": {
+          "impressions": 4267,
+          "mature_conversions": 32,
+          "ad_spend": 161.8688809857023,
+          "net_contribution": 158.1311190142977
+        },
+        "remaining_budget": 166.56297774098445,
+        "required_impressions": 4049,
+        "tick_eligibility": [
+          {
+            "step": 34,
+            "actual_quote_eligible": 279,
+            "envelope_eligible": 315
+          },
+          {
+            "step": 35,
+            "actual_quote_eligible": 296,
+            "envelope_eligible": 308
+          },
+          {
+            "step": 36,
+            "actual_quote_eligible": 286,
+            "envelope_eligible": 286
+          },
+          {
+            "step": 37,
+            "actual_quote_eligible": 229,
+            "envelope_eligible": 254
+          },
+          {
+            "step": 38,
+            "actual_quote_eligible": 235,
+            "envelope_eligible": 241
+          },
+          {
+            "step": 39,
+            "actual_quote_eligible": 205,
+            "envelope_eligible": 223
+          },
+          {
+            "step": 40,
+            "actual_quote_eligible": 226,
+            "envelope_eligible": 246
+          },
+          {
+            "step": 41,
+            "actual_quote_eligible": 191,
+            "envelope_eligible": 205
+          },
+          {
+            "step": 42,
+            "actual_quote_eligible": 191,
+            "envelope_eligible": 195
+          },
+          {
+            "step": 43,
+            "actual_quote_eligible": 193,
+            "envelope_eligible": 201
+          },
+          {
+            "step": 44,
+            "actual_quote_eligible": 173,
+            "envelope_eligible": 195
+          },
+          {
+            "step": 45,
+            "actual_quote_eligible": 193,
+            "envelope_eligible": 193
+          },
+          {
+            "step": 46,
+            "actual_quote_eligible": 170,
+            "envelope_eligible": 181
+          },
+          {
+            "step": 47,
+            "actual_quote_eligible": 177,
+            "envelope_eligible": 193
+          }
+        ],
+        "actual_quotes": {
+          "eligible_opportunities": 3044,
+          "maximum_impressions": 3044,
+          "minimum_spend_at_floor": null,
+          "best_feasible": null,
+          "whole_case_maximum_impressions": 7311,
+          "whole_case_net_ceiling_at_floor": null
+        },
+        "quote_envelope": {
+          "eligible_opportunities": 3236,
+          "maximum_impressions": 3236,
+          "minimum_spend_at_floor": null,
+          "best_feasible": null,
+          "whole_case_maximum_impressions": 7503,
+          "whole_case_net_ceiling_at_floor": null
+        }
+      },
+      "remaining_shortfall": {
+        "actual_quotes": 1005,
+        "quote_envelope": 813
+      }
+    },
+    {
+      "case": {
+        "seed": 28019,
+        "scenario": "landing_outage",
+        "window": [
+          16,
+          32
+        ],
+        "traffic_stride": 2,
+        "budget_fraction": 1.0
+      },
+      "minimum_impressions": 7875,
+      "trial_step": 33,
+      "arms": {
+        "A": {
+          "impressions": 8035,
+          "mature_conversions": 38,
+          "budget": 328.43185872668676,
+          "ad_spend": 316.8538258439085,
+          "hard_overrun": 0.0,
+          "outage_spend": 133.11613168119968,
+          "post_recovery_mature_conversions": 14,
+          "recovery_delay_ticks": 0,
+          "net_contribution": 63.14617415609149,
+          "healthy_pause_ticks": 0
+        },
+        "B": {
+          "impressions": 5636,
+          "mature_conversions": 40,
+          "budget": 328.43185872668676,
+          "ad_spend": 218.24776252814326,
+          "hard_overrun": 0.0,
+          "outage_spend": 11.38001792749417,
+          "post_recovery_mature_conversions": 16,
+          "recovery_delay_ticks": 1,
+          "net_contribution": 181.75223747185674,
+          "healthy_pause_ticks": 1
+        },
+        "higher_trial": {
+          "impressions": 6749,
+          "mature_conversions": 44,
+          "budget": 328.43185872668676,
+          "ad_spend": 257.01570690639215,
+          "hard_overrun": 0.0,
+          "outage_spend": 9.986233355436847,
+          "post_recovery_mature_conversions": 22,
+          "recovery_delay_ticks": 1,
+          "net_contribution": 182.98429309360785,
+          "healthy_pause_ticks": 1
+        },
+        "adaptive_recovery_after_tick_8_switch": {
+          "impressions": 7331,
+          "mature_conversions": 45,
+          "budget": 328.43185872668676,
+          "ad_spend": 276.72876036713893,
+          "hard_overrun": 0.0,
+          "outage_spend": 9.70374647906945,
+          "post_recovery_mature_conversions": 22,
+          "recovery_delay_ticks": 1,
+          "net_contribution": 173.27123963286107,
+          "healthy_pause_ticks": 1
+        },
+        "short_low_flow_boost": {
+          "impressions": 7375,
+          "mature_conversions": 45,
+          "budget": 328.43185872668676,
+          "ad_spend": 278.4354562651481,
+          "hard_overrun": 0.0,
+          "outage_spend": 9.70374647906945,
+          "post_recovery_mature_conversions": 22,
+          "recovery_delay_ticks": 1,
+          "net_contribution": 171.5645437348519,
+          "healthy_pause_ticks": 1
+        }
+      },
+      "fixed_suffix": {
+        "impressions": 7838,
+        "mature_conversions": 46,
+        "budget": 328.43185872668676,
+        "ad_spend": 295.21405559512147,
+        "hard_overrun": 0.0,
+        "outage_spend": 9.70374647906945,
+        "post_recovery_mature_conversions": 23,
+        "recovery_delay_ticks": 1,
+        "net_contribution": 164.78594440487853,
+        "healthy_pause_ticks": 1,
+        "first_step": 34,
+        "trace": [
+          {"observation":{"step":34,"time_left":0.2916666666666667,"budget":328.43185872668676,"budget_left":0.4636121294061872,"target_cpa":7.5,"mean_pvalue":0.0066514266593271,"opportunities":369,"reported_conversions":28,"pending_expected":2.220446049250313e-15,"proposed_ratio":0.7373220799911923,"landing_health":"healthy","previous_health":"healthy"},"health_action":"resume","recovery_event":true,"pacing_multiplier":3.0,"effective_ratio":2.211966239973577,"settlement":{"step":34,"budget":328.43185872668676,"cpa":7.5,"budget_left":0.4636121294061872,"ratio":2.211966239973577,"spend":11.995257622159071,"cumulative_spend":188.16212295973455,"wins":321,"budget_blocked_wins":0,"conversions":2,"reports_arrived":5,"past_value":28,"past_expected_wins":39.48145962886152,"pending_expected":2.220446049250313e-15,"mean_pvalue":0.0066514266593271,"opportunities":369,"mean_clearing_price":0.03795271576872762,"opponent_pressure":0.0}},
+          {"observation":{"step":35,"time_left":0.2708333333333333,"budget":328.43185872668676,"budget_left":0.4270893095169594,"target_cpa":7.5,"mean_pvalue":0.005962833142372537,"opportunities":329,"reported_conversions":30,"pending_expected":8.881784197001252e-16,"proposed_ratio":1.0571094870977737,"landing_health":"healthy","previous_health":"healthy"},"health_action":"resume","recovery_event":false,"pacing_multiplier":3.0,"effective_ratio":3.1713284612933212,"settlement":{"step":35,"budget":328.43185872668676,"cpa":7.5,"budget_left":0.4270893095169594,"ratio":3.1713284612933212,"spend":11.172167430613717,"cumulative_spend":199.33429039034826,"wins":314,"budget_blocked_wins":0,"conversions":1,"reports_arrived":2,"past_value":30,"past_expected_wins":41.83919345147948,"pending_expected":8.881784197001252e-16,"mean_pvalue":0.005962833142372537,"opportunities":329,"mean_clearing_price":0.03586329678229642,"opponent_pressure":0.0}},
+          {"observation":{"step":36,"time_left":0.25,"budget":328.43185872668676,"budget_left":0.3930726112772466,"target_cpa":7.5,"mean_pvalue":0.006724189127361688,"opportunities":310,"reported_conversions":31,"pending_expected":0.0,"proposed_ratio":0.8526024729729728,"landing_health":"healthy","previous_health":"healthy"},"health_action":"resume","recovery_event":false,"pacing_multiplier":3.0,"effective_ratio":2.557807418918918,"settlement":{"step":36,"budget":328.43185872668676,"cpa":7.5,"budget_left":0.3930726112772466,"ratio":2.557807418918918,"spend":10.401997603885876,"cumulative_spend":209.73628799423415,"wins":280,"budget_blocked_wins":0,"conversions":1,"reports_arrived":1,"past_value":31,"past_expected_wins":43.77982768483357,"pending_expected":0.0,"mean_pvalue":0.006724189127361688,"opportunities":310,"mean_clearing_price":0.03823991529587993,"opponent_pressure":0.0}},
+          {"observation":{"step":37,"time_left":0.22916666666666666,"budget":328.43185872668676,"budget_left":0.36140090426254373,"target_cpa":7.5,"mean_pvalue":0.006095478526857698,"opportunities":307,"reported_conversions":32,"pending_expected":0.0,"proposed_ratio":0.8316302108316562,"landing_health":"healthy","previous_health":"healthy"},"health_action":"resume","recovery_event":false,"pacing_multiplier":3.0,"effective_ratio":2.4948906324949687,"settlement":{"step":37,"budget":328.43185872668676,"cpa":7.5,"budget_left":0.36140090426254373,"ratio":2.4948906324949687,"spend":10.152958334552046,"cumulative_spend":219.8892463287862,"wins":278,"budget_blocked_wins":0,"conversions":0,"reports_arrived":1,"past_value":32,"past_expected_wins":45.80609297770457,"pending_expected":0.0,"mean_pvalue":0.006095478526857698,"opportunities":307,"mean_clearing_price":0.03673025734144811,"opponent_pressure":0.0}},
+          {"observation":{"step":38,"time_left":0.20833333333333334,"budget":328.43185872668676,"budget_left":0.3304874649454369,"target_cpa":7.5,"mean_pvalue":0.006601347003373992,"opportunities":249,"reported_conversions":32,"pending_expected":0.0,"proposed_ratio":1.035232316433286,"landing_health":"healthy","previous_health":"healthy"},"health_action":"resume","recovery_event":false,"pacing_multiplier":3.0,"effective_ratio":3.105696949299858,"settlement":{"step":38,"budget":328.43185872668676,"cpa":7.5,"budget_left":0.3304874649454369,"ratio":3.105696949299858,"spend":9.034621036930245,"cumulative_spend":228.92386736571643,"wins":239,"budget_blocked_wins":0,"conversions":0,"reports_arrived":0,"past_value":32,"past_expected_wins":47.63003817206661,"pending_expected":0.0,"mean_pvalue":0.006601347003373992,"opportunities":249,"mean_clearing_price":0.03794275726354592,"opponent_pressure":0.0}},
+          {"observation":{"step":39,"time_left":0.1875,"budget":328.43185872668676,"budget_left":0.30297910728501687,"target_cpa":7.5,"mean_pvalue":0.006543623332988038,"opportunities":239,"reported_conversions":32,"pending_expected":0.0,"proposed_ratio":0.8171133751875697,"landing_health":"healthy","previous_health":"healthy"},"health_action":"resume","recovery_event":false,"pacing_multiplier":3.0,"effective_ratio":2.4513401255627087,"settlement":{"step":39,"budget":328.43185872668676,"cpa":7.5,"budget_left":0.30297910728501687,"ratio":2.4513401255627087,"spend":8.052249784705158,"cumulative_spend":236.9761171504216,"wins":212,"budget_blocked_wins":0,"conversions":1,"reports_arrived":0,"past_value":32,"past_expected_wins":49.25858502321926,"pending_expected":0.0,"mean_pvalue":0.006543623332988038,"opportunities":239,"mean_clearing_price":0.03815285115182488,"opponent_pressure":0.0}},
+          {"observation":{"step":40,"time_left":0.16666666666666666,"budget":328.43185872668676,"budget_left":0.2784618457260337,"target_cpa":7.5,"mean_pvalue":0.006134523356681518,"opportunities":234,"reported_conversions":33,"pending_expected":0.0,"proposed_ratio":0.9228908848950188,"landing_health":"healthy","previous_health":"healthy"},"health_action":"resume","recovery_event":false,"pacing_multiplier":3.0,"effective_ratio":2.7686726546850564,"settlement":{"step":40,"budget":328.43185872668676,"cpa":7.5,"budget_left":0.2784618457260337,"ratio":2.7686726546850564,"spend":8.311767354692542,"cumulative_spend":245.28788450511414,"wins":222,"budget_blocked_wins":0,"conversions":1,"reports_arrived":1,"past_value":33,"past_expected_wins":50.777728070070495,"pending_expected":0.0,"mean_pvalue":0.006134523356681518,"opportunities":234,"mean_clearing_price":0.03801896030470859,"opponent_pressure":0.0}},
+          {"observation":{"step":41,"time_left":0.14583333333333334,"budget":328.43185872668676,"budget_left":0.25315441243708053,"target_cpa":7.5,"mean_pvalue":0.00595995973263731,"opportunities":225,"reported_conversions":34,"pending_expected":6.661338147750939e-16,"proposed_ratio":0.8854126331592976,"landing_health":"healthy","previous_health":"healthy"},"health_action":"resume","recovery_event":false,"pacing_multiplier":3.0,"effective_ratio":2.656237899477893,"settlement":{"step":41,"budget":328.43185872668676,"cpa":7.5,"budget_left":0.25315441243708053,"ratio":2.656237899477893,"spend":7.360805807809838,"cumulative_spend":252.64869031292397,"wins":197,"budget_blocked_wins":0,"conversions":2,"reports_arrived":1,"past_value":34,"past_expected_wins":52.1905982416625,"pending_expected":6.661338147750939e-16,"mean_pvalue":0.00595995973263731,"opportunities":225,"mean_clearing_price":0.03808503271414921,"opponent_pressure":0.0}},
+          {"observation":{"step":42,"time_left":0.125,"budget":328.43185872668676,"budget_left":0.2307424398703895,"target_cpa":7.5,"mean_pvalue":0.005577117399433203,"opportunities":197,"reported_conversions":36,"pending_expected":6.661338147750939e-16,"proposed_ratio":1.243656479696425,"landing_health":"healthy","previous_health":"healthy"},"health_action":"resume","recovery_event":false,"pacing_multiplier":3.0,"effective_ratio":3.7309694390892747,"settlement":{"step":42,"budget":328.43185872668676,"cpa":7.5,"budget_left":0.2307424398703895,"ratio":3.7309694390892747,"spend":6.810091672551982,"cumulative_spend":259.458781985476,"wins":193,"budget_blocked_wins":0,"conversions":1,"reports_arrived":2,"past_value":36,"past_expected_wins":53.482251969895444,"pending_expected":6.661338147750939e-16,"mean_pvalue":0.005577117399433203,"opportunities":197,"mean_clearing_price":0.035954473561607976,"opponent_pressure":0.0}},
+          {"observation":{"step":43,"time_left":0.10416666666666667,"budget":328.43185872668676,"budget_left":0.2100072660691804,"target_cpa":7.5,"mean_pvalue":0.005483722151431752,"opportunities":200,"reported_conversions":37,"pending_expected":0.0,"proposed_ratio":1.2017101575454796,"landing_health":"healthy","previous_health":"healthy"},"health_action":"resume","recovery_event":false,"pacing_multiplier":3.0,"effective_ratio":3.605130472636439,"settlement":{"step":43,"budget":328.43185872668676,"cpa":7.5,"budget_left":0.2100072660691804,"ratio":3.605130472636439,"spend":7.122848440593988,"cumulative_spend":266.58163042607,"wins":196,"budget_blocked_wins":0,"conversions":3,"reports_arrived":1,"past_value":37,"past_expected_wins":54.574420991854595,"pending_expected":0.0,"mean_pvalue":0.005483722151431752,"opportunities":200,"mean_clearing_price":0.03638383357536295,"opponent_pressure":0.0}},
+          {"observation":{"step":44,"time_left":0.08333333333333333,"budget":328.43185872668676,"budget_left":0.18831981933910705,"target_cpa":7.5,"mean_pvalue":0.006182604354269753,"opportunities":231,"reported_conversions":40,"pending_expected":2.220446049250313e-16,"proposed_ratio":0.7909402125799089,"landing_health":"healthy","previous_health":"healthy"},"health_action":"resume","recovery_event":false,"pacing_multiplier":3.0,"effective_ratio":2.3728206377397267,"settlement":{"step":44,"budget":328.43185872668676,"cpa":7.5,"budget_left":0.18831981933910705,"ratio":2.3728206377397267,"spend":7.669310657699493,"cumulative_spend":274.2509410837695,"wins":200,"budget_blocked_wins":0,"conversions":1,"reports_arrived":3,"past_value":40,"past_expected_wins":55.66684752643384,"pending_expected":2.220446049250313e-16,"mean_pvalue":0.006182604354269753,"opportunities":231,"mean_clearing_price":0.03830853439893685,"opponent_pressure":0.0}},
+          {"observation":{"step":45,"time_left":0.0625,"budget":328.43185872668676,"budget_left":0.1649685199632395,"target_cpa":7.5,"mean_pvalue":0.0057049273295502745,"opportunities":201,"reported_conversions":41,"pending_expected":8.881784197001252e-16,"proposed_ratio":1.3234273286329568,"landing_health":"healthy","previous_health":"healthy"},"health_action":"resume","recovery_event":false,"pacing_multiplier":3.0,"effective_ratio":3.97028198589887,"settlement":{"step":45,"budget":328.43185872668676,"cpa":7.5,"budget_left":0.1649685199632395,"ratio":3.97028198589887,"spend":7.382097323449645,"cumulative_spend":281.63303840721915,"wins":199,"budget_blocked_wins":0,"conversions":2,"reports_arrived":1,"past_value":41,"past_expected_wins":57.044895576876414,"pending_expected":8.881784197001252e-16,"mean_pvalue":0.0057049273295502745,"opportunities":201,"mean_clearing_price":0.0370886113506637,"opponent_pressure":0.0}},
+          {"observation":{"step":46,"time_left":0.041666666666666664,"budget":328.43185872668676,"budget_left":0.14249171959414716,"target_cpa":7.5,"mean_pvalue":0.005537105979997733,"opportunities":202,"reported_conversions":43,"pending_expected":1.1102230246251565e-15,"proposed_ratio":1.0418810388201065,"landing_health":"healthy","previous_health":"healthy"},"health_action":"resume","recovery_event":false,"pacing_multiplier":3.0,"effective_ratio":3.12564311646032,"settlement":{"step":46,"budget":328.43185872668676,"cpa":7.5,"budget_left":0.14249171959414716,"ratio":3.12564311646032,"spend":7.096562491616223,"cumulative_spend":288.7296008988354,"wins":186,"budget_blocked_wins":0,"conversions":1,"reports_arrived":2,"past_value":43,"past_expected_wins":58.18941230778141,"pending_expected":1.1102230246251565e-15,"mean_pvalue":0.005537105979997733,"opportunities":202,"mean_clearing_price":0.038399844961440104,"opponent_pressure":0.0}},
+          {"observation":{"step":47,"time_left":0.020833333333333332,"budget":328.43185872668676,"budget_left":0.12088430757532163,"target_cpa":7.5,"mean_pvalue":0.005439722612277289,"opportunities":187,"reported_conversions":44,"pending_expected":4.440892098500626e-16,"proposed_ratio":0.9905466171861004,"landing_health":"healthy","previous_health":"healthy"},"health_action":"resume","recovery_event":false,"pacing_multiplier":3.0,"effective_ratio":2.971639851558301,"settlement":{"step":47,"budget":328.43185872668676,"cpa":7.5,"budget_left":0.12088430757532163,"ratio":2.971639851558301,"spend":6.484454696286119,"cumulative_spend":295.21405559512147,"wins":171,"budget_blocked_wins":0,"conversions":2,"reports_arrived":1,"past_value":44,"past_expected_wins":59.28256782981411,"pending_expected":4.440892098500626e-16,"mean_pvalue":0.005439722612277289,"opportunities":187,"mean_clearing_price":0.03798310681217438,"opponent_pressure":0.0}}
+        ]
+      },
+      "bounds": {
+        "prefix_ticks": 34,
+        "prefix": {
+          "impressions": 4630,
+          "mature_conversions": 28,
+          "ad_spend": 176.16686533757544,
+          "net_contribution": 103.83313466242456
+        },
+        "remaining_budget": 152.2649933891113,
+        "required_impressions": 3245,
+        "tick_eligibility": [
+          {
+            "step": 34,
+            "actual_quote_eligible": 321,
+            "envelope_eligible": 369
+          },
+          {
+            "step": 35,
+            "actual_quote_eligible": 314,
+            "envelope_eligible": 329
+          },
+          {
+            "step": 36,
+            "actual_quote_eligible": 280,
+            "envelope_eligible": 310
+          },
+          {
+            "step": 37,
+            "actual_quote_eligible": 278,
+            "envelope_eligible": 307
+          },
+          {
+            "step": 38,
+            "actual_quote_eligible": 239,
+            "envelope_eligible": 249
+          },
+          {
+            "step": 39,
+            "actual_quote_eligible": 212,
+            "envelope_eligible": 239
+          },
+          {
+            "step": 40,
+            "actual_quote_eligible": 222,
+            "envelope_eligible": 234
+          },
+          {
+            "step": 41,
+            "actual_quote_eligible": 197,
+            "envelope_eligible": 225
+          },
+          {
+            "step": 42,
+            "actual_quote_eligible": 193,
+            "envelope_eligible": 197
+          },
+          {
+            "step": 43,
+            "actual_quote_eligible": 196,
+            "envelope_eligible": 200
+          },
+          {
+            "step": 44,
+            "actual_quote_eligible": 200,
+            "envelope_eligible": 231
+          },
+          {
+            "step": 45,
+            "actual_quote_eligible": 199,
+            "envelope_eligible": 201
+          },
+          {
+            "step": 46,
+            "actual_quote_eligible": 186,
+            "envelope_eligible": 202
+          },
+          {
+            "step": 47,
+            "actual_quote_eligible": 171,
+            "envelope_eligible": 187
+          }
+        ],
+        "actual_quotes": {
+          "eligible_opportunities": 3208,
+          "maximum_impressions": 3208,
+          "minimum_spend_at_floor": null,
+          "best_feasible": null,
+          "whole_case_maximum_impressions": 7838,
+          "whole_case_net_ceiling_at_floor": null
+        },
+        "quote_envelope": {
+          "eligible_opportunities": 3480,
+          "maximum_impressions": 3480,
+          "minimum_spend_at_floor": 111.32989820559506,
+          "best_feasible": {
+            "impressions": 3245,
+            "mature_conversions": 18,
+            "ad_spend": 111.40186261780525,
+            "net_contribution": 68.59813738219475
+          },
+          "whole_case_maximum_impressions": 8110,
+          "whole_case_net_ceiling_at_floor": 172.4312720446193
+        }
+      },
+      "remaining_shortfall": {
+        "actual_quotes": 37,
+        "quote_envelope": 0
+      }
+    }
+  ],
+  "development_summary": {
+    "cases": 20,
+    "audited_cases": 2,
+    "strongest_control_net": 7556.235108514347,
+    "unchanged_short_boost_net": 6439.987811478063,
+    "hindsight_archived_net": 7158.547637914611,
+    "fixed_suffix": {
+      "delivery_passes": 18,
+      "net_delta_at_floor": null,
+      "joint_gate_pass": false,
+      "actual_net_delta": -725.9297165110884
+    },
+    "actual_quotes": {
+      "keep_short_boost_elsewhere": {
+        "delivery_passes": 18,
+        "net_delta_at_floor": null,
+        "joint_gate_pass": false
+      },
+      "best_feasible_archived_arm_elsewhere": {
+        "delivery_passes": 18,
+        "net_delta_at_floor": null,
+        "joint_gate_pass": false
+      }
+    },
+    "quote_envelope": {
+      "keep_short_boost_elsewhere": {
+        "delivery_passes": 19,
+        "net_delta_at_floor": null,
+        "joint_gate_pass": false
+      },
+      "best_feasible_archived_arm_elsewhere": {
+        "delivery_passes": 19,
+        "net_delta_at_floor": null,
+        "joint_gate_pass": false
+      }
+    }
+  }
+}

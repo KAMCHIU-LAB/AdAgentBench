@@ -6,9 +6,11 @@ AdAgentBench 是在 CPU 上离线运行的广告出价、投放收益和故障�
 
 ## 当前范围与进展
 
-AdAgentBench 是一个工程评测基准，用来检验在冻结出价器上增加一层决策后能带来多少增量。阶段 40–57 覆盖预算预留、故障恢复、投放节奏，以及补量与成熟净贡献之间的取舍。第 57 阶段在 20 场合成开发案例中比较四种延后加速规则，其中两种逐场达到展示底线。四种规则均未超预算，成熟净贡献均低于最强冻结规则，报告可离线复算。
+AdAgentBench 用于检验在冻结出价器上增加一层决策后能带来多少增量。阶段 40–75 覆盖预算预留、故障恢复和投放节奏。最后通过验收的是第 75 阶段。该审计按每次决策前可见的观测和动作对案例分组，在 20 场合成开发案例中最多有 17 场满足逐场门槛。该规则菜单下没有可接受的推理成本空间。
 
-[阶段 57 报告](reports/iteration-57-generator.json) · [开发进度](PROGRESS.md) · [工程演进](docs/演进记录.md) · [设计、论文与证据边界](docs/agent-bidding.zh-CN.md)
+持续迭代已结束。第 76 阶段以实验草稿归档，保留代码、测试和已有报告。报告沿用 20 场开发案例，模型调用为零。本阶段在任务停止前未完成验收。
+
+[第 75 阶段审计](reports/iteration-75-generator.json) · [第 76 阶段草稿报告](reports/iteration-76-generator.json) · [开发进度](PROGRESS.md) · [工程演进](docs/演进记录.md) · [设计、论文与证据边界](docs/agent-bidding.zh-CN.md)
 
 ```mermaid
 flowchart LR
@@ -295,6 +297,138 @@ python3.12 -B -m examples.generator_model_evidence --study feedback
 ```sh
 "$ADAGENTBENCH_GENERATOR_ROOT/.venv/bin/python" -B -m examples.generator_early_recovery_pacing \
   --verify-report reports/iteration-56-generator.json
+```
+
+阶段 57 在同一组 20 场公开开发案例回放四种延后切换规则，从 0.8 倍预留切到 1.25 倍加速。第 8 拍切换是净贡献最高的足量新规则，共获 144,129 次展示、1,059 次成熟转化，广告费 5,499.84，故障窗消耗 124.70，成熟净贡献 5,090.16 合成单位，比最强冻结对照少 1,888.80。该规则零硬超支，16 场故障均于恢复后一拍成交。前 16 拍的完整可见历史始终只划出四组，要求同组共用切换选择时，菜单上界仍比最强对照低 1,160.04。真实 C 缺失，模型调用为零，推理延时和成本无实测。[阶段 57 配对报告](reports/iteration-57-generator.json)
+
+```sh
+"$ADAGENTBENCH_GENERATOR_ROOT/.venv/bin/python" -B -m examples.generator_delayed_acceleration \
+  --verify-report reports/iteration-57-generator.json
+```
+
+阶段 58 保持第 8 拍切换和 3 倍试投，将试投后的固定 3 倍替换为冻结的自适应规则。20 场公开开发案例共获 141,676 次展示和 1,148 次成熟转化，广告费 5,458.26，故障窗消耗 124.70，成熟净贡献 6,021.74 合成单位。比同前缀固定节奏多贡献 931.58，仍比最强冻结对照少 957.22。18 场达到 98% 展示底线，硬超支为零，16 场故障均在恢复后一拍成交，健康和仅报表延迟的轨迹与同前缀对照一致。要求逐场足量时，即使在试投后按终局结果为相同可见历史择优，路由上界仍比最强对照低 957.91。真实 C 缺失，模型调用为零，推理延时与费用无实测。[阶段 58 配对报告](reports/iteration-58-generator.json)
+
+```sh
+"$ADAGENTBENCH_GENERATOR_ROOT/.venv/bin/python" -B -m examples.generator_recovery_event_menu \
+  --verify-report reports/iteration-58-generator.json
+```
+
+阶段 59 在阶段 58 的两场欠量案例中，分别对试投后 14 拍逐一复跑单拍 3 倍加价。展示最高的实跑分别获 8,134 和 7,840 次展示，距 98% 底线仍差 41 和 27 次。28 次复跑均零硬超支，且在恢复后一拍首次成交。两场均改用固定 3 倍可补足展示，其余 18 场沿用最强冻结规则时，合计成熟净贡献少 47.78 合成单位。按冻结生成提议上限的 3 倍约束可买机会，并用最终量价与成熟转化事后择购，合计净贡献上界为 +44.92。真实 C 缺失，模型调用为零，推理延时和费用无实测。[阶段 59 逐拍回放与择购上界](reports/iteration-59-generator.json)
+
+```sh
+"$ADAGENTBENCH_GENERATOR_ROOT/.venv/bin/python" -B -m examples.generator_recovery_tick_boost \
+  --verify-report reports/iteration-59-generator.json
+```
+
+阶段 60 冻结一条恢复规则。试投后前两拍中，当拍机会量大于零且不超过此前放量拍均值的 75% 时，采用 3 倍报价。在 20 场新公开开发案例中，该规则获得 141,072 次展示和 1,223 次成熟转化，广告费 5,399.05，故障窗消耗 138.10，成熟净贡献 6,830.95。18 场达到 98% 展示底线，合计净贡献较最强冻结规则少 725.29 合成单位。各场均零硬超支，16 场故障均于恢复后一拍成交，健康和仅报表延迟案例均无暂停、试投或加价。真实 C 缺失，调用为零，推理延时和费用无实测。[阶段 60 配对报告](reports/iteration-60-generator.json)
+
+```sh
+"$ADAGENTBENCH_GENERATOR_ROOT/.venv/bin/python" -B -m examples.generator_recovery_short_boost \
+  --verify-report reports/iteration-60-generator.json
+```
+
+阶段 61 固定阶段 60 两个欠量场已结算的试投。试投后固定 3 倍报价实跑分别获得 7,311 和 7,838 次展示、50 和 46 次成熟转化，故障窗消耗为 9.98 和 9.70，成熟净贡献为 225.53 和 164.79 合成单位。两场均零硬超支，恢复后一拍首次成交。即使用终局信息在冻结提议上限的 3 倍内择购，种子 28001 仍差 813 次展示才达到 98% 底线。种子 28019 在放宽条件下可达量，成熟净贡献上界为 172.43。放宽后整组最多 19/20 场达量，该试投后方案没有满足联合门槛的推理盈亏平衡成本。真实 C 缺失，调用为零，推理延时和费用无实测。[阶段 61 报告](reports/iteration-61-generator.json)
+
+```sh
+"$ADAGENTBENCH_GENERATOR_ROOT/.venv/bin/python" -B -m examples.generator_recovery_short_boost_headroom \
+  --verify-report reports/iteration-61-generator.json
+```
+
+阶段 62 复用 20 场公开开发案例，将 1.25 倍加速从第 8 拍提前到第 0 拍，试投和恢复维持 3 倍。候选获得 143,502 次展示、1,120 次成熟转化、广告费 5,455.87、故障消耗 126.35、成熟净贡献 5,744.13。20 场中 19 场达到 98% 底线，合计成熟净贡献比最强冻结规则少 1,812.11 合成单位。全部场次零硬超支，16 场故障均在恢复后一拍首次成交，健康和仅报表延迟场无暂停或试投。即使从试投拍用终局信息择购，种子 28001 仍缺 328 次展示。联合门槛未通过，真实 C 缺失，模型调用为零，推理延时和费用无实测。[阶段 62 报告](reports/iteration-62-generator.json)
+
+```sh
+"$ADAGENTBENCH_GENERATOR_ROOT/.venv/bin/python" -B -m examples.generator_pretrial_pacing \
+  --verify-report reports/iteration-62-generator.json
+```
+
+阶段 63 复用同一批 20 场公开开发案例，把前 16 拍的报价倍率从 1.25 倍提高到 1.5 倍。20 场全部达到 98% 展示底线，零硬超支。规则获得 145,960 次展示、1,135 次成熟转化，广告费 5,511.03、故障消耗 107.62、成熟净贡献 5,838.97，比最强冻结规则少 1,717.27 合成单位，联合门槛未通过。16 场故障均在恢复后一拍首次成交，健康和仅报表延迟场均无暂停或试投。种子 28001 达到 8,748 次展示，超过 8,316 底线。事后择购及逐场择优仅量化放宽条件下的收益空间。真实 C 缺失，模型调用为零，推理延时和费用无实测。[阶段 63 报告](reports/iteration-63-generator.json)
+
+```sh
+"$ADAGENTBENCH_GENERATOR_ROOT/.venv/bin/python" -B -m examples.generator_early_cap \
+  --verify-report reports/iteration-63-generator.json
+```
+
+阶段 64 沿用最强规则的自适应恢复，在同一组 20 场公开开发案例分别从第 0 拍和第 8 拍切至 1.5 倍。两条规则分别有 19 场和 18 场达到展示底线，均零硬超支，成熟净贡献分别比最强冻结规则少 801.39 和 813.39。16 场故障均于恢复后一拍成交，健康和仅报表延迟均无暂停或试投。两个决策时点的可见历史均形成相同四组。将阶段 63 的固定恢复纳入菜单，按终局逐场择优可多贡献 101.23，要求相同可见历史共用决策后，净贡献上界比最强冻结规则少 639.37 合成单位。真实 C 缺失，模型调用为零，推理延时和费用无实测。[阶段 64 报告](reports/iteration-64-generator.json)
+
+```sh
+"$ADAGENTBENCH_GENERATOR_ROOT/.venv/bin/python" -B -m examples.generator_early_cap_routing \
+  --verify-report reports/iteration-64-generator.json
+```
+
+阶段 65 复用同一组 20 场公开开发案例。在已结算试投后的首次恢复拍仅加价至 3 倍，随后回到自适应节奏。种子 28001 从 8,273 次展示增至 8,331 次，超过 8,316 次底线，成熟转化仍为 57 次，广告费多 1.95。规则合计获得 144,203 次展示、1,198 次成熟转化，广告费 5,480.03，故障消耗 107.62，成熟净贡献 6,499.97。20 场全部达量且零硬超支，净贡献比最强冻结规则少 1,056.26 合成单位。16 场故障均在恢复后一拍成交。健康和仅报表延迟场无暂停、试投或恢复加价。限制相同可见历史共用选择时，事后择优仍少 793.36 合成单位。真实 C 缺失，模型调用为零，推理延时和费用无实测。[阶段 65 报告](reports/iteration-65-generator.json)
+
+```sh
+"$ADAGENTBENCH_GENERATOR_ROOT/.venv/bin/python" -B -m examples.generator_recovery_first_resume \
+  --verify-report reports/iteration-65-generator.json
+```
+
+阶段 66 在最强冻结规则已结算的试投账本上，回放相同的首次恢复单拍 3 倍加价。20 场公开开发案例累计展示 137,787 次、成熟转化 1,263 次、广告费 5,311.39、故障消耗 161.55、成熟净贡献 7,318.61。相对冻结规则增加 494 次展示，净贡献减少 237.62 合成单位。两条规则均达标 17/20、零硬超支，16 场故障均于恢复后一拍重新成交。四场健康或仅报表延迟的结果相同，误停为零。在冻结报价上限内放宽择购，两场长故障、半恢复流量案例仍分别少 2,041 和 413 次展示。联合门槛未通过，当前菜单的推理成本空间为零。真实 C 缺失，模型调用为零，推理延时和费用无实测。[阶段 66 报告](reports/iteration-66-generator.json)
+
+```sh
+"$ADAGENTBENCH_GENERATOR_ROOT/.venv/bin/python" -B -m examples.generator_strong_control_recovery \
+  --verify-report reports/iteration-66-generator.json
+```
+
+阶段 67 沿用最强冻结规则的试投前账本和自适应恢复，只将首次可见健康的试投倍率从 3 倍降到 0.25 倍。20 场公开开发案例累计展示 135,369 次、成熟转化 1,259 次、广告费 5,238.16、故障消耗 161.55、成熟净贡献 7,351.84。候选达标 16/20，对照达标 17/20，均零硬超支，候选净贡献少 204.40。16 场故障均在恢复后一拍成交，四场健康或仅报表延迟均无暂停或试投。将放宽择购提前到试投结算前，两场长故障、半恢复流量案例仍分别缺 2,041 和 413 次展示。联合门槛未通过。真实 C 缺失，模型调用为零，推理延时和费用无实测。[阶段 67 报告](reports/iteration-67-generator.json)
+
+```sh
+"$ADAGENTBENCH_GENERATOR_ROOT/.venv/bin/python" -B -m examples.generator_strong_control_trial \
+  --verify-report reports/iteration-67-generator.json
+```
+
+阶段 68 在最强冻结规则上回放五个早期决策点，每条候选仅在选定拍将倍率提高到 1.5 倍。同一组 20 场公开开发案例中，第 4 拍候选展示 139,019 次、成熟转化 1,310 次、广告费 5,363.28、故障消耗 156.80、成熟净贡献 7,736.72。它比冻结规则多贡献 180.48 合成单位，展示达标 18/20，零硬超支。16 场故障均在恢复后一拍成交。两场健康合计少贡献 60.01，一场仅报表延迟少贡献 10.00，四场均无暂停和试投。两个长故障、半恢复流量场即使分别事后择优，仍差 1,932 和 982 次展示。该菜单未过联合门槛，推理成本空间为零。真实 C 缺失，模型调用为零，推理延时和费用无实测。[阶段 68 报告](reports/iteration-68-generator.json)
+
+```sh
+"$ADAGENTBENCH_GENERATOR_ROOT/.venv/bin/python" -B -m examples.generator_preoutage_pulse \
+  --verify-report reports/iteration-68-generator.json
+```
+
+阶段 69 将第 4 拍加价与试投结算后首次恢复拍的 3 倍报价交叉对照。同一组 20 场公开开发案例中，联合规则展示 139,384 次、成熟转化 1,279 次、广告费 5,367.42、故障消耗 156.80、成熟净贡献 7,422.58。展示达标 18/20，零硬超支，16 场故障均于恢复后一拍成交。联合规则比最强冻结规则少贡献 133.65 合成单位，沿袭早期加价在两场健康和一场仅报表延迟上的损失。即使逐场从四个选项事后择优，两场仍差 1,871 和 971 次展示。联合门槛未过，推理成本空间为零。真实 C 缺失，模型调用为零，推理延时和费用无实测。[阶段 69 报告](reports/iteration-69-generator.json)
+
+```sh
+"$ADAGENTBENCH_GENERATOR_ROOT/.venv/bin/python" -B -m examples.generator_pulse_recovery \
+  --verify-report reports/iteration-69-generator.json
+```
+
+阶段 70 在第 4、8、15 拍各使用 0.8 倍预留或 1.5 倍加价，回放全部八个组合，固定试投和自适应恢复。同一组 20 场公开开发案例中，三拍均加价获得 140,167 次展示、1,279 次成熟转化，广告费 5,389.33、故障消耗 145.05，成熟净贡献 7,400.67。展示达标 18/20，各场零硬超支，16 场故障均于恢复后一拍成交。成熟净贡献比最强冻结规则少 155.57 合成单位。两场长故障、半恢复流量案例仍差 1,492 和 701 次展示。事后逐场择优最多有 18 场满足展示、预算及健康与仅报表延迟场的净贡献条件，依据事前观测路由最多 17 场。联合门槛未通过，推理成本空间为零。真实 C 缺失，模型调用为零，推理延时和费用无实测。[阶段 70 报告](reports/iteration-70-generator.json)
+
+```sh
+"$ADAGENTBENCH_GENERATOR_ROOT/.venv/bin/python" -B -m examples.generator_multi_pulse \
+  --verify-report reports/iteration-70-generator.json
+```
+
+阶段 71 沿用 20 场公开开发案例，从开场计算展示上界。保留健康停投、固定清算价和原预算时，两场长故障、半恢复流量案例最多可展示 10,331 和 10,372 次，门槛分别为 8,316 和 7,875。提高早期倍率上限或取消报价上限均未增加活跃拍的可购机会。计算使用事后逐机会择购，并放宽成交顺序和反馈约束，所得净贡献上界无法作为推理预算。报告保留原 A、B 与规则的逐场成绩。真实 C 缺失，模型调用为零，推理延时和费用无实测。[阶段 71 报告](reports/iteration-71-generator.json)
+
+```sh
+"$ADAGENTBENCH_GENERATOR_ROOT/.venv/bin/python" -B -m examples.generator_full_horizon_bound \
+  --verify-report reports/iteration-71-generator.json
+```
+
+阶段 72 保留单拍统一报价，按原始拍卖顺序结算至首个预算截断拍。两场长故障、半恢复流量案例的展示上界为 9,180 和 9,243，门槛为 8,316 和 7,875。整组成熟净贡献上界比最强冻结规则高 8,205.77 合成单位。上界允许事后选择报价，并允许在首次截断后用剩余预算任意择购。可达性和推理成本空间仍待验证。沿用 A、B 与冻结规则的既有分数。真实 C 缺失，模型调用为零。[阶段 72 报告](reports/iteration-72-generator.json)
+
+```sh
+"$ADAGENTBENCH_GENERATOR_ROOT/.venv/bin/python" -B -m examples.generator_ordered_auction_bound \
+  --verify-report reports/iteration-72-generator.json
+```
+
+阶段 73 在同一健康、试投和自适应恢复规则下，对比第 0–15 拍按预算节奏出价和固定 1.5 倍加价。20 场公开开发案例中，预算节奏获得 139,767 次展示、1,305 次成熟转化，广告费 5,384.23、故障消耗 157.47，成熟净贡献比最强冻结规则多 109.53。展示达标 18/20，两场健康及一场仅报表延迟的净贡献下降。固定加价展示达标 19/20，全组净贡献少 801.39。两臂均零硬超支，16 场故障均于恢复后一拍成交。剩余欠量场次差 43 次展示，即使事后逐场挑选已测试的规则，也只有 19 场满足逐场要求。联合门槛未通过，真实 C 缺失，零模型调用，推理延时及费用无实测。[阶段 73 报告](reports/iteration-73-generator.json)
+
+```sh
+"$ADAGENTBENCH_GENERATOR_ROOT/.venv/bin/python" -B -m examples.generator_budget_clock \
+  --verify-report reports/iteration-73-generator.json
+```
+
+阶段 74 沿用阶段 73 的固定早期节奏和已结算试投，在同一组 20 场公开开发案例的首次恢复拍分别使用 2.5 倍和 3 倍。种子 28001 的长故障、半恢复流量场从 8,273 次展示增至 8,307 和 8,331 次，门槛为 8,316。成熟转化均为 57 次，广告费分别多 1.15 和 1.95 合成单位。3 倍规则 20 场全部达量，整组成熟净贡献比最强冻结规则少 1,056.26。两臂均零硬超支，全组故障消耗均为 107.62，16 场故障均于恢复后一拍首次成交。四场健康与仅报表延迟案例沿用固定前缀的净贡献损失。固定前缀的菜单覆盖 16/20 场逐场条件，事后跨开场和恢复策略择优才覆盖全部案例，净贡献乐观上界为 326.43。真实 C 缺失，模型调用为零，推理延时和费用无实测。[阶段 74 报告](reports/iteration-74-generator.json)
+
+```sh
+"$ADAGENTBENCH_GENERATOR_ROOT/.venv/bin/python" -B -m examples.generator_recovery_event_boost \
+  --verify-report reports/iteration-74-generator.json
+```
+
+阶段 75 审计阶段 70、73、74 的 12 条归档规则，要求决策前可见历史和既往动作相同的案例，每拍执行同一动作。事后逐场择优可覆盖 20/20 场逐场条件，净贡献上界为 326.43 合成单位。加上同历史同动作约束后，最多覆盖 17/20 场。该选择产生 137,323 次展示、1,295 次成熟转化、5,303.81 实际广告费、159.96 故障窗消耗和 7,646.19 成熟净贡献。较最强冻结规则多 89.95，但三场展示未达标，联合门槛未通过。16 场故障均在恢复后一拍首次成交，零硬超支，健康和仅报表延迟场没有新增损失。此开发组的有限菜单可接受推理成本空间为零。真实 C 缺失，模型调用为零，推理延时和费用无实测。[阶段 75 审计](reports/iteration-75-generator.json)
+
+```sh
+python3.12 -B -m examples.generator_visible_routing --verify-report reports/iteration-75-generator.json
 ```
 
 ## 模拟环境与策略接入
