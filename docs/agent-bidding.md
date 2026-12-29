@@ -62,6 +62,25 @@ In 48 held-out synthetic configuration cases, the telemetry rule improves net co
 
 The healthy and landing-outage simulations independently test whether a model adds value through pause, probing and recovery. They settle mature conversions, refunds, direct costs and spend, and enforce 98% of each control's impressions per case. The model evidence supplies the actual actions and latency. Pricing depends on a separate conversion from inference cost to synthetic auction units. [Supervision result](../reports/generator-live-agent.json) · [Model evidence](../reports/generator-live-agent-evidence.json)
 
+### Why the Agent starts with a narrow action set
+
+The original benchmark asks how to react when declining reports could reflect either delayed feedback or a real landing-page failure. The per-tick supervisor therefore chooses whether to apply a fixed multiplier of 0 (pause), 0.25 (probe), or 1 (resume) to the base bid coefficient. Campaign budget and target CPA are visible inputs. The separate configuration trial allows a one-time choice of pending-conversion feedback weight. Changes to reserves, bid caps and intraday pacing in stages 40–57 are rule experiments.
+
+Across the two per-tick scenarios, the LLM makes 96 decisions. It earns 25.03 more synthetic units than the health rule during the outage scenario and 50.00 less in the healthy scenario, for a net difference of −24.97 before inference cost. It retains 94.18% of the original bidder's impressions in the outage case against a 98% floor. In the 48-case configuration panel, the telemetry rule adds 185.24 units. The three routed model decisions all choose the rule's 0.5 weight and add 0.00 units over it. Across all 48 cases, applying a fixed 0.5 weight loses 253.78 units versus the default of 0, illustrating why the operating context matters. [Per-tick report](../reports/generator-live-agent.json) · [Configuration panel](../reports/generator-feedback-panel.json) · [Configuration model result](../reports/generator-feedback-agent.json)
+
+### Why intervention changes the bidding trajectory
+
+The frozen generator samples a per-tick distribution of bid coefficients conditioned on the visible state. A feedback-weight change can select a different coefficient from the candidates. Pause, probe or resume changes the effective coefficient after selection. Both interventions can change which impressions are won, how much is spent, which conversions come back and what state the bidder sees next. In the outage replay, the rule and model both receive a proposed coefficient of about 1.2872 at tick 17. The rule pauses and the model probes. At tick 18, their balances and proposed coefficients already differ. This demonstrates a changed state trajectory. It leaves the prediction accuracy under those interventions open. [Supervisor trace](../reports/generator-live-agent.json)
+
+To test a low-frequency operating Agent, record each effective configuration alongside health telemetry, the proposed coefficient, the actual bid and the subsequent ledger. A predictor can then estimate spend, wins and mature value conditional on a candidate configuration. Same-prefix replays with different allowed settings can test this prediction under controlled interventions. On separate markets, compare the old state-only predictor with the configuration-aware predictor, and compare the Agent with a rule using the same inputs, permissions, bidder and budget constraints. Score delivery, mature net contribution and inference cost together. This is a proposed experiment.
+
+### What recent papers support
+
+- Pinterest's October 2026 RLBP updates campaign-specific PID parameters daily while the existing PID controller handles faster bidding. Its seven-day A/B reports a 0.25% effective CPC reduction with approximately unchanged revenue, evidence that a slow parameter selector can be evaluated independently on top of an established controller. [RLBP](https://arxiv.org/html/2610.33248v1)
+- GRM learns how different bid multipliers affect future spend and value. The December 2026 ADAGE paper also evaluates environment models that take the next bid as input and predict cost, reward and win count. Those are useful prediction targets for evaluating how an upstream decision changes a trajectory. [GRM](https://arxiv.org/html/2605.27811v1) · [ADAGE](https://arxiv.org/html/2612.10949v1)
+- Together with HOBA and AIGB-R1, these papers motivate a slower planning interface and separate prediction and policy checks. AdAgentBench currently provides a reproducible engineering evaluation loop for fault supervision and a single configuration choice. Its results support an admission decision for those tested cases. Joint planner–executor training, multi-parameter Agent uplift and live advertising performance remain open.
+
+
 ## References
 
 - HOBA, hierarchical online Agent bidding and reported production A/B results. [Paper](https://arxiv.org/abs/2607.24779)

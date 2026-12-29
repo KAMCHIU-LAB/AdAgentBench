@@ -1,29 +1,48 @@
 {
-  "iteration": 56,
+  "iteration": 57,
   "outcome": "experiment",
   "sources": [
-    "https://arxiv.org/abs/2605.27811v1"
+    "https://arxiv.org/html/2605.27811v1"
   ],
-  "contract": "generator-early-recovery-pacing-v1",
+  "contract": "generator-delayed-acceleration-v1",
   "missing_arms": {
-    "C": "no model run under the early recovery pacing contract"
+    "C": "no model run under the delayed acceleration contract"
   },
   "model_calls": 0,
   "model_latency_ns": null,
   "model_cost": null,
-  "summary": "Early acceleration recovered both delivery misses, but lost mature net even under the first-observation-consistent menu ceiling.",
-  "report": "reports/iteration-56-generator.json",
+  "summary": "Two delayed switches met the delivery floor in all 20 development cases. All four stayed within budget and earned less mature net contribution than the strongest frozen rule.",
+  "report": "reports/iteration-57-generator.json",
   "strongest_frozen_control": "higher_trial",
-  "joint_gate_pass": false,
+  "joint_gate_pass": {
+    "accelerate_from_4": false,
+    "accelerate_from_8": false,
+    "accelerate_from_12": false,
+    "accelerate_from_15": false
+  },
   "development_cases": 20,
-  "delivery_passes": 20,
-  "hard_overruns": 0,
-  "net_delta_vs_strongest_control": -1915.7556557145726,
+  "delivery_passes": {
+    "accelerate_from_4": 20,
+    "accelerate_from_8": 20,
+    "accelerate_from_12": 19,
+    "accelerate_from_15": 18
+  },
+  "hard_overruns": {
+    "accelerate_from_4": 0,
+    "accelerate_from_8": 0,
+    "accelerate_from_12": 0,
+    "accelerate_from_15": 0
+  },
+  "net_delta_vs_strongest_control": {
+    "accelerate_from_4": -1965.0942451015007,
+    "accelerate_from_8": -1888.798537132473,
+    "accelerate_from_12": -1898.652437400755,
+    "accelerate_from_15": -1378.2526506571385
+  },
   "menu_hindsight": {
-    "delivery_cases": 20,
-    "pooled_delta_at_floor": 125.27844731638197,
-    "identical_first_observation_groups": 4,
-    "groups_with_common_feasible_prefix": 4,
-    "first_observation_consistent_delta_ceiling": -1245.7059424651216
+    "hindsight_delivery_cases": 20,
+    "hindsight_pooled_delta_at_floor": 135.95490648434588,
+    "history_consistent_delta_ceiling": -1160.038952925579,
+    "positive_cost_headroom": 0.0
   }
 }

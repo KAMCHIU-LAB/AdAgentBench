@@ -4,6 +4,26 @@
 
 AdAgentBench is an offline CPU benchmark for numeric ad bidding, delivery economics and sequential fault recovery. It measures delivery, mature conversions and contribution after ad spend on matched synthetic cases, and can audit exported control and treatment results.
 
+## Current scope and progress
+
+AdAgentBench is an engineering benchmark for testing an additional decision layer on top of a frozen bidder. Stages 40–57 cover budget reserves, fault recovery, pacing, and the trade-off between recovering impressions and preserving mature net contribution. Stage 57 is a reproducible rule experiment on 20 synthetic development cases. Two of four delayed-acceleration variants met the impression floor in every case. All four stayed within budget and fell short of the strongest frozen rule on net contribution.
+
+[Stage 57 report](reports/iteration-57-generator.json) · [Progress log (Chinese)](PROGRESS.md) · [Engineering record](docs/EVOLUTION.md) · [Design, literature and evidence limits](docs/agent-bidding.md)
+
+```mermaid
+flowchart LR
+    M["Matched market and budget"] --> O["Current visible state"]
+    O --> B["Frozen bidder and feedback selector"]
+    B --> S["Supervisor applies the action"]
+    S --> A["Auction and hard-budget checks"]
+    A --> L["Spend, wins and conversion ledger"]
+    L -->|Visible feedback| O
+    L --> E["Mature settlement and paired score"]
+```
+
+The [supervision entry point](examples/generator_supervision.py) runs this loop. The [configuration experiment](examples/generator_feedback_panel.py) instead selects a feedback weight after the common warm-up. These studies measure incremental contribution over rules within their stated conditions.
+
+
 ## Quick start
 
 Use Python 3.12 on macOS or Linux from the repository root. The benchmark and tests use the standard library and synthetic inputs. They run offline without account credentials.

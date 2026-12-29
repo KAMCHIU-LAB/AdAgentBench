@@ -2,6 +2,13 @@
 
 [简体中文](演进记录.md) · [Project overview](../README.md)
 
+## Stage 57 · Delayed acceleration and engineering scope · 2026-12-29
+
+Earlier acceleration closed delivery gaps on the development panel, but it was unclear whether waiting for additional visible history could preserve mature net contribution. Four delayed switches and a shared-history decision bound made that trade-off reproducible, and the project notes record the configuration-aware prediction and paired policy tests needed for a broader operating Agent.
+
+[Reproducible report](../reports/iteration-57-generator.json) · [Design and evidence](agent-bidding.md)
+
+
 ## Stage 56 · Early acceleration and recovery · 2026-12-29
 
 The Stage 55 recovery ceiling left two cases below the delivery floor, so Stage 56 held 3× recovery pacing fixed and accelerated the first 16 ticks. The candidate covered 20/20 cases and lost 1,915.76 units against the strongest frozen rule, while the menu ceiling under a common choice for identical first observations lost 1,245.71. [Paired replay](../reports/iteration-56-generator.json)
